@@ -149,43 +149,93 @@
       // Cards sway gently as the rail travels.
       gsap.utils.toArray("#bombRail .paper").forEach((card, i) =>
         gsap.fromTo(card, { y: i % 2 ? -18 : 18 }, { y: i % 2 ? 18 : -18, ease: "none", scrollTrigger: { trigger: card, containerAnimation: move, start: "left right", end: "right left", scrub: true } }));
+      // The doughnuts roll with the rail.
+      gsap.utils.toArray("#bombRail .paper .ph").forEach((ph) =>
+        gsap.fromTo(ph, { rotate: 16 }, { rotate: -16, ease: "none", scrollTrigger: { trigger: ph, containerAnimation: move, start: "left right", end: "right left", scrub: true } }));
     });
   }
 
-  /* ---------- cookies roll in and keep turning ---------- */
+  /* ---------- cookies roll in along the counter, then turn slowly as you scroll ---------- */
   function cookies() {
     gsap.utils.toArray(".cookie").forEach((c, i) => {
-      const disc = c.querySelector(".disc");
-      gsap.from(c, { y: 80, opacity: 0, duration: 1, ease: "expo.out", delay: (i % 4) * 0.08, scrollTrigger: { trigger: c, start: "top 92%" } });
-      gsap.fromTo(disc, { rotate: -90 + i * 20 }, { rotate: 90 + i * 20, ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "bottom top", scrub: true } });
+      const trigger = { trigger: c, start: "top 92%" };
+      const from = i % 2 ? 1 : -1;
+      gsap.from(c.querySelector(".disc"), { x: from * 260, opacity: 0, duration: 1.5, ease: "power3.out", delay: (i % 4) * 0.09, scrollTrigger: trigger });
+      gsap.from(c.querySelector(".disc img"), { rotate: from * 300, duration: 1.7, ease: "power3.out", delay: (i % 4) * 0.09, scrollTrigger: trigger });
+      gsap.from(c.querySelectorAll("h3, p, .addw"), { y: 24, opacity: 0, stagger: 0.07, duration: 0.7, ease: "expo.out", delay: 0.35 + (i % 4) * 0.09, scrollTrigger: trigger });
     });
   }
 
-  /* ---------- illusory fruit: a knife slices across, the new fruit spins in ---------- */
+  /* ---------- illusory fruit: each one lands on the plate in its own way ---------- */
   function spinRing() {
     gsap.killTweensOf("#fruitView .ring");
     gsap.to("#fruitView .ring", { rotate: 360, duration: 40, repeat: -1, ease: "none" });
   }
-  function fruitIn() {
+  const FRUIT_MOVES = {
+    // falls, squashes, rocks upright
+    "fruit-pear": (tl, f) => tl.from(f, { y: -420, duration: 0.55, ease: "power2.in" })
+      .to(f, { scaleY: 0.86, scaleX: 1.1, duration: 0.09, transformOrigin: "50% 100%" })
+      .to(f, { scaleY: 1, scaleX: 1, duration: 0.7, ease: "elastic.out(1.1,0.4)" })
+      .fromTo(f, { rotate: 9 }, { rotate: 0, duration: 1.1, ease: "elastic.out(1.2,0.25)" }, "<"),
+    // swings in like a hanging bunch
+    "fruit-banana": (tl, f) => tl.fromTo(f, { rotate: -75, y: -60, opacity: 0, transformOrigin: "50% -60%" }, { rotate: 0, y: 0, opacity: 1, duration: 1.7, ease: "elastic.out(1,0.38)" }),
+    // a heavy thud that makes the plate jump
+    "fruit-coconut": (tl, f, d) => tl.from(f, { y: -460, rotate: -14, duration: 0.5, ease: "power3.in" })
+      .fromTo(d, { y: 12 }, { y: 0, duration: 0.8, ease: "elastic.out(1.4,0.3)" })
+      .to(f, { keyframes: { y: [0, -34, 0, -9, 0] }, duration: 0.65, ease: "sine.out" }, "<"),
+    // rolls in from the left
+    "fruit-coffee": (tl, f) => tl.from(f, { x: -420, rotate: -540, duration: 1.25, ease: "power3.out" })
+      .to(f, { keyframes: { rotate: [0, 10, -5, 0] }, duration: 0.8, ease: "sine.inOut" }),
+    // rolls in from the right, goes too far and comes back
+    "fruit-mango": (tl, f) => tl.from(f, { x: 420, rotate: 380, duration: 1.4, ease: "back.out(1.15)" }),
+    // hops across the plate
+    "fruit-blueberry": (tl, f) => tl.from(f, { x: -260, duration: 1.25, ease: "power1.out" })
+      .from(f, { y: -260, duration: 1.25, ease: "bounce.out" }, "<").from(f, { rotate: -200, duration: 1.25, ease: "power2.out" }, "<"),
+    // spins like a coin and settles
+    "fruit-almond": (tl, f) => tl.fromTo(f, { rotationY: 900, scale: 0.5, opacity: 0, transformPerspective: 900 }, { rotationY: 0, scale: 1, opacity: 1, duration: 1.7, ease: "power3.out" }),
+    // swells up berry by berry
+    "fruit-raspberry": (tl, f) => tl.fromTo(f, { scale: 0, transformOrigin: "50% 90%" }, { keyframes: { scale: [0, 0.45, 0.38, 0.78, 0.7, 1.08, 1] }, duration: 1.3, ease: "sine.inOut" }),
+    // two halves close into a pod
+    "fruit-cocoa": (tl, f, d) => {
+      const other = f.cloneNode(); other.alt = ""; other.className = "half"; d.appendChild(other);
+      tl.fromTo(f, { x: -170, rotate: -34, opacity: 0, clipPath: "inset(0% 50% 0% 0%)" }, { x: 0, rotate: 0, opacity: 1, duration: 0.95, ease: "power4.in" }, 0)
+        .fromTo(other, { x: 170, rotate: 34, opacity: 0, clipPath: "inset(0% 0% 0% 50%)" }, { x: 0, rotate: 0, opacity: 1, duration: 0.95, ease: "power4.in" }, 0)
+        .set(f, { clipPath: "none" }).add(() => other.remove())
+        .fromTo(f, { scale: 1.1 }, { scale: 1, duration: 0.8, ease: "elastic.out(1.2,0.35)" });
+    },
+    // rattles in its shell
+    "fruit-peanut": (tl, f) => tl.from(f, { scale: 0.7, opacity: 0, duration: 0.35, ease: "power2.out" })
+      .to(f, { keyframes: { x: [0, -16, 15, -12, 11, -6, 5, 0], rotate: [0, -7, 7, -5, 5, -3, 2, 0] }, duration: 0.8, ease: "none" }),
+  };
+  let fruitTl;
+  function fruitIn(id) {
     const v = document.getElementById("fruitView");
-    const slice = document.createElement("div"); slice.className = "slice"; v.appendChild(slice);
-    const tl = gsap.timeline({ onComplete: () => slice.remove() });
-    tl.fromTo(slice, { xPercent: -120 }, { xPercent: 120, duration: 0.7, ease: "power3.inOut" })
-      .from(v.querySelector("img, .blob"), { scale: 0.4, rotate: -120, opacity: 0, duration: 1, ease: "back.out(1.6)" }, 0.15)
-      .from(v.querySelectorAll(".layers li"), { y: 16, opacity: 0, stagger: 0.1, duration: 0.6, ease: "expo.out" }, "-=0.5");
+    const f = v.querySelector("img"), dish = v.querySelector(".dish");
+    if (fruitTl) fruitTl.kill();
+    const tl = fruitTl = gsap.timeline();
+    const move = f && FRUIT_MOVES[id];
+    if (move) move(tl, f, dish); else tl.from(v.querySelector("img, .blob"), { y: 60, opacity: 0, duration: 0.8, ease: "expo.out" });
+    tl.from(v.querySelector(".shade"), { scale: 0.2, opacity: 0, duration: 0.7, ease: "power2.out" }, 0.25)
+      .from(v.querySelectorAll(".layers li"), { y: 18, opacity: 0, stagger: 0.12, duration: 0.6, ease: "expo.out" }, 0.75);
   }
   function fruit() {
-    gsap.from("#fruitView", { scale: 0.85, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#fruitView", start: "top 80%", onEnter: fruitIn } });
+    const first = () => fruitIn(document.querySelector('#fruitList [aria-selected="true"]').id.slice(4));
+    gsap.from("#fruitView", { opacity: 0, duration: 0.6, scrollTrigger: { trigger: "#fruitView", start: "top 80%", onEnter: first } });
     spinRing();
     gsap.from("#fruitList button", { x: 60, opacity: 0, stagger: 0.05, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: "#fruitList", start: "top 85%" } });
-    document.addEventListener("seren:fruit", () => { fruitIn(); spinRing(); });
+    document.addEventListener("seren:fruit", (e) => { fruitIn(e.detail.id); spinRing(); });
   }
 
-  /* ---------- entremets stack from the base up ---------- */
+  /* ---------- entremets: layers slide in from both sides, then the finished cake is glazed from the top ---------- */
+  let cakeTl;
   function stackCake() {
+    if (cakeTl) cakeTl.progress(1).kill();
     const layers = gsap.utils.toArray("#cakeStack .layer").reverse();
-    gsap.from(layers, { y: -260, opacity: 0, duration: 0.9, ease: "bounce.out", stagger: 0.16 });
-    gsap.from("#cakeStack .layer span", { x: 30, opacity: 0, duration: 0.5, stagger: 0.12, delay: 0.5 });
+    cakeTl = gsap.timeline()
+      .from(layers, { x: (i) => (i % 2 ? 240 : -240), opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.13 })
+      .fromTo("#cakeStack", { scaleY: 0.9, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.7, ease: "elastic.out(1.1,0.4)" }, "-=0.25")
+      .from("#cakeStack .layer span", { x: -14, opacity: 0, duration: 0.45, stagger: 0.07 }, "-=0.6")
+      .fromTo("#entPic img", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power2.inOut", clearProps: "clipPath" }, 0.15);
   }
   function entremets() {
     ScrollTrigger.create({ trigger: "#cake", start: "top 75%", once: true, onEnter: stackCake });
@@ -193,19 +243,28 @@
     document.addEventListener("seren:cake", stackCake);
   }
 
-  /* ---------- photos uncover like a lid lifting, then drift as you scroll ---------- */
+  /* ---------- pastry: every kind arrives in its own way ---------- */
+  const PASTRY_MOVES = [
+    ["croissant", { rotate: -28, y: 90, scale: 0.8, duration: 1.1, ease: "back.out(1.5)" }], // unrolls
+    ["choux", { scaleY: 0.25, scaleX: 0.8, transformOrigin: "50% 90%", duration: 1.3, ease: "elastic.out(1,0.45)" }], // puffs up in the oven
+    ["fleurs", { rotate: -170, scale: 0.3, duration: 1.4, ease: "expo.out" }], // opens like a flower
+    ["madeleine", { x: -110, rotate: -18, duration: 1, ease: "power3.out" }], // tipped out of the mould
+    ["toast", { y: 190, duration: 0.9, ease: "back.out(2)" }], // jumps out of the toaster
+    ["ent", { y: -60, scale: 1.12, duration: 1, ease: "power3.out" }], // set down on the plate
+  ];
   function pastry() {
     gsap.utils.toArray(".pcard").forEach((card, i) => {
-      gsap.from(card.querySelector(".ph"), { clipPath: "inset(100% 0% 0% 0% round 14px)", duration: 1.2, ease: "expo.inOut", delay: (i % 3) * 0.1, scrollTrigger: { trigger: card, start: "top 88%" } });
+      const move = PASTRY_MOVES.find(([kind]) => card.dataset.pid.startsWith(kind)) || PASTRY_MOVES[5];
+      const at = { delay: (i % 3) * 0.12, scrollTrigger: { trigger: card, start: "top 85%" } };
+      gsap.from(card.querySelector(".ph img:not(.alt)"), { ...move[1], opacity: 0, clearProps: "transform,opacity", ...at });
+      gsap.from(card.querySelectorAll(".row, p"), { y: 20, opacity: 0, stagger: 0.08, duration: 0.7, ease: "expo.out", ...at });
     });
-    gsap.utils.toArray(".pcard .ph img:not(.alt), .slab-card .ph img").forEach((im) =>
-      gsap.fromTo(im, { "--py": "-20px" }, { "--py": "20px", ease: "none", scrollTrigger: { trigger: im.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
   }
 
-  /* ---------- gelato scoops drop onto cones ---------- */
+  /* ---------- gelato cups are set down on the counter ---------- */
   function scoopsIn() {
-    gsap.from("#scoops .drop", { y: -140, scale: 0.6, duration: 0.8, ease: "bounce.out", stagger: 0.06, clearProps: "transform" });
-    gsap.from("#scoops .cone, #scoops h3, #scoops .add", { opacity: 0, y: 20, duration: 0.5, stagger: 0.03 });
+    gsap.from("#scoops .cup, #scoops .drop", { y: -70, rotate: (i) => (i % 2 ? 9 : -9), opacity: 0, transformOrigin: "50% 100%", duration: 1.1, ease: "elastic.out(1,0.6)", stagger: 0.05, clearProps: "transform,opacity" });
+    gsap.from("#scoops .cone, #scoops h3, #scoops .addw", { opacity: 0, y: 16, duration: 0.5, stagger: 0.02, clearProps: "transform,opacity" });
   }
   function gelato() {
     ScrollTrigger.create({ trigger: "#scoops", start: "top 80%", once: true, onEnter: scoopsIn });
@@ -225,6 +284,8 @@
   /* ---------- kitchen ---------- */
   function kitchen() {
     gsap.from(".slab-card", { y: 90, opacity: 0, rotate: (i) => (i % 2 ? 2 : -2), stagger: 0.1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#slabs", start: "top 85%" } });
+    gsap.utils.toArray(".slab-card .ph img").forEach((im, i) =>
+      gsap.from(im, { rotate: i % 2 ? 80 : -80, scale: 0.7, duration: 1.4, ease: "power3.out", clearProps: "transform", scrollTrigger: { trigger: im.closest(".slab-card"), start: "top 88%" } })); // plates spin onto the table
     gsap.from("#kmenu li", { x: -30, opacity: 0, stagger: 0.025, duration: 0.6, ease: "expo.out", scrollTrigger: { trigger: "#kmenu", start: "top 85%" } });
   }
 

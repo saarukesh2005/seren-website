@@ -1,0 +1,45 @@
+/* The phone menu (menu.html). Rows and colours come from today.css. */
+.menu-page{background:var(--cream);color:var(--ink);color-scheme:light;overflow-x:clip}
+.mp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--plum);color:var(--butter);padding:calc(12px + env(safe-area-inset-top,0px)) var(--gutter-r) 12px var(--gutter-l)}
+.mp-top .logo{font-size:30px;letter-spacing:.04em}
+.mp-top .lang-btn{margin:0;color:var(--cream)}
+.mp-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--plum);padding:0 var(--gutter-r) 12px var(--gutter-l)}
+.mp-tabs button{min-height:46px;border:0;border-radius:999px;background:color-mix(in srgb,var(--cream) 14%,transparent);color:var(--cream);font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.mp-tabs button[aria-selected="true"]{background:var(--butter);color:var(--ink)}
+.menu-page main{max-width:760px;margin:0 auto}
+.menu-page .today{padding:22px var(--gutter-r) 10px var(--gutter-l)}
+.mp-hero{display:grid;grid-template-columns:1fr minmax(120px,38%);align-items:center;gap:8px;margin-bottom:18px}
+.mp-hero .hand{font-size:26px;line-height:1.1;color:var(--caramel-deep)}
+.mp-hero h1,.menu-page h2{font-size:clamp(46px,14vw,92px);color:var(--plum);margin:4px 0 10px}
+.mp-hero p{margin:0;font-weight:600;line-height:1.35}
+.mp-hero p span{display:block;font-weight:400;font-size:13px;color:var(--muted-dark)}
+.mp-hero img{width:100%;aspect-ratio:1;object-fit:contain}
+.menu-page .td-days{margin-bottom:22px}
+.menu-page .td-list{columns:1}
+.menu-page .td-pic{flex-basis:84px;width:84px;height:84px}
+.menu-page .td-g{scroll-margin-top:132px;margin-bottom:30px;break-inside:auto}
+.menu-page .td-g h3{font-size:32px}
+.menu-page .td-n b{display:inline}
+.menu-page .td-p{font-size:17px}
+.mp-lead{margin:0 0 14px;max-width:44ch}
+.mp-only{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.mp-only input{width:22px;height:22px;accent-color:var(--plum);margin:0}
+.mp-chips{position:sticky;top:58px;z-index:10;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;background:var(--cream);margin:6px calc(var(--gutter-r)*-1) 20px calc(var(--gutter-l)*-1);padding:9px var(--gutter-r) 9px var(--gutter-l);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.mp-chips::-webkit-scrollbar{display:none}
+.mp-chips a{flex:none;display:grid;place-items:center;min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);font-weight:600;font-size:14px;text-decoration:none}
+.mp-chips a.on{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+.menu-page .td-n .mp-d{display:block;margin:2px 0 3px;line-height:1.4}
+.menu-page .td-n .mp-w{background:none;padding:0;color:var(--muted-dark)}
+.menu-page .w0 .mp-w{background:var(--butter);color:var(--ink);padding:1px 9px}
+.menu-page .w2 .td-pic,.menu-page .w3 .td-pic{opacity:.72}
+.mp-foot{max-width:760px;margin:0 auto;padding:8px var(--gutter-r) calc(34px + env(safe-area-inset-bottom,0px)) var(--gutter-l);font-size:13px;color:var(--muted-dark)}
+.mp-foot p{margin:0 0 8px}
+.mp-foot .mark{margin:0;vertical-align:-3px}
+.mp-foot a{display:inline-grid;align-items:center;min-height:44px;font-weight:600;font-size:15px;color:var(--plum);text-underline-offset:3px}
+html[lang="ta"] .mp-hero h1,html[lang="ta"] .menu-page h2{font-size:clamp(30px,8.6vw,60px);line-height:1.2}
+html[lang="ta"] .menu-page .td-g h3{font-size:23px}
+html[lang="ta"] .mp-hero .hand{font-size:20px}
+.mp-top .logo span:nth-child(n){color:inherit}
+.mp-hero img,.menu-page .td-pic{border-radius:18px}
+.mp-top .pill{padding:8px 14px;font-size:14px;color:var(--cream)}
+.mp-top .lang-btn{margin-left:auto}

@@ -195,10 +195,10 @@
     const f = MENU.fruit[i];
     document.querySelectorAll("#fruitList button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
     const visual = f.img ? `<img src="${img(f.img)}" alt="${esc(f.name)} illusory fruit dessert">` : `<div class="blob">${esc(f.name)}</div>`;
-    $("#fruitView").innerHTML = `<div class="ring"></div>${visual}<ul class="layers">${f.layers.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
+    $("#fruitView").innerHTML = `<div class="ring"></div><div class="dish"><span class="plate"></span><span class="shade"></span>${visual}</div><ul class="layers">${f.layers.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
     $("#fruitDetail").innerHTML = `<span class="hand" style="font-size:26px">${esc(f.name)}, cut open</span>${addBtn(f.id)}`;
     renderBox(); // fresh buttons need their price / "in box" labels
-    if (!first) document.dispatchEvent(new CustomEvent("seren:fruit"));
+    if (!first) document.dispatchEvent(new CustomEvent("seren:fruit", { detail: { id: f.id } }));
   }
 
   function entremets() {
@@ -235,11 +235,12 @@
     $("#scoops").innerHTML = list.map(([name, base, fleck, pic]) => {
       const id = window.serenGelatoId(kind, name);
       return `<article class="scoop" data-pid="${esc(id)}">
-        ${kind === "bar" ? `<div class="drop bar"><img src="${img(pic)}" alt="${esc(name)} gelato bar, whole and bitten"></div>`
-          : `<div class="drop"><div class="ball" style="background:${esc(base)};--fleck:${esc(fleck)}">${pic ? `<img src="${img(pic)}" alt="">` : "<b></b>"}<i></i></div></div><div class="cone"></div>`}
+        ${pic && kind !== "bar" ? `<div class="cup"><img src="${img(pic)}" alt="${esc(name)} in a SEREN cup"></div>` : kind === "bar" ? `<div class="drop bar"><img src="${img(pic)}" alt="${esc(name)} gelato bar, whole and bitten"></div>`
+          : `<div class="drop"><div class="ball" style="background:${esc(base)};--fleck:${esc(fleck)}"><i></i><b></b></div></div><div class="cone"></div>`}
         <h3>${esc(name)}</h3>${addBtn(id)}
       </article>`;
     }).join("");
+    $("#cupNote").hidden = kind === "bar";
     document.querySelectorAll("#gTabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.k === kind)));
     renderBox(); // fresh buttons need their price / "in box" labels
     document.dispatchEvent(new CustomEvent("seren:scoops"));

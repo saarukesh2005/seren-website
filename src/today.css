@@ -16,7 +16,7 @@
 .td-g h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;margin:0 0 6px;color:var(--plum)}
 .td-g ul{list-style:none;margin:0;padding:0}
 .td-g li{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-.td-pic{flex:0 0 60px;width:60px;height:60px;border-radius:12px;object-fit:cover;background:var(--card)}
+.td-pic{flex:0 0 68px;width:68px;height:68px;border-radius:14px;object-fit:contain}
 .td-n{display:flex;gap:9px;align-items:flex-start;flex:1;min-width:0}
 .td-n b{font-weight:600;margin-right:8px}
 .td-n small{margin-right:8px;color:var(--muted-dark);font-size:13px}
@@ -45,17 +45,16 @@ html[lang="ta"] .td-days button{font-size:13px}
 .kitchen-note a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .kmenu li{align-items:center}
 .kmenu li .mark{margin-top:0}
-.kt{flex:0 0 52px;width:52px;height:52px;border-radius:10px;object-fit:cover}
+.kt{flex:0 0 52px;width:52px;height:52px;border-radius:10px;object-fit:contain}
 
 /* ---------- portfolio pictures ---------- */
-.fruit-view img{object-fit:cover}
-.ent-pic img{display:block;width:min(100%,380px);aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-bottom:26px}
-.scoop .ball img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover;z-index:1}
-.scoop .ball i{z-index:2}
-.scoop .drop.bar{width:150px;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#fff}
+.ent-pic img{display:block;width:min(100%,400px);max-height:300px;object-fit:contain;margin:0 auto 14px}
+.cup-note{margin:-14px 0 26px;font-weight:600}
+.scoops{gap:38px 20px}
+.scoops .scoop{flex:0 1 180px;align-content:start}
+.scoop .cup img{display:block;width:100%;height:auto;transition:rotate .5s var(--ease),translate .5s var(--ease);transform-origin:50% 100%}
+.scoop:hover .cup img{rotate:-5deg;translate:0 -6px}
+.scoop .drop.bar{width:170px;height:170px}
 .scoop .drop.bar img{width:100%;height:100%;object-fit:contain}
-.scoop{align-content:start}
-.scoops .scoop .addw{align-self:end}
-.bomb .paper .ph{aspect-ratio:8/7}
-.bomb .paper .ph img{object-position:50% 100%}
+@media (max-width:600px){.scoops{gap:30px 14px}.scoops .scoop{flex-basis:calc(50% - 14px)}}
 @media (hover:none){.pcard .ph .peek{display:none}}

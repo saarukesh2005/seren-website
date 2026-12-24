@@ -1,4 +1,4 @@
-/* "Today's menu": the section the shop's NFC tags and QR codes open (…/#today).
+/* "Today's menu": on the website (…/#today) and on the phone menu the shop's NFC tags and QR codes open (menu.html).
    Shows India's current day, moves on by itself at midnight, and lets guests look at the other days. */
 (function () {
   "use strict";
@@ -27,8 +27,7 @@
     const tag = soldOut ? "Sold out today" : shown === today ? STAGE[it.stage] : "";
     const card = it.id && CAT.get(it.id);
     const pic = it.pic || (card && card.img);
-    // gelato close-ups are small already; everything else has a small copy named t-<picture>
-    const src = pic && (pic.startsWith("gelato-") ? pic : `t-${pic}`);
+    const src = pic && `t-${pic}`; // the small copy
     return `<li class="${soldOut ? "out" : ""}">${src ? `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">` : ""}
       <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
       <span class="td-p">${esc(rupees(price))}</span></li>`;
@@ -45,6 +44,8 @@
       b.classList.toggle("is-today", d === today);
     });
     $("#todayList").innerHTML = D.menuFor(shown).map((g) => `<div class="td-g"><h3>${esc(g.group)}</h3><ul>${g.items.map(row).join("")}</ul></div>`).join("");
+    $("#todayPick").dataset.pick = theme.pick;
+    document.dispatchEvent(new CustomEvent("seren:today"));
     // the list's height changes, so the scroll animations below it must be measured again
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
@@ -56,7 +57,7 @@
     today = now;
     if (following) shown = today;
     render();
-    window.SEREN_BOX.refreshDays();
+    if (window.SEREN_BOX) window.SEREN_BOX.refreshDays(); // the phone menu has no order box
   }
   // Phones pause timers while locked, so the day is checked again whenever the page comes back.
   function waitForMidnight() { setTimeout(() => { newDay(); waitForMidnight(); }, D.msToMidnight() + 1000); }

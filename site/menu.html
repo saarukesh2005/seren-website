@@ -1,0 +1,2171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+jcM4yYTr9VFT+43yk568mF2xOfI1x10L3CPTEayYhE=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="SEREN Entremets">
+<meta property="og:description" content="Bomboloni, cookies, illusory fruit, entremets, gelato, chocolates and a wood-fired kitchen.">
+<meta property="og:image" content="img/bonbon-caramel.webp">
+<title>SEREN menu</title>
+<meta name="description" content="Today's menu at SEREN, and everything we make.">
+<meta name="theme-color" content="#662937">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+/* SEREN — layout: a sequence of full-bleed colour "slabs" taken from the cover (caramel / plum / butter / ink),
+   each slab one product family with its own motion moment; fixed nav + slide-in order box. */
+:root{
+  --caramel:#C89B6F; --plum:#662937; --aubergine:#57293A; --butter:#EBCB8B;
+  --cream:#F8EEDC; --ink:#140C0E; --ink-2:#22161A; --white:#FFFDF8; --veg:#119A3A; --nonveg:#D32D25;
+  --display:"Anton","Oswald",Impact,"Arial Narrow",sans-serif;
+  --body:"DM Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gutter-l:max(16px,env(safe-area-inset-left,0px)); --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  --caramel-deep:color-mix(in srgb,var(--caramel) 80%,#000);
+  --ink-2:color-mix(in srgb,var(--ink) 92%,#fff);
+  --ink-deep:color-mix(in srgb,var(--ink) 75%,#000);
+  --muted-dark:color-mix(in srgb,var(--ink) 72%,transparent);
+  --muted-light:color-mix(in srgb,var(--cream) 72%,transparent);
+  --card:color-mix(in srgb,var(--cream) 70%,var(--caramel));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--butter);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em;margin:0;text-wrap:balance}
+.hand{font-family:var(--hand);font-weight:600}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase}
+.slab{position:relative;padding-block:clamp(72px,10vw,140px);overflow:hidden}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);pointer-events:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.nav a,.nav button{pointer-events:auto}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.02em;text-decoration:none;line-height:1;display:flex}
+.logo span:nth-child(-n+2){color:var(--aubergine)} .logo span:nth-child(n+3){color:var(--butter)}
+.nav.solid{background:color-mix(in srgb,var(--ink) 82%,transparent);backdrop-filter:blur(10px);pointer-events:auto}
+.nav.solid .logo span:nth-child(-n+2){color:var(--caramel)}
+.links{display:flex;gap:22px;font-size:14px;font-weight:500}
+.links a{text-decoration:none;opacity:.85} .links a:hover{opacity:1;color:var(--butter)}
+.box-btn{display:flex;align-items:center;gap:8px;background:var(--butter);color:var(--ink);border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.box-btn:hover{filter:brightness(1.06)}
+.box-btn b{background:var(--ink);color:var(--butter);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.box-btn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.18) rotate(-4deg)}}
+@media (max-width:860px){.links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(100svh,920px);display:grid;place-items:center;overflow:hidden;background:var(--plum)}
+.hero .half{position:absolute;top:0;bottom:0;width:50%}
+.hero .half.l{left:0;background:var(--caramel)} .hero .half.r{right:0;background:var(--plum)}
+.hero-word{position:relative;z-index:2;display:flex;font-family:var(--display);font-size:clamp(120px,27vw,420px);line-height:.8;letter-spacing:-.01em;user-select:none}
+.hero-word span{display:inline-block;will-change:transform}
+.hero-word span:nth-child(-n+2){color:var(--aubergine)} .hero-word span:nth-child(n+3){color:var(--butter)}
+.hero .tag{position:absolute;z-index:3;font-size:clamp(14px,1.5vw,20px);letter-spacing:.1em;color:var(--white)}
+.hero .tag.tr{top:clamp(80px,12vh,120px);right:var(--gutter-r);margin-right:2vw}
+.hero .tag.bl{bottom:clamp(40px,8vh,90px);left:var(--gutter-l);margin-left:2vw}
+.hero .arrow{position:absolute;z-index:3;left:calc(var(--gutter-l) + 3vw);bottom:clamp(80px,14vh,150px);width:clamp(120px,20vw,280px);color:var(--ink)}
+.burst{position:absolute;z-index:3;width:clamp(48px,6vw,84px);color:var(--white)}
+.burst.a{top:clamp(80px,12vh,120px);left:calc(var(--gutter-l) + 3vw)} .burst.b{bottom:clamp(30px,6vh,70px);right:calc(var(--gutter-r) + 3vw)}
+.spin{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.floater{position:absolute;z-index:4;width:clamp(70px,10vw,150px);will-change:transform}
+.floater .fl-p,.floater img{display:block;width:100%;will-change:transform}
+.floater img{filter:drop-shadow(0 18px 24px rgba(20,12,14,.35))}
+.hero .cta{position:absolute;z-index:5;bottom:clamp(28px,6vh,64px);left:0;right:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-inline:16px}
+@media (max-width:600px){.hero .arrow{display:none}.hero .tag.bl{bottom:auto;top:clamp(110px,16vh,150px);left:auto;right:var(--gutter-r);margin-right:2vw}.hero .tag.tr{font-size:12px}.hero .cta{bottom:28px}}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;background:transparent;transition:background .3s var(--ease),color .3s var(--ease)}
+.pill:hover{filter:brightness(1.05)}
+.pill.fill{background:var(--ink);color:var(--butter);border-color:var(--ink)}
+.pill.light{color:var(--white)} .pill.light:hover{background:var(--white);color:var(--plum)}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--butter);color:var(--ink);overflow:hidden;border-block:2px solid var(--ink);padding-block:14px}
+.marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(26px,3.4vw,44px);text-transform:uppercase;padding-inline:22px;display:flex;align-items:center;gap:44px;white-space:nowrap}
+.marquee svg{width:28px;height:28px;color:var(--plum)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- intro ---------- */
+.intro{background:var(--ink)}
+.intro p.big{font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,6.4vw,92px);line-height:.95;margin:0;max-width:16ch}
+.intro .w{display:inline-block;transition:opacity .2s}
+.js-words .w{opacity:.18}
+.js-words .w.on{opacity:1}
+.intro .w.gold{color:var(--butter)}
+.intro .meta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:48px;color:var(--caramel)}
+.intro .meta div{display:grid;gap:4px} .intro .meta strong{font-family:var(--display);font-size:42px;color:var(--cream);font-weight:400;line-height:1}
+
+/* ---------- section heads ---------- */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:clamp(36px,5vw,64px)}
+.head h2{font-size:clamp(64px,11vw,170px)}
+.head p{max-width:42ch;margin:0;font-size:17px}
+.head .hand{font-size:28px;display:block;margin-bottom:8px}
+
+/* ---------- add button ---------- */
+.add{display:inline-flex;align-items:center;gap:6px;border:1.5px solid currentColor;background:transparent;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease)}
+.add:hover{transform:translateY(-1px)}
+.add.added{background:var(--ink);color:var(--butter);border-color:var(--ink)}
+.price{font-family:var(--display);font-size:22px}
+
+/* ---------- bomboloni (horizontal pin) ---------- */
+.bomb{background:var(--plum);padding-block:0}
+.bomb .pin{height:100svh;min-height:640px;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,44px);padding-top:70px}
+.bomb .head{margin-bottom:0}
+.bomb .head h2{color:var(--butter)}
+.bomb .rail{display:flex;gap:clamp(18px,2.4vw,32px);padding-left:var(--gutter-l);padding-right:20vw;width:max-content;will-change:transform}
+.paper{flex:0 0 clamp(260px,28vw,360px);background:#fbf8f1 repeating-linear-gradient(transparent 0 27px,#cfd8e6 27px 28px);color:var(--ink);border-radius:6px;padding:16px 16px 20px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55);display:grid;gap:10px;position:relative;transform:rotate(var(--r,0deg))}
+.paper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:#e7a3a3}
+.paper .ph{aspect-ratio:8/7;position:relative}
+.paper .ph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(70,35,20,.28));transition:transform .7s var(--ease)}
+.paper:hover .ph img{transform:scale(1.06) rotate(-2deg)}
+.paper h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;line-height:.95;margin:0}
+.paper .it{font-family:var(--hand);font-size:22px;color:var(--plum);line-height:1}
+.paper p{margin:0;font-size:14px;color:var(--muted-dark)}
+.paper .row{display:flex;justify-content:space-between;align-items:center}
+@media (max-width:760px){.bomb .pin{height:auto;min-height:0;padding-block:96px 72px}.bomb .rail{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:var(--gutter-r);padding-bottom:12px}.paper{scroll-snap-align:start;flex-basis:78vw}}
+
+/* ---------- cookies ---------- */
+.cookies{background:var(--caramel);color:var(--ink)}
+.cookies .head h2{color:var(--aubergine)}
+.cookie-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,3vw,44px) clamp(18px,2.5vw,32px)}
+.cookie-grid .cookie{flex:0 1 clamp(220px,22%,280px)}
+.cookie{display:grid;gap:12px;text-align:center;justify-items:center}
+.cookie .disc{width:min(100%,250px);aspect-ratio:1;position:relative;will-change:transform}
+.cookie .disc::after{content:"";position:absolute;z-index:-1;inset:auto 14% -3%;height:12%;border-radius:50%;background:rgba(60,20,20,.42);filter:blur(12px)}
+.cookie .disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cookie .disc{isolation:isolate;transition:scale .6s var(--ease)}.cookie:hover .disc{scale:1.05}
+.cookie h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;margin:0;line-height:1}
+.cookie p{margin:0;font-size:14px;max-width:28ch;color:var(--muted-dark)}
+.science{margin-top:56px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:center;font-family:var(--hand);font-size:24px;color:var(--aubergine)}
+
+/* ---------- illusory fruit ---------- */
+.fruit{background:var(--ink)}
+.fruit .head h2 em{font-style:normal;color:var(--butter)}
+.fruit-stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.fruit-view{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#2c1d21 0,#140c0e 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.fruit-view .ring{position:absolute;inset:4%;border:1px dashed rgba(235,203,139,.3);border-radius:50%}
+.fruit-view .dish{position:relative;width:64%;aspect-ratio:1;display:grid;place-items:center}
+.fruit-view .plate{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fffaf0 0 56%,#e9dcc4 57%,#fbf3e3 60% 92%,#e2d2b6 100%);box-shadow:0 30px 50px -18px rgba(0,0,0,.8)}
+.fruit-view .shade{position:absolute;left:24%;right:24%;bottom:17%;height:11%;border-radius:50%;background:rgba(70,40,25,.42);filter:blur(12px)}
+.fruit-view .dish img{position:absolute;inset:15%;width:70%;height:70%;object-fit:contain}
+.fruit-view .blob{position:relative;width:88%;aspect-ratio:1;border-radius:50%;background:var(--white)}
+.fruit-view .blob{display:grid;place-items:center;font-family:var(--display);font-size:clamp(40px,6vw,80px);text-transform:uppercase;color:var(--ink)}
+.fruit-view .layers{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0;padding:0 12%}
+.fruit-view .layers li{list-style:none;font-family:var(--hand);font-size:22px;line-height:1.1;color:var(--butter);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.fruit-view .layers li::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.fruit-list{display:grid;gap:2px;margin:0;padding:0}
+.fruit-list button{all:unset;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(248,238,220,.14);font-family:var(--display);font-size:clamp(26px,3.2vw,44px);text-transform:uppercase;color:rgba(248,238,220,.42);transition:color .3s,padding .4s var(--ease)}
+.fruit-list button:focus-visible{outline:2px solid var(--butter)}
+.fruit-list button[aria-selected="true"],.fruit-list button:hover{color:var(--cream);padding-left:14px}
+.fruit-list button small{font:500 13px var(--body);text-transform:none;color:var(--caramel);max-width:30ch;text-align:right}
+.fruit-detail{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--butter)}
+@media (max-width:860px){.fruit-stage{grid-template-columns:1fr}.fruit-view{aspect-ratio:auto;padding:28px 16px;border-radius:24px}.fruit-view .dish{width:min(82%,330px)}.fruit-view .layers{padding:0}}
+
+/* ---------- entremets ---------- */
+.ent{background:var(--aubergine)}
+.ent .head h2{color:var(--caramel)}
+.ent-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.cake{position:relative;width:min(100%,520px);margin-inline:auto;padding-top:40px;perspective:900px}
+.cake .stack{display:flex;flex-direction:column;width:56%;transform:rotateX(14deg);transform-origin:bottom}
+.cake .layer{position:relative;height:clamp(34px,5vw,58px);border-radius:6px;margin-top:-2px;box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),inset 0 4px 6px rgba(255,255,255,.12)}
+.cake .layer:first-child{border-radius:18px 18px 6px 6px;height:clamp(28px,4vw,44px)}
+.cake .layer span{position:absolute;left:calc(100% + 16px);top:50%;transform:translateY(-50%);font-family:var(--hand);font-size:22px;color:var(--butter);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.cake .layer span::before{content:"";width:28px;height:1px;background:currentColor}
+.cake .plate{width:62%;height:14px;margin:4px 0 0 -3%;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(6px)}
+.ent-tabs{display:grid;gap:10px}
+.ent-tabs button{all:unset;cursor:pointer;display:grid;gap:2px;padding:16px 20px;border-radius:12px;border:1px solid rgba(235,203,139,.2);transition:background .3s,border-color .3s}
+.ent-tabs button:focus-visible{outline:2px solid var(--butter)}
+.ent-tabs button[aria-selected="true"]{background:var(--plum);border-color:var(--butter)}
+.ent-tabs b{font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;line-height:1}
+.ent-tabs small{color:var(--caramel);font-size:14px}
+.ent-note{margin-top:20px;font-size:15px;color:var(--muted-light);max-width:46ch}
+@media (max-width:560px){.cake .stack{width:44%}}
+@media (max-width:860px){.ent-stage{grid-template-columns:1fr}.cake{width:62%;margin-left:0}}
+
+/* ---------- pastry ---------- */
+.pastry{background:var(--cream);color:var(--ink)}
+.pastry .head h2{color:var(--plum)}
+.pastry-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.pcard{grid-column:span 4;display:grid;gap:12px;align-content:start}
+.pcard:nth-child(1),.pcard:nth-child(2){grid-column:span 6}
+.pcard .ph{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:4/3;background:var(--card)}
+.pcard:nth-child(-n+2) .ph{aspect-ratio:16/11}
+.pcard .ph{background:radial-gradient(ellipse at 50% 42%,#fffaf0,var(--card) 78%)}
+.pcard .ph img{position:absolute;inset:6% 7%;width:86%;height:88%;object-fit:contain;transition:scale .9s var(--ease),opacity .5s}
+.pcard .ph img.alt{opacity:0}
+.pcard:hover .ph img.alt{opacity:1}.pcard:hover .ph img:not(:only-of-type):not(.alt){opacity:0}.pcard:hover .ph img{scale:1.06}
+.pcard .ph .peek{position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--butter);font-family:var(--hand);font-size:20px;padding:2px 12px;border-radius:999px}
+.pcard .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pcard h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;margin:0;line-height:1}
+.pcard p{margin:0;font-size:15px;color:var(--muted-dark)}
+@media (max-width:860px){.pcard,.pcard:nth-child(1),.pcard:nth-child(2){grid-column:span 12}}
+
+/* ---------- gelato ---------- */
+.gelato{background:var(--butter);color:var(--ink)}
+.gelato .head h2{color:var(--plum)}
+.g-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.g-tabs button{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:9px 18px;font-weight:600;cursor:pointer}
+.g-tabs button[aria-selected="true"]{background:var(--ink);color:var(--butter)}
+.scoops{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 18px}
+.scoops .scoop{flex:0 1 160px}
+.scoop .drop{display:grid;justify-items:center}
+.scoop{display:grid;justify-items:center;gap:10px;text-align:center}
+.scoop .ball{width:120px;aspect-ratio:1;border-radius:50% 50% 46% 46%;position:relative;box-shadow:inset -12px -16px 0 rgba(0,0,0,.08),inset 10px 10px 18px rgba(255,255,255,.35),0 18px 22px -14px rgba(60,30,20,.45);transition:transform .5s var(--ease)}
+.scoop .ball::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-6px;height:22px;border-radius:0 0 50% 50%/0 0 100% 100%;background:inherit;filter:brightness(.96);clip-path:polygon(0 0,8% 70%,16% 10%,26% 80%,36% 15%,48% 85%,58% 10%,70% 75%,80% 15%,90% 70%,100% 0,100% 0)}
+.scoop .ball i{position:absolute;inset:18% 24% auto auto;width:22%;height:16%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px)}
+.scoop .ball b{position:absolute;inset:auto auto 26% 22%;width:12px;height:12px;border-radius:50%;background:var(--fleck)}
+.scoop:hover .ball{transform:translateY(-8px) rotate(-6deg)}
+.scoop .cone{width:84px;height:92px;margin-top:-16px;clip-path:polygon(0 0,100% 0,50% 100%);background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(90,50,25,.45) 9px 11px),repeating-linear-gradient(-45deg,transparent 0 9px,rgba(90,50,25,.45) 9px 11px),linear-gradient(#d39a5c,#b07840)}
+.scoop h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:21px;margin:0;line-height:1}
+.g-facts{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.g-facts div{border-top:2px solid var(--ink);padding-top:12px}
+.g-facts strong{font-family:var(--display);font-weight:400;font-size:46px;display:block;line-height:1}
+
+/* ---------- chocolates ---------- */
+.choc{background:var(--ink-deep)}
+.choc .head h2{color:var(--butter)}
+.bonbon-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);align-items:end}
+.bonbon{display:grid;justify-items:center;gap:10px;text-align:center}
+.bonbon .bob{display:block;width:min(100%,190px);will-change:transform}
+.bonbon img{width:100%;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6));transition:transform .6s var(--ease)}
+.bonbon:hover img{transform:translateY(-14px) rotate(6deg) scale(1.05)}
+.bonbon h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:22px;margin:0;line-height:1}
+.bonbon p{margin:0;font-size:13px;color:var(--muted-light);max-width:22ch}
+.truffles{margin-top:clamp(56px,8vw,100px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.truffle{display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:20px;align-items:center;background:var(--ink-2);border-radius:20px;padding:18px}
+.truffle img{aspect-ratio:1;object-fit:contain;width:100%}
+.truffle h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;margin:0 0 6px;line-height:1}
+.truffle p{margin:0 0 14px;color:var(--muted-light);font-size:14px}
+@media (max-width:860px){.bonbon-row{grid-template-columns:repeat(2,minmax(0,1fr))}.truffles{grid-template-columns:1fr}.truffle{grid-template-columns:1fr}}
+
+/* ---------- focaccia & kitchen ---------- */
+.kitchen{background:var(--caramel);color:var(--ink)}
+.kitchen .head h2{color:var(--aubergine)}
+.slabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-bottom:clamp(60px,8vw,110px)}
+.slab-card{background:var(--card);border-radius:16px;overflow:hidden;display:grid;align-content:start;box-shadow:0 22px 34px -24px rgba(60,20,20,.7)}
+.slab-card .ph{aspect-ratio:16/11;overflow:hidden;padding:12px;background:radial-gradient(ellipse at 50% 42%,#fffaf0,#f3e3cc 80%)}
+.slab-card .ph img{width:100%;height:100%;object-fit:contain;transition:scale .9s var(--ease)}
+.slab-card:hover .ph img{scale:1.06}
+.slab-card .body{padding:16px 18px 18px;display:grid;gap:8px}
+.slab-card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:24px;line-height:1;margin:0;display:flex;gap:10px;align-items:flex-start}
+.slab-card p{margin:0;font-size:14px;color:var(--muted-dark)}
+.mark{flex:0 0 auto;width:16px;height:16px;border:2px solid currentColor;display:inline-grid;place-items:center;margin-top:3px}
+.mark::after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.mark.veg{color:var(--veg)} .mark.non{color:var(--nonveg)}
+.kmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px}
+.kmenu h3{font-family:var(--hand);font-weight:700;font-size:32px;color:var(--plum);margin:0 0 6px}
+.kmenu ul{list-style:none;margin:0;padding:0}
+.kmenu li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(20,12,14,.18);font-weight:500;cursor:default}
+.kmenu li[data-img]{cursor:zoom-in}
+.kmenu li:hover{color:var(--plum)}
+.kmenu li .mark-gap{flex:0 0 16px}
+.peekimg{position:fixed;z-index:60;left:0;top:0;width:280px;aspect-ratio:1;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .35s var(--ease);box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.peekimg.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peekimg img{width:100%;height:100%;object-fit:contain;background:#fdfbf6}
+@media (hover:none){.peekimg{display:none}}
+
+/* ---------- visit ---------- */
+.visit{background:var(--plum);text-align:center}
+.visit h2{font-size:clamp(60px,12vw,190px);color:var(--butter)}
+.visit p{max-width:52ch;margin:20px auto 0;font-size:18px}
+.visit .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;margin-top:28px;color:var(--caramel)}
+.visit .facts span{color:var(--cream)}
+.visit .cta{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{background:var(--caramel);color:var(--aubergine);overflow:hidden}
+footer .big{font-family:var(--display);font-size:clamp(120px,30vw,460px);line-height:.78;text-align:center;margin:0;padding-top:40px;display:flex;justify-content:center}
+footer .big span:nth-child(n+3){color:var(--plum)}
+footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:20px 28px;font-size:14px;color:var(--ink)}
+
+/* ---------- order box drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,6,7,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cream);color:var(--ink);transform:translateX(102%);transition:transform .5s var(--ease);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) 22px}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.drawer h2{font-family:var(--display);font-weight:400;font-size:44px;margin:0;text-transform:uppercase;line-height:1}
+.drawer .close{border:0;background:var(--ink);color:var(--cream);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:20px}
+.drawer ul{list-style:none;margin:0;padding:8px 0;overflow:auto;flex:1}
+.drawer li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(20,12,14,.12)}
+.drawer li img{width:52px;height:52px;border-radius:10px;object-fit:contain;background:var(--card)}
+.drawer li .n{font-weight:600;font-size:14px;line-height:1.25}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{position:relative;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:700;font-size:18px}
+.qty button::after{content:"";position:absolute;inset:-4px} /* 46 px tap area */
+.qty b{min-width:22px;text-align:center}
+.drawer .empty{flex:1;display:grid;place-content:center;text-align:center;gap:6px;color:var(--muted-dark)}
+.drawer .empty .hand{font-size:30px;color:var(--plum)}
+.drawer footer{background:none;color:var(--ink);display:grid;gap:10px;padding-top:14px}
+.drawer footer .pill{justify-content:center}
+.drawer .status{font-size:13px;color:var(--muted-dark);min-height:1.2em;text-align:center}
+.toast{position:fixed;z-index:90;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translate(-50%,-16px);opacity:0;visibility:hidden;background:var(--ink);color:var(--butter);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:transform .45s var(--ease),opacity .3s,visibility .3s}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* ---------- motion preferences ---------- */
+@media (prefers-reduced-motion:reduce){
+  .spin,.marquee .track,.cake .layer:first-child{animation:none}
+  *{transition-duration:.01ms!important}
+}
+
+/* − n + on a product card once it's in the box (big, thumb-friendly targets) */
+.step{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:var(--butter);border-radius:999px;padding:3px}
+.step button{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer;transition:background .2s}
+.step button:hover,.step button:focus-visible{background:color-mix(in srgb,var(--butter) 18%,transparent)}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step b{min-width:26px;text-align:center;font-size:16px}
+
+/* "Goes well with" inside the box */
+.also{padding:6px 0 4px;border-top:1px dashed var(--line,rgba(0,0,0,.12))}
+.also-h{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 8px;opacity:.7}
+.also ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.also li{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center}
+.also img{width:56px;height:56px;object-fit:contain;border-radius:12px}
+.also-n{display:grid;line-height:1.25} .also-n small{opacity:.7}
+.coupon input::placeholder{text-transform:none}
+
+/* sticky "View box" bar on phones */
+.boxbar{display:none}
+@media (max-width:760px){
+  .boxbar:not([hidden]){position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:var(--butter);font:inherit;font-weight:700;font-size:16px;box-shadow:0 14px 34px -12px rgba(0,0,0,.6);cursor:pointer;animation:bbIn .4s var(--ease) both}
+  .boxbar .bb-go{font-size:15px}
+  html.box-open .boxbar{display:none}
+  html.has-boxbar .pal-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  html.has-boxbar body{padding-bottom:84px}
+}
+@keyframes bbIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.boxbar{animation:none}}
+
+/* ---------- today's menu ---------- */
+.today{background:var(--cream);color:var(--ink);padding-block:clamp(72px,8vw,110px);scroll-margin-top:0}
+.today-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:26px}
+.today-head h2{font-size:clamp(52px,9vw,132px);color:var(--plum)}
+.today-head .hand{font-size:28px;display:block;margin-bottom:8px;color:var(--caramel-deep)}
+.today-head p{margin:0;font-size:17px;max-width:34ch}
+.today-head p span{display:block;font-size:13px;color:var(--muted-dark)}
+.td-days{display:flex;gap:6px;overflow-x:auto;padding-block:4px;margin-bottom:34px;scrollbar-width:none}
+.td-days::-webkit-scrollbar{display:none}
+.td-days button{flex:1 0 auto;min-width:46px;min-height:44px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;border-radius:999px;padding:8px 10px;font-weight:600;font-size:14px;cursor:pointer}
+.td-days button.is-today{border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+.td-days button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+.td-days button:focus-visible{outline-color:var(--plum);outline-offset:-4px}
+.td-list{columns:2 380px;column-gap:clamp(32px,5vw,80px)}
+.td-g{break-inside:avoid;margin-bottom:34px}
+.td-g h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;margin:0 0 6px;color:var(--plum)}
+.td-g ul{list-style:none;margin:0;padding:0}
+.td-g li{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.td-pic{flex:0 0 68px;width:68px;height:68px;border-radius:14px;object-fit:contain}
+.td-n{display:flex;gap:9px;align-items:flex-start;flex:1;min-width:0}
+.td-n b{font-weight:600;margin-right:8px}
+.td-n small{margin-right:8px;color:var(--muted-dark);font-size:13px}
+.td-n em{display:inline-block;font:600 12px/1.5 var(--body);padding:1px 9px;border-radius:999px;white-space:nowrap}
+.td-n em.new{background:var(--butter);color:var(--ink)}
+.td-n em.last{background:var(--plum);color:var(--cream)}
+.td-n em.sold{background:var(--ink);color:var(--cream)}
+.td-g li.out b,.td-g li.out .td-p{text-decoration:line-through;opacity:.55}
+.td-p{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.td-foot{margin:6px 0 0;font-size:13px;color:var(--muted-dark)}
+
+/* which day a product is on, above its Add button */
+.addw{display:inline-grid;justify-items:center;gap:6px}
+.avail{font:600 12px/1.3 var(--body);opacity:.85}
+.avail.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.paper .row .addw{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.pcard .row .addw{justify-items:end;flex:0 0 auto}
+.slab-card .addw,.truffle .addw{justify-items:start;justify-self:start}
+.kmenu li .kp{margin-left:auto;font-weight:600;white-space:nowrap}
+
+html[lang="ta"] .today-head h2{font-size:clamp(34px,5.4vw,84px)}
+html[lang="ta"] .td-g h3{font-size:21px;line-height:1.35}
+html[lang="ta"] .td-days button{font-size:13px}
+@media (max-width:600px){.td-days{gap:4px}.td-days button{min-width:42px;padding:8px 4px;font-size:13px}html[lang="ta"] .td-days{gap:3px}html[lang="ta"] .td-days button{min-width:0;padding:8px 3px;font-size:11.5px}}
+.kitchen-note{margin:26px 0 0;font-size:15px}
+.kitchen-note a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kmenu li{align-items:center}
+.kmenu li .mark{margin-top:0}
+.kt{flex:0 0 52px;width:52px;height:52px;border-radius:10px;object-fit:contain}
+
+/* ---------- portfolio pictures ---------- */
+.ent-pic img{display:block;width:min(100%,400px);max-height:300px;object-fit:contain;margin:0 auto 14px}
+.cup-note{margin:-14px 0 26px;font-weight:600}
+.scoops{gap:38px 20px}
+.scoops .scoop{flex:0 1 180px;align-content:start}
+.scoop .cup img{display:block;width:100%;height:auto;transition:rotate .5s var(--ease),translate .5s var(--ease);transform-origin:50% 100%}
+.scoop:hover .cup img{rotate:-5deg;translate:0 -6px}
+.scoop .drop.bar{width:170px;height:170px}
+.scoop .drop.bar img{width:100%;height:100%;object-fit:contain}
+@media (max-width:600px){.scoops{gap:30px 14px}.scoops .scoop{flex-basis:calc(50% - 14px)}}
+@media (hover:none){.pcard .ph .peek{display:none}}
+
+/* ---------- English / தமிழ் switch ---------- */
+.lang-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid color-mix(in srgb,var(--cream) 45%,transparent);background:color-mix(in srgb,var(--ink) 35%,transparent);
+  color:var(--cream);border-radius:999px;padding:4px 12px 4px 4px;font:600 13px/1 var(--body);cursor:pointer;pointer-events:auto;white-space:nowrap;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s var(--ease),border-color .25s,transform .2s var(--ease)}
+.lang-btn:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.lang-btn:active{transform:scale(.96)}
+.lang-btn:focus-visible{outline:2px solid var(--butter);outline-offset:3px}
+.lang-btn .lb-a{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--butter);color:var(--ink);font:700 13px/1 "Noto Sans Tamil",var(--body)}
+.lang-btn .lb-b{font-family:"Noto Sans Tamil",var(--body)}
+/* header: logo · section links (centred in the space) · language switch + box, as before */
+.nav .links{margin-inline:auto}
+.nav .lang-btn{margin-left:0}
+/* when there isn't room for the section links, they tuck away (as on phones) and the buttons move right */
+@media (max-width:960px){.nav .links{display:none}.nav .lang-btn{margin-left:auto}}
+@media (max-width:1180px){html[lang="ta"] .nav .links{display:none}html[lang="ta"] .nav .lang-btn{margin-left:auto}}
+.op-top .lang-btn{margin-left:auto;margin-right:8px}
+/* small phones: the switch shrinks to its round badge (EN / த) so the top bar stays on one line */
+@media (max-width:420px){.lang-btn{padding:4px}.lang-btn .lb-b{display:none}}
+html[lang="ta"] .box-btn{white-space:nowrap}
+@media (max-width:420px){html[lang="ta"] .box-btn{font-size:12.5px;padding:8px 12px}}
+html.lang-leaving body{opacity:0;transition:opacity .2s ease}
+
+/* ---------- Tamil typography: Tamil letters are taller and wider, and have no capitals ---------- */
+html[lang="ta"]{
+  --display:"Anton","Catamaran",Impact,"Arial Narrow",sans-serif;
+  --body:"DM Sans","Noto Sans Tamil",ui-sans-serif,system-ui,sans-serif;
+  --hand:"Caveat","Kavivanar",cursive;
+}
+html[lang="ta"] body{line-height:1.7}
+html[lang="ta"] .display{line-height:1.22;letter-spacing:0}
+html[lang="ta"] .head h2{font-size:clamp(36px,5.8vw,92px)}
+html[lang="ta"] .visit h2{font-size:clamp(40px,7vw,110px)}
+html[lang="ta"] .fruit .head h2 em{display:inline-block}
+html[lang="ta"] .intro p.big{font-size:clamp(24px,3.6vw,52px);line-height:1.35;max-width:24ch}
+html[lang="ta"] .hand{font-weight:400;line-height:1.35}
+html[lang="ta"] .head .hand{font-size:1.15em}
+html[lang="ta"] .head p{font-size:15px;line-height:1.75}
+html[lang="ta"] .eyebrow{letter-spacing:.04em}
+html[lang="ta"] .paper h3,html[lang="ta"] .cookie h3,html[lang="ta"] .pcard h3,html[lang="ta"] .truffle h3,html[lang="ta"] .slab-card h3,html[lang="ta"] .bonbon h3{font-size:19px;line-height:1.35}
+html[lang="ta"] .scoop h3{font-size:15px;line-height:1.35}
+html[lang="ta"] .paper .it{font-size:19px}
+html[lang="ta"] .fruit-list button{font-size:clamp(19px,2.2vw,28px);line-height:1.3}
+html[lang="ta"] .fruit-view .layers li,html[lang="ta"] .cake .layer span{font-size:17px}
+html[lang="ta"] .ent-tabs b{font-size:21px;line-height:1.3}
+html[lang="ta"] .marquee span{font-size:clamp(20px,2.6vw,34px);line-height:1.3}
+html[lang="ta"] .science{font-size:20px}
+html[lang="ta"] .kmenu h3{font-size:26px}
+html[lang="ta"] .drawer h2{font-size:30px;line-height:1.25}
+html[lang="ta"] .g-facts div,html[lang="ta"] .intro .meta div{font-size:13px;line-height:1.5}
+html[lang="ta"] .add,html[lang="ta"] .pill,html[lang="ta"] .box-btn{font-size:13px;line-height:1.3}
+html[lang="ta"] .g-tabs button{font-size:14px}
+html[lang="ta"] .links{gap:16px;font-size:13px}
+html[lang="ta"] .pay-amt{font-size:46px;line-height:1.2}
+html[lang="ta"] .pay-amt span{font-size:18px}
+html[lang="ta"] .co-form label,html[lang="ta"] .modes legend{font-size:13px;line-height:1.5}
+html[lang="ta"] .modes span{font-size:12.5px;padding:9px 6px;white-space:normal;line-height:1.3;height:100%;display:grid;place-items:center}
+html[lang="ta"] .tablebar button{font-size:12px}
+html[lang="ta"] .tablebar .tb-t{font-size:15px}
+html[lang="ta"] .ts-head h2{font-size:30px;line-height:1.25}
+html[lang="ta"] .op-card h1{font-size:clamp(30px,8vw,52px);line-height:1.25}
+html[lang="ta"] .steps{font-size:10px;line-height:1.35}
+html[lang="ta"] .extras h2{font-size:clamp(40px,8vw,110px)}
+/* the Tamil wordmark: செ on the dark side, ரென் on the light side (like SE | REN) */
+.wordmark-ta{font-family:"Catamaran","Noto Sans Tamil",sans-serif!important;font-weight:900!important}
+.hero-word.wordmark-ta{font-size:clamp(56px,20vw,320px);line-height:1.18;letter-spacing:-.03em;padding-bottom:.05em}
+.hero-word.wordmark-ta span{color:var(--butter)}
+.hero-word.wordmark-ta span:first-child{color:var(--aubergine)}
+.logo.wordmark-ta{font-size:22px;line-height:1.25;letter-spacing:0}
+.logo.wordmark-ta span{color:var(--butter)}
+.logo.wordmark-ta span:first-child{color:var(--aubergine)}
+.nav.solid .logo.wordmark-ta span:first-child{color:var(--caramel)}
+footer .big.wordmark-ta{font-size:clamp(56px,21vw,340px);line-height:1.2;letter-spacing:-.03em}
+footer .big.wordmark-ta span{color:var(--plum)}
+footer .big.wordmark-ta span:first-child{color:inherit}
+
+@media (max-width:600px){
+  html[lang="ta"] .head h2{font-size:clamp(32px,9vw,48px)}
+  html[lang="ta"] .cake .layer span{font-size:13px;white-space:normal;width:36vw;line-height:1.2}
+  html[lang="ta"] .fruit-view .layers li{font-size:14px;white-space:normal}
+  html[lang="ta"] .links{display:none}
+  html[lang="ta"] .modes{flex-wrap:wrap}
+}
+
+/* The phone menu (menu.html). Rows and colours come from today.css. */
+.menu-page{background:var(--cream);color:var(--ink);color-scheme:light;overflow-x:clip}
+.mp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--plum);color:var(--butter);padding:calc(12px + env(safe-area-inset-top,0px)) var(--gutter-r) 12px var(--gutter-l)}
+.mp-top .logo{font-size:30px;letter-spacing:.04em}
+.mp-top .lang-btn{margin:0;color:var(--cream)}
+.mp-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--plum);padding:0 var(--gutter-r) 12px var(--gutter-l)}
+.mp-tabs button{min-height:46px;border:0;border-radius:999px;background:color-mix(in srgb,var(--cream) 14%,transparent);color:var(--cream);font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.mp-tabs button[aria-selected="true"]{background:var(--butter);color:var(--ink)}
+.menu-page main{max-width:760px;margin:0 auto}
+.menu-page .today{padding:22px var(--gutter-r) 10px var(--gutter-l)}
+.mp-hero{display:grid;grid-template-columns:1fr minmax(120px,38%);align-items:center;gap:8px;margin-bottom:18px}
+.mp-hero .hand{font-size:26px;line-height:1.1;color:var(--caramel-deep)}
+.mp-hero h1,.menu-page h2{font-size:clamp(46px,14vw,92px);color:var(--plum);margin:4px 0 10px}
+.mp-hero p{margin:0;font-weight:600;line-height:1.35}
+.mp-hero p span{display:block;font-weight:400;font-size:13px;color:var(--muted-dark)}
+.mp-hero img{width:100%;aspect-ratio:1;object-fit:contain}
+.menu-page .td-days{margin-bottom:22px}
+.menu-page .td-list{columns:1}
+.menu-page .td-pic{flex-basis:84px;width:84px;height:84px}
+.menu-page .td-g{scroll-margin-top:132px;margin-bottom:30px;break-inside:auto}
+.menu-page .td-g h3{font-size:32px}
+.menu-page .td-n b{display:inline}
+.menu-page .td-p{font-size:17px}
+.mp-lead{margin:0 0 14px;max-width:44ch}
+.mp-only{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.mp-only input{width:22px;height:22px;accent-color:var(--plum);margin:0}
+.mp-chips{position:sticky;top:58px;z-index:10;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;background:var(--cream);margin:6px calc(var(--gutter-r)*-1) 20px calc(var(--gutter-l)*-1);padding:9px var(--gutter-r) 9px var(--gutter-l);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.mp-chips::-webkit-scrollbar{display:none}
+.mp-chips a{flex:none;display:grid;place-items:center;min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);font-weight:600;font-size:14px;text-decoration:none}
+.mp-chips a.on{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+.menu-page .td-n .mp-d{display:block;margin:2px 0 3px;line-height:1.4}
+.menu-page .td-n .mp-w{background:none;padding:0;color:var(--muted-dark)}
+.menu-page .w0 .mp-w{background:var(--butter);color:var(--ink);padding:1px 9px}
+.menu-page .w2 .td-pic,.menu-page .w3 .td-pic{opacity:.72}
+.mp-foot{max-width:760px;margin:0 auto;padding:8px var(--gutter-r) calc(34px + env(safe-area-inset-bottom,0px)) var(--gutter-l);font-size:13px;color:var(--muted-dark)}
+.mp-foot p{margin:0 0 8px}
+.mp-foot .mark{margin:0;vertical-align:-3px}
+.mp-foot a{display:inline-grid;align-items:center;min-height:44px;font-weight:600;font-size:15px;color:var(--plum);text-underline-offset:3px}
+html[lang="ta"] .mp-hero h1,html[lang="ta"] .menu-page h2{font-size:clamp(30px,8.6vw,60px);line-height:1.2}
+html[lang="ta"] .menu-page .td-g h3{font-size:23px}
+html[lang="ta"] .mp-hero .hand{font-size:20px}
+.mp-top .logo span:nth-child(n){color:inherit}
+.mp-hero img,.menu-page .td-pic{border-radius:18px}
+.mp-top .pill{padding:8px 14px;font-size:14px;color:var(--cream)}
+.mp-top .lang-btn{margin-left:auto}
+
+</style>
+
+</head>
+<body class="menu-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<!-- The phone menu: what the shop's QR codes and NFC tags open. It reads the same daily plan (src/daily.js) as the website. -->
+<header class="mp-top op-top">
+  <a class="logo" href="./" aria-label="SEREN website">SEREN</a>
+  <a class="pill light" href="./">Website</a>
+</header>
+<nav class="mp-tabs" role="tablist" aria-label="Menu">
+  <button type="button" role="tab" id="tabToday" data-view="today" aria-selected="true" aria-controls="today">Today</button>
+  <button type="button" role="tab" id="tabAll" data-view="everything" aria-selected="false" aria-controls="everything">Full menu</button>
+</nav>
+
+<main>
+  <section class="today mp-view" id="today" role="tabpanel" aria-labelledby="tabToday">
+    <div class="mp-hero">
+      <div><span class="hand" id="todayTheme"></span><h1 class="display" id="todayTitle" aria-live="polite">Today's menu</h1><p id="todayPick"></p></div>
+      <img id="pickPic" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+    </div>
+    <div class="td-days" id="todayDays" role="group" aria-label="Choose a day"></div>
+    <div class="td-list" id="todayList"></div>
+  </section>
+  <section class="today mp-view" id="everything" role="tabpanel" aria-labelledby="tabAll" hidden>
+    <h2 class="display">Full menu</h2>
+    <p class="mp-lead">Everything we make. The menu changes every day, so look for the items that are on today.</p>
+    <label class="mp-only"><input type="checkbox" id="onlyToday"> <span>Show only what is on today</span></label>
+    <div class="mp-chips" id="chips"></div>
+    <div id="allList"></div>
+  </section>
+</main>
+<footer class="mp-foot">
+  <p>Prices include GST. Made in small batches, so an item can finish before closing.</p>
+  <p><span class="mark veg" aria-hidden="true"></span> vegetarian &nbsp; <span class="mark non" aria-hidden="true"></span> non-vegetarian</p>
+  <a href="./">Visit the SEREN website</a>
+</footer>
+<script>
+/* SEREN menu content. Names and descriptions come from the SEREN recipe book.
+   Prices are not in the book: fill PRICE values (in rupees) when ready, or leave null to hide them. */
+window.SEREN_CONFIG = {
+  instagram: "seren",          // shown as @seren
+  whatsapp: "",                // e.g. "919876543210" (country code, no +). Empty hides the WhatsApp button.
+  fssai: "",                   // 14-digit FSSAI licence number, shown in the footer (the dashboard's number wins once ordering is on)
+  phone: "",                   // shown as text in the Visit section
+  address: "",                 // store address
+  hours: "",                   // e.g. "Tue–Sun · 11am–11pm"
+  currency: "₹",
+  api: "",                     // the order system's web address (Cloudflare Worker). Empty = orders go by WhatsApp / copy.
+  hideUnpriced: true,          // true = cards for products missing from the price list (src/daily.js) stay off the page. Ignored once ordering is on: the dashboard decides then.
+  palette: "SEREN Original",    // the site's colours: any name from palettes.js
+  showPalettePicker: false,    // preview tool; set true to try colours, false for customers
+};
+
+window.SEREN_MENU = {
+  bomboloni: [
+    { id: "bomb-tiramisu", name: "Bombolone al Tiramisù", en: "Tiramisu", desc: "Mascarpone & coffee cream, espresso-Kahlúa soak, ladyfinger crumb.", img: "bomb-tiramisu", notes: ["Mascarpone cream", "Coffee soak"] },
+    { id: "bomb-cheesecake", name: "Bombolone alla Cheesecake ai Mirtilli", en: "Blueberry cheesecake", desc: "Cream cheese filling with a bright blueberry compote.", img: "bomb-cheesecake", notes: ["Cream cheese", "Blueberry compote"] },
+    { id: "bomb-vanilla", name: "Bombolone alla Vaniglia", en: "Vanilla", desc: "Silky vanilla pastry cream that runs when you bite.", img: "bomb-vanilla", notes: ["Vanilla pastry cream"] },
+    { id: "bomb-hazelnut", name: "Bombolone alla Nocciola", en: "Hazelnut", desc: "Roasted hazelnut ganache, rich and nutty.", img: "bomb-hazelnut", notes: ["Hazelnut ganache"] },
+    { id: "bomb-strawberry", name: "Bombolone alla Fragola", en: "Strawberry", desc: "Strawberry cream with a ribbon of strawberry compote.", img: "bomb-strawberry", notes: ["Strawberry cream", "Compote"] },
+    { id: "bomb-chocolate", name: "Bombolone al Cioccolato", en: "Chocolate", desc: "Glossy dark chocolate ganache, finished with butter.", img: "bomb-chocolate", notes: ["Chocolate ganache"] },
+    { id: "bomb-miso", name: "Miso-Caramel Bombolone", en: "Miso caramel", desc: "White-miso caramel over a chocolate crémeux. Salty, sweet, deep.", img: "bomb-miso", notes: ["Miso caramel", "Chocolate crémeux"] },
+  ],
+
+  cookies: [
+    { id: "cookie-biscoff", name: "Biscoff", desc: "Brown-butter dough, Biscoff spread centre, cinnamon.", img: "cookie-biscoff" },
+    { id: "cookie-seasalt", name: "Sea Salt Chocochip", desc: "Chopped and whole dark chocolate, flaky salt on top.", img: "cookie-seasalt" },
+    { id: "cookie-brownie", name: "Brownie", desc: "70% dark chocolate, crackled top, fudgy middle.", img: "cookie-brownie" },
+    { id: "cookie-redvelvet", name: "Red Velvet Cream Cheese", desc: "Cocoa red velvet stuffed with cream cheese.", img: "cookie-redvelvet" },
+    { id: "cookie-hazelnut", name: "Hazelnut", desc: "Chocolate dough with a hazelnut spread core.", img: "cookie-hazelnut" },
+    { id: "cookie-matcha", name: "Matcha", desc: "Matcha dough, white chocolate chunks and ganache.", img: "cookie-matcha" },
+    { id: "cookie-triple", name: "Triple Chocolate", desc: "Charcoal-dark dough with dark, milk and white chocolate.", img: "cookie-triple" },
+  ],
+
+  fruit: [
+    { id: "fruit-strawberry", name: "Strawberry", desc: "Strawberry mousse around a strawberry centre, in a ruby shell.", img: "fruit-strawberry", layers: ["Red shell", "Strawberry mousse", "Strawberry filling"] },
+    { id: "fruit-cocoa", name: "Cocoa Pod", desc: "Dark chocolate mousse, hazelnut praline, cocoa sponge.", img: "fruit-cocoa", layers: ["Cocoa shell", "Dark chocolate mousse", "Hazelnut praline"] },
+    { id: "fruit-pear", name: "Pear", desc: "Pear mousse with a pear jelly heart on sponge.", img: "fruit-pear", layers: ["Pear shell", "Pear mousse", "Pear jelly insert", "Sponge"] },
+    { id: "fruit-banana", name: "Banana", desc: "Banana mousse with a salted caramel core.", img: "fruit-banana", layers: ["Banana shell", "Banana mousse", "Salted caramel"] },
+    { id: "fruit-coconut", name: "Coconut", desc: "Coconut mousse hiding a burst of liquid coconut water.", img: "fruit-coconut", layers: ["White shell", "Coconut mousse", "Coconut water sphere"] },
+    { id: "fruit-coffee", name: "Coffee Bean × Tiramisu", desc: "Coffee mousse and caramel ganache in dark chocolate.", img: "fruit-coffee", layers: ["Dark chocolate shell", "Coffee mousse", "Caramel ganache"] },
+    { id: "fruit-mango", name: "Mango", desc: "Mango cream-cheese mousse around a mango-lime insert.", img: "fruit-mango", layers: ["Mango shell", "Mango mousse", "Mango insert"] },
+    { id: "fruit-blueberry", name: "Blueberry", desc: "Blueberry mousse with a whole-berry insert.", img: "fruit-blueberry", layers: ["Blue shell", "Blueberry mousse", "Blueberry insert"] },
+    { id: "fruit-almond", name: "Almond", desc: "Almond mousse, almond praline and a caramel core.", img: "fruit-almond", layers: ["Almond shell", "Almond mousse", "Praline", "Caramel core"] },
+    { id: "fruit-raspberry", name: "Raspberry Noir", desc: "Dark chocolate and cream cheese mousse with a hidden raspberry gel, coated in red velvet.", img: "fruit-raspberry", layers: ["Red velvet coat", "Chocolate & cream cheese mousse", "Raspberry gel"] },
+    { id: "fruit-peanut", name: "Peanut", desc: "Silky peanut praline mousse with a rich, nutty centre.", img: "fruit-peanut", layers: ["Peanut shell", "Peanut praline mousse", "Nutty centre"] },
+  ],
+
+  entremets: [
+    { id: "ent-hazelnut", name: "Hazelnut Symphony", kicker: "Hazelnut chocolate entremet", img: "ent-hazelnut",
+      layers: [["Chocolate mirror glaze", "#3a1c16"], ["Hazelnut mousse", "#b88a5e"], ["Milk chocolate crémeux", "#7a4a2c"], ["Hazelnut praline crunch", "#c69c62"], ["Vanilla sponge", "#e9cf98"]] },
+    { id: "ent-strawberry", name: "Strawberry Entremet", kicker: "Bright and airy",
+      layers: [["Strawberry mirror glaze", "#b3203a"], ["Strawberry mousse", "#f2a7b4"], ["Strawberry crémeux", "#d9566c"], ["Strawberry gel", "#9e1b30"], ["Vanilla sponge", "#e9cf98"]] },
+    { id: "ent-whitebiscoff", name: "White Chocolate × Biscoff", kicker: "Toasted white chocolate", img: "ent-whitebiscoff",
+      layers: [["Dark chocolate glaze", "#2b1712"], ["Chocolate mousse", "#8a5a3c"], ["Biscuit ganache", "#c48a4f"], ["Chocolate sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
+    { id: "ent-hazelbiscoff", name: "Hazelnut × Biscoff", kicker: "Nutty, spiced, crunchy",
+      layers: [["Dark chocolate glaze", "#2b1712"], ["Hazelnut chocolate mousse", "#a0744d"], ["Biscoff ganache", "#c9894a"], ["Cocoa sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
+  ],
+
+  pastry: [
+    { id: "choux-almond", name: "Almond Praline Choux", desc: "Charcoal craquelin, almond praline heart, vanilla cream.", img: "choux-almond", hover: "choux-almond-x" },
+    { id: "choux-matcha", name: "Matcha Choux", desc: "Matcha craquelin, matcha cream, white chocolate ganache.", img: "choux-matcha", hover: "choux-matcha-x" },
+    { id: "croissant-butter", name: "Butter Croissant", desc: "Flaky, buttery layers, baked golden.", img: "croissant-butter" },
+    { id: "croissant-almond", name: "Almond Croissant", desc: "Topped with flaked almonds and a dusting of sugar.", img: "croissant-almond" },
+    { id: "croissant-chocolat", name: "Pain au Chocolat", desc: "Crisp laminated dough wrapped around dark chocolate.", img: "croissant-chocolat" },
+    { id: "croissant-suisse", name: "Chocolate Pain Suisse", desc: "Dark chocolate laminated pastry, filled and folded.", img: "croissant-suisse" },
+    { id: "fleurs-vanilla", name: "Vanilla Les Fleurs", desc: "A signature tart, piped petal by petal in vanilla.", img: "fleurs-vanilla" },
+    { id: "fleurs-pistachio", name: "Pistachio Les Fleurs", desc: "A signature tart, piped petal by petal in pistachio.", img: "fleurs-pistachio" },
+    { id: "fleurs-chocolate", name: "Chocolate Hazelnut Les Fleurs", desc: "A signature tart, piped petal by petal in chocolate hazelnut.", img: "fleurs-chocolate" },
+    { id: "ent-tiramisu", name: "Tiramisu Petit Gâteau", desc: "Our tiramisu, served as a petit gâteau.", img: "ent-tiramisu" },
+    { id: "ent-blossom", name: "Strawberry Blossom", desc: "A strawberry petit gâteau. Seasonal.", img: "ent-blossom" },
+    { id: "madeleine-doree", name: "Madeleine Dorée", desc: "A golden shell-shaped cake with a soft centre.", img: "madeleine-doree" },
+    { id: "madeleine-pistachio", name: "Pistachio Madeleine", desc: "A shell-shaped cake with a pistachio centre.", img: "madeleine-pistachio" },
+    { id: "madeleine-chocolate", name: "Dark Chocolate Madeleine", desc: "A dark chocolate shell cake with a chocolate centre.", img: "madeleine-chocolate" },
+    { id: "toast-classic", name: "Classic French Toast", desc: "Brioche soaked in crème anglaise, caramelised, with warm strawberry compote and strawberry gelato.", img: "toast-classic" },
+    { id: "toast-hazelnut", name: "Hazelnut French Toast", desc: "Deeply caramelised brioche with silky hazelnut praline and roasted hazelnut gelato.", img: "toast-hazelnut" },
+    { id: "toast-strawberry", name: "Strawberry & Mascarpone French Toast", desc: "Caramelised brioche with warm strawberry compote, strawberry gelato and mascarpone.", img: "toast-strawberry" },
+    { id: "choux-classic", name: "Choux au Craquelin", desc: "Crisp sugared crust over a light choux puff.", img: "choux-classic" },
+    { id: "tart-hazelnut", name: "Hazelnut Tart", desc: "Hazelnut chocolate filling in a crisp tart shell.", img: "tart-hazelnut" },
+    { id: "tart-citron", name: "Citron Tart", desc: "Lemon curd, almond frangipane, meringue, citron glaze.", img: "tart-citron" },
+    { id: "tiramisu", name: "Classic Tiramisù", desc: "Mascarpone cream and espresso-soaked ladyfingers.", img: "tiramisu" },
+  ],
+
+  gelato: {
+    signature: [
+      ["Salted Caramel & Charcoal", "#2a2422", "#c98a3e", "gelato-salted-caramel"], ["Mango & Cream Cheese", "#f2b33d", "#fff2d6", "gelato-mango-cream-cheese"],
+      ["Filter Coffee", "#7b5236", "#e8d2b6", "gelato-filter-coffee"], ["Caramelised Pineapple", "#f0c24b", "#c97b2a", "gelato-pineapple"],
+      ["Lotus Biscoff", "#c88a4e", "#f3e1c6", "gelato-lotus-biscoff"], ["Caramelised Banana", "#efd27a", "#a96a2e"],
+      ["Honey Caramelised Peach", "#f4a675", "#e8b24a", "gelato-peach"],
+      ["Banoffee Pecan", "#d9b26f", "#8a5a2c", "gelato-banoffee-pecan"], ["Toasted White Chocolate", "#e3bf95", "#fff2dc", "gelato-toasted-white"],
+      ["Strawberry Cheesecake", "#f0a9a8", "#c43a4a", "gelato-strawberry-cheesecake"], ["Malai Saffron Pista", "#ecdc9a", "#7f9a4a", "gelato-malai-saffron"],
+      ["Amarena", "#b03a5a", "#4a1226", "gelato-amarena"], ["Almond Praline", "#c08a55", "#7a4a26", "gelato-almond-praline"],
+      ["Lychee Raspberry", "#f3dfe2", "#a3203f", "gelato-lychee-raspberry"], ["Fig & Candied Almond", "#d9b79c", "#5a3226", "gelato-fig-almond"],
+    ],
+    classic: [
+      ["Coconut", "#f6f1e7", "#d9cbb3", "gelato-coconut"], ["Pistachio", "#a9c46c", "#e9efd0", "gelato-pistachio"], ["Fior di Latte", "#fbf7ee", "#eae0cc", "gelato-fior-di-latte"],
+      ["Hazelnut", "#b88a5e", "#e9d3b7", "gelato-hazelnut"], ["Chocolate", "#4b2a1e", "#8d5a3d"], ["Vanilla Bean", "#f5e7c4", "#3b2a1e", "gelato-vanilla-bean"],
+      ["Sapota (Chikoo)", "#a8774f", "#e2c4a1", "gelato-chikoo"], ["Strawberry", "#f08aa0", "#c4264a", "gelato-strawberry"], ["Jackfruit", "#f2c94c", "#e59a2c", "gelato-jackfruit"],
+      ["Dark Chocolate (sugar-free)", "#33201b", "#5d3a2c", "gelato-dark-chocolate"],
+    ],
+    sorbet: [
+      ["Mango", "#f7a928", "#ffd36b", "gelato-sorbet-mango"], ["Peach", "#f7b089", "#f4885c", "gelato-sorbet-peach"], ["Strawberry Mint", "#e8475f", "#7cc48a", "gelato-sorbet-strawberry-mint"],
+      ["Pineapple", "#f5d547", "#a7c957", "gelato-sorbet-pineapple"], ["Coco Colada", "#fdf6e3", "#f5d547"], ["Raw Mango & Chilli", "#c7d64f", "#d6402b"],
+      ["Sorbetto al Cioccolato", "#33201b", "#5d3a2c", "gelato-sorbet-cioccolato"],
+      ["Mango, Lime & Coconut Sundae", "#f7a928", "#b6d77a"],
+    ],
+    bar: [
+      ["Hazelnut Praliné", "#7a4630", "#d9a566", "bar-hazelnut"], ["Malai Saffron Pista", "#ecdfae", "#7f9a4a", "bar-malai"], ["Vanilla", "#8a5038", "#f5e7c4", "bar-vanilla"],
+      ["Dark Chocolate × Caramel", "#3b211a", "#c98a3e", "bar-dark-caramel"], ["Toasted White Chocolate × Raspberry", "#d9a566", "#a3203f", "bar-white-raspberry"],
+    ],
+  },
+
+  chocolates: {
+    truffles: [
+      { id: "truffle-classic", name: "Traditional Chocolate Truffle", desc: "Silky ganache, cocoa-dusted, flaky salt.", img: "truffle-classic" },
+      { id: "truffle-praline", name: "Praline Feuilletine Truffle", desc: "Hazelnut praline with crisp feuilletine.", img: "truffle-praline" },
+    ],
+    bonbons: [
+      { id: "bonbon-caramel", name: "Sea Salt Caramel", desc: "Fleur de sel caramel in a dark shell.", img: "bonbon-caramel" },
+      { id: "bonbon-almond", name: "Roasted Almond Praline", desc: "Roasted almond praline, amber shell.", img: "bonbon-almond" },
+      { id: "bonbon-coconut", name: "Coconut", desc: "Toasted coconut ganache, white shell.", img: "bonbon-coconut" },
+      { id: "bonbon-hazelnut", name: "Hazelnut Praline", desc: "Hazelnut praline over 811 ganache.", img: "bonbon-hazelnut" },
+      { id: "bonbon-coffee", name: "Coffee Espresso", desc: "A liquid espresso centre. Bite carefully.", img: "bonbon-coffee" },
+    ],
+  },
+
+  focaccia: [
+    { id: "sando-chicken", name: "Mangalorean Chicken Focaccia Sando", desc: "Mangalorean-spiced chicken, creamy sauce and fresh greens in soft golden focaccia.", img: "sando-chicken", veg: false, sando: true },
+    { id: "sando-mushroom", name: "Truffle-Mushroom Philly Focaccia Sando", desc: "Shaved mushrooms, capsicum and onions with our cheese dip and pickled jalapeños.", img: "sando-mushroom", sando: true },
+    { id: "slab-garlic", name: "Roasted Garlic Chicken & Jalapeño", desc: "Garlic-butter chicken, triple cheese, jalapeños, Tabasco honey.", img: "slab-garlic", veg: false },
+    { id: "slab-pepper", name: "Black Pepper Chicken & Charred Onion", desc: "Cracked pepper chicken, charred onion, garlic cream, curry leaf oil.", img: "slab-pepper", veg: false },
+    { id: "slab-paneer", name: "Spicy Peri Peri Paneer", desc: "Charred paneer, onion jam, mint labneh, smoked paprika oil.", img: "slab-paneer", veg: true },
+    { id: "slab-veg", name: "Mixed Vegetable Supreme", desc: "Seasonal vegetables, mozzarella, herb-infused olive oil.", img: "slab-veg", veg: true },
+  ],
+
+  kitchen: [
+    { group: "Soups", items: [
+      { name: "Roasted Chicken & Burnt Garlic Velouté", veg: false, thumb: "chicken-soup" },
+      { name: "Roasted Tomato & Charred Pepper", veg: true },
+    ]},
+    { group: "To begin", items: [
+      { name: "Mushroom Arancini, Garlic Aioli", veg: true, img: "arancini" },
+      { name: "Smoked Cheddar & Potato Croquettes, Sweet Chilli Jam", veg: true, img: "croquettes" },
+      { name: "The Charred: Chicken & Smoked Cheese, Cold Honey-Lemon", veg: false, img: "charred-pizza" },
+      { name: "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream", veg: true, thumb: "charred-paneer" },
+      { name: "Chargrilled Chicken Brochette, Honey-Mustard", veg: false, img: "brochette" },
+      { name: "French Onion Mousse & Potato Crisps", veg: true, img: "onion-mousse" },
+      { name: "Burrata & Hot Honey, Charred Sourdough", veg: true, img: "burrata" },
+    ]},
+    { group: "Mains", items: [
+      { name: "Charcoal Risotto, Wild Mushroom, Parmesan Foam", veg: true, img: "risotto-charcoal" },
+      { name: "Prawn Bisque Risotto, Aged Parmigiano Foam", veg: false, img: "risotto-prawn" },
+      { name: "Chicken Parmigiana", veg: false, img: "parmigiana" },
+      { name: "Roasted Vegetable Lasagna al Forno", veg: true, img: "lasagna" },
+      { name: "Suprême de Volaille, White Wine Velouté", veg: false, img: "supreme" },
+      { name: "Smoked & Fried Quail, BBQ Lacquer", veg: false, img: "quail" },
+    ]},
+    { group: "Outer coastal", items: [
+      { name: "Pollo Asado Tacos", veg: false, img: "tacos" },
+      { name: "Charred Corn Ribs, Smoked Brown Butter", veg: true },
+      { name: "Original Fried Chicken Wings, Tabasco Honey", veg: false, img: "wings" },
+      { name: "Tater Tots", veg: true },
+    ]},
+  ],
+};
+
+/* Tamil text for the customer website. Keys are the English text exactly as it appears; values are the Tamil.
+   To change a translation, edit the Tamil on the right. Product names follow the menu in src/menu.js. */
+(function () {
+  "use strict";
+  const words = {
+    /* page */
+    "SEREN Entremets": "செரென் ஆன்ட்ரமே",
+    "SEREN — entremets, bomboloni, cookies, illusory fruit desserts, gelato, chocolates and a wood-fired kitchen.": "செரென் — ஆன்ட்ரமே கேக்குகள், பொம்பொலோனி, குக்கீஸ், மாயப் பழ இனிப்புகள், ஜெலாட்டோ, சாக்லேட்டுகள் மற்றும் விறகடுப்பு சமையலறை.",
+    "Your SEREN order": "உங்கள் செரென் ஆர்டர்",
+    "Track your SEREN order and pay by UPI.": "உங்கள் செரென் ஆர்டரைப் பின்தொடர்ந்து UPI மூலம் பணம் செலுத்துங்கள்.",
+
+    /* navigation + sections */
+    "Main": "முதன்மை",
+    "SEREN home": "செரென் முகப்பு",
+    "Bomboloni": "பொம்பொலோனி",
+    "Cookies": "குக்கீஸ்",
+    "Illusory fruit": "மாயப் பழங்கள்",
+    "Illusory fruits": "மாயப் பழங்கள்",
+    "Entremets": "ஆன்ட்ரமே",
+    "Gelato": "ஜெலாட்டோ",
+    "Chocolates": "சாக்லேட்டுகள்",
+    "Kitchen": "சமையலறை",
+    "Bonbons": "போன்போன்கள்",
+    "Choux": "ஷூ",
+    "Focaccia": "ஃபொகாச்சா",
+    "Your box": "உங்கள் பெட்டி",
+    "ENTREMETS · PATISSERIE · KITCHEN": "ஆன்ட்ரமே · பேஸ்ட்ரி · சமையலறை",
+    "See the menu": "மெனுவைப் பாருங்கள்",
+    "Visit or order": "வருகை / ஆர்டர்",
+    "The house of SEREN": "செரென் இல்லம்",
+    "Filled to order. Layered by hand. Fruit that": "ஆர்டருக்கு ஏற்ப நிரப்பப்படும். கையால் அடுக்கப்படும். பழம் போலத் தெரியும், ஆனால் பழம்",
+    "isn't": "அல்ல.",
+    "fruit. Gelato churned every": "ஒவ்வொரு",
+    "morning.": "காலையும் புதிதாகக் கடையப்படும் ஜெலாட்டோ.",
+    "Gelato & sorbets": "ஜெலாட்டோ & சார்பே",
+
+    "Italian doughnuts, piped full": "நிரம்ப நிரப்பிய இத்தாலிய டோனட்கள்",
+    "Brioche dough proofed slowly, fried golden, rolled in sugar and filled the moment you order. One rule: it should run.": "மெதுவாகப் புளிக்கவைத்த பிரியோஷ் மாவு, பொன்னிறமாகப் பொரித்து, சர்க்கரையில் புரட்டி, நீங்கள் ஆர்டர் செய்த நொடியில் நிரப்பப்படுகிறது. ஒரே விதி: கடித்ததும் வழிய வேண்டும்.",
+    "80 g of dough, 10 g of extra": "80 கி மாவு, 10 கி கூடுதல்",
+    "Thick, crackled, gooey in the middle. Melted butter and both chopped and whole chocolate, baked at 175°C for 12 minutes.": "தடிமனான, மேலே வெடித்த, நடுவில் மென்மையான குக்கீ. உருக்கிய வெண்ணெய், நறுக்கிய மற்றும் முழு சாக்லேட், 175°C-ல் 12 நிமிடம் சுடப்படுகிறது.",
+    "melted butter": "உருக்கிய வெண்ணெய்",
+    "chopped + whole chocolate": "நறுக்கிய + முழு சாக்லேட்",
+    "175°C · 12 min": "175°C · 12 நிமிடம்",
+    "Trompe-l'œil": "கண்ணை ஏமாற்றும் கலை",
+    "It looks like fruit.": "பழம் போலத் தெரியும்.",
+    "It isn't.": "ஆனால் பழம் அல்ல.",
+    "A thin chocolate shell, coloured and shaped like the real thing, around a mousse and a hidden centre. Pick one to see what's inside.": "உண்மையான பழம் போலவே நிறமும் வடிவமும் கொண்ட மெல்லிய சாக்லேட் ஓடு, உள்ளே மூஸும் மறைந்திருக்கும் நடுப்பகுதியும். உள்ளே என்ன இருக்கிறது என்று பார்க்க ஒன்றைத் தேர்ந்தெடுங்கள்.",
+    "Petit gâteau": "சிறு கேக்",
+    "Our namesake. Five layers built from the bottom up, frozen, then glazed to a mirror. Choose one to watch it stack.": "எங்கள் பெயருக்குக் காரணமானது. கீழிருந்து மேலாக ஐந்து அடுக்குகள், உறையவைத்து, கண்ணாடி போல மெருகூட்டப்படுகிறது. அடுக்குகள் உருவாவதைப் பார்க்க ஒன்றைத் தேர்ந்தெடுங்கள்.",
+    "Mousse outside, a frozen insert in the middle, a crunchy layer for texture and a soft sponge at the base.": "வெளியே மூஸ், நடுவில் உறைந்த நிரப்பு, மொறுமொறுப்புக்கு ஒரு அடுக்கு, அடியில் மென்மையான ஸ்பாஞ்ச்.",
+    "Choux, tarts & tiramisù": "ஷூ, டார்ட் & டிராமிசு",
+    "The pastry case": "பேஸ்ட்ரி அலமாரி",
+    "Craquelin-topped choux, tarts with crisp shells and a tiramisù that's mostly mascarpone. Hover the choux to cut one open.": "மேலே கிராக்லின் கொண்ட ஷூ, மொறுமொறு ஓடுடைய டார்ட்கள், பெரும்பாலும் மஸ்கார்போனே நிறைந்த டிராமிசு. ஷூவை வெட்டிப் பார்க்க அதன் மேல் வையுங்கள்.",
+    "Made the Italian way": "இத்தாலிய முறையில் தயாரிப்பு",
+    "Gelato & sorbet": "ஜெலாட்டோ & சார்பே",
+    "Denser and silkier than ice cream: more milk, less cream, less air. Signature flavours you won't find anywhere else, the classics done right, and dairy-free sorbets.": "ஐஸ்கிரீமை விட அடர்த்தியானது, மென்மையானது: அதிக பால், குறைந்த க்ரீம், குறைந்த காற்று. வேறெங்கும் கிடைக்காத சிறப்புச் சுவைகள், சரியாகச் செய்த பாரம்பரியச் சுவைகள், பால் இல்லாத சார்பே.",
+    "Gelato range": "ஜெலாட்டோ வகைகள்",
+    "Signature": "சிறப்பு",
+    "Classic": "பாரம்பரியம்",
+    "Sorbet": "சார்பே",
+    "fat, so the flavour comes first": "கொழுப்பு, அதனால் சுவை முதலில்",
+    "air churned in, for a dense, silky scoop": "காற்று மட்டும், அடர்த்தியான மென்மையான ஸ்கூப்புக்கு",
+    "pasteurised fresh in-house": "எங்கள் சமையலறையிலேயே பாஸ்சரைஸ் செய்யப்படுகிறது",
+    "natural flavours": "இயற்கைச் சுவைகள்",
+    "Bonbons & truffles": "போன்போன்கள் & ட்ரஃபுள்கள்",
+    "Chocolate collection": "சாக்லேட் தொகுப்பு",
+    "\"Bonbon\" comes from the French bon, meaning good, said twice. Hand-painted shells in Callebaut chocolate, filled with caramel, praline, ganache or liquid espresso.": "\"போன்போன்\" என்பது பிரெஞ்சு மொழியில் \"நல்லது\" என்பதை இருமுறை சொல்வது. கையால் வண்ணம் தீட்டிய கல்லபாட் சாக்லேட் ஓடுகள், உள்ளே கேரமல், பிராலின், கனாஷ் அல்லது திரவ எஸ்பிரெசோ.",
+    "Focaccia slabs & the kitchen": "ஃபொகாச்சா துண்டுகள் & சமையலறை",
+    "Savoury side": "காரச் சுவைகள்",
+    "Single-serve focaccia slabs from a 72-hour dough, plus a full kitchen.": "72 மணி நேரம் புளிக்கவைத்த மாவில் ஒருவருக்கான ஃபொகாச்சா துண்டுகள், கூடவே முழு சமையலறை.",
+    "vegetarian": "சைவம்",
+    "non-vegetarian": "அசைவம்",
+    "Vegetarian": "சைவம்",
+    "Non-vegetarian": "அசைவம்",
+    "In store & online": "கடையிலும் ஆன்லைனிலும்",
+    "Come hungry": "பசியோடு வாருங்கள்",
+    "Build a box of anything on this page, then send it to us to order for pickup or delivery. Or just walk in: the case is full from opening.": "இந்தப் பக்கத்தில் உள்ள எதையும் பெட்டியில் சேர்த்து, பிக்கப் அல்லது டெலிவரிக்கு எங்களுக்கு அனுப்புங்கள். அல்லது நேரே வாருங்கள்: கடை திறந்ததிலிருந்தே அலமாரி நிறைந்திருக்கும்.",
+    "Open your box": "உங்கள் பெட்டியைத் திறக்கவும்",
+    "Bomboloni · Cookies · Entremets · Gelato · Chocolates · Kitchen": "பொம்பொலோனி · குக்கீஸ் · ஆன்ட்ரமே · ஜெலாட்டோ · சாக்லேட்டுகள் · சமையலறை",
+    "hover to cut open": "வெட்டிப் பார்க்க மேலே வையுங்கள்",
+    "Instagram": "இன்ஸ்டாகிராம்",
+    "Address": "முகவரி",
+    "Hours": "நேரம்",
+    "Phone": "தொலைபேசி",
+    "Fresh from the kitchen": "சமையலறையிலிருந்து புதிதாக",
+    "Choux & tarts": "ஷூ & டார்ட்",
+    "Focaccia slabs": "ஃபொகாச்சா துண்டுகள்",
+    /* common units the owner types next to prices */
+    "per piece": "ஒன்றுக்கு",
+    "piece": "ஒன்று",
+    "per scoop": "ஒரு ஸ்கூப்",
+    "per slab": "ஒரு துண்டு",
+    "per box": "ஒரு பெட்டி",
+    "box of 4": "4 கொண்ட பெட்டி",
+    "box of 6": "6 கொண்ட பெட்டி",
+    "box of 9": "9 கொண்ட பெட்டி",
+    "box of 12": "12 கொண்ட பெட்டி",
+    "6-inch cake": "6 அங்குல கேக்",
+    "8-inch cake": "8 அங்குல கேக்",
+    "500 ml tub": "500 மி.லி. டப்",
+    "per plate": "ஒரு தட்டு",
+    "per bowl": "ஒரு கிண்ணம்",
+    "New at SEREN": "செரெனில் புதியவை",
+
+    /* order box */
+    "+ Add to box": "+ பெட்டியில் சேர்",
+    "Sold out today": "இன்று தீர்ந்துவிட்டது",
+    "Sold out": "தீர்ந்துவிட்டது",
+    "Coming soon": "விரைவில்",
+    "Your box is empty": "உங்கள் பெட்டி காலியாக உள்ளது",
+    "Tap \"+ Add to box\" on anything you'd like.": "பிடித்தவற்றின் மேல் \"+ பெட்டியில் சேர்\" என்பதைத் தட்டுங்கள்.",
+    "Close your box": "பெட்டியை மூடு",
+    "Send order on WhatsApp": "வாட்ஸ்அப்பில் ஆர்டர் அனுப்பு",
+    "Copy order": "ஆர்டரை நகலெடு",
+    "Order copied. Paste it into a message to SEREN.": "ஆர்டர் நகலெடுக்கப்பட்டது. செரெனுக்கான செய்தியில் ஒட்டுங்கள்.",
+    "Track your last order →": "கடைசி ஆர்டரைப் பின்தொடர் →",
+    "Not available right now": "இப்போது கிடைக்காது",
+    "Subtotal": "துணைத் தொகை",
+    "Checkout": "செக்அவுட்",
+
+    /* checkout */
+    "← Back to your box": "← உங்கள் பெட்டிக்குத் திரும்பு",
+    "How would you like it?": "எப்படி வேண்டும்?",
+    "Dine-in": "இங்கேயே சாப்பிட",
+    "Pickup": "பிக்கப்",
+    "Delivery": "டெலிவரி",
+    "Your name": "உங்கள் பெயர்",
+    "Table number": "மேசை எண்",
+    "The number on your table": "உங்கள் மேசையில் உள்ள எண்",
+    "Mobile number": "மொபைல் எண்",
+    "10-digit mobile": "10 இலக்க மொபைல் எண்",
+    "(optional, for your bill on WhatsApp)": "(விருப்பம், வாட்ஸ்அப்பில் பில் பெற)",
+    "Delivery address": "டெலிவரி முகவரி",
+    "Pincode": "பின்கோடு",
+    "Day": "நாள்",
+    "Time": "நேரம்",
+    "Loading days…": "நாட்கள் ஏற்றப்படுகின்றன…",
+    "No days open right now": "இப்போது திறந்த நாட்கள் இல்லை",
+    "Anything we should know?": "நாங்கள் தெரிந்துகொள்ள வேண்டியது ஏதேனும்?",
+    "(optional)": "(விருப்பம்)",
+    "Message on the cake, allergies, gate code…": "கேக்கில் எழுத வேண்டியது, ஒவ்வாமை, வாயில் குறியீடு…",
+    "When will you pay?": "எப்போது பணம் செலுத்துவீர்கள்?",
+    "At the end": "இறுதியில்",
+    "Now, by UPI": "இப்போதே, UPI மூலம்",
+    "Have a code?": "கூப்பன் குறியீடு உள்ளதா?",
+    "e.g. WELCOME10": "எ.கா. WELCOME10",
+    "Apply": "பயன்படுத்து",
+    "Send me SEREN offers on WhatsApp": "செரென் சலுகைகளை வாட்ஸ்அப்பில் அனுப்புங்கள்",
+    "(you can stop any time)": "(எப்போது வேண்டுமானாலும் நிறுத்தலாம்)",
+    "Total": "மொத்தம்",
+    "Send to the kitchen": "சமையலறைக்கு அனுப்பு",
+    "Send to kitchen & pay by UPI": "சமையலறைக்கு அனுப்பி UPI-ல் செலுத்து",
+    "Place order & pay by UPI": "ஆர்டர் செய்து UPI-ல் செலுத்து",
+    "Placing your order…": "உங்கள் ஆர்டர் பதிவாகிறது…",
+    "Order on WhatsApp instead": "பதிலாக வாட்ஸ்அப்பில் ஆர்டர் செய்",
+    "Choose how you'd like your order": "ஆர்டரை எப்படிப் பெற விரும்புகிறீர்கள் என்று தேர்ந்தெடுங்கள்",
+    "Please tell us your name": "தயவுசெய்து உங்கள் பெயரைச் சொல்லுங்கள்",
+    "Please enter your table number": "தயவுசெய்து மேசை எண்ணை உள்ளிடுங்கள்",
+    "Please enter a 10-digit mobile number": "தயவுசெய்து 10 இலக்க மொபைல் எண்ணை உள்ளிடுங்கள்",
+    "Please enter your full delivery address": "தயவுசெய்து முழு டெலிவரி முகவரியை உள்ளிடுங்கள்",
+    "Please enter a 6-digit pincode": "தயவுசெய்து 6 இலக்க பின்கோடை உள்ளிடுங்கள்",
+    "Please choose a day and time": "தயவுசெய்து நாளையும் நேரத்தையும் தேர்ந்தெடுங்கள்",
+    "Pay by UPI": "UPI மூலம் செலுத்துங்கள்",
+    "Thank you": "நன்றி",
+    "In the kitchen": "சமையலறையில்",
+    "Pay later or track this order →": "பிறகு செலுத்த / ஆர்டரைப் பின்தொடர →",
+    "We're checking your payment for order": "ஆர்டர்",
+    ". You'll see it confirmed on your order page, usually within a few minutes.": "க்கான உங்கள் கட்டணம் சரிபார்க்கப்படுகிறது. பொதுவாகச் சில நிமிடங்களில் உங்கள் ஆர்டர் பக்கத்தில் உறுதிசெய்யப்படும்.",
+    "Track your order": "ஆர்டரைப் பின்தொடர்",
+    "Start a new box": "புதிய பெட்டி தொடங்கு",
+    "Order": "ஆர்டர்",
+    "is with the kitchen. Order more any time; when you're done, tap": "சமையலறையில் உள்ளது. எப்போது வேண்டுமானாலும் மேலும் ஆர்டர் செய்யலாம்; முடிந்ததும், திரையின் கீழே உள்ள",
+    "Ask for the bill": "பில் கேளுங்கள்",
+    "at the bottom of the screen.": "என்பதைத் தட்டுங்கள்.",
+    "Order something else": "வேறு ஏதாவது ஆர்டர் செய்",
+
+    /* payment */
+    "Pay": "செலுத்துங்கள்",
+    "Pay with GPay, PhonePe or any UPI app": "GPay, PhonePe அல்லது எந்த UPI ஆப்பிலும் செலுத்துங்கள்",
+    "Loading QR…": "QR ஏற்றப்படுகிறது…",
+    "Or pay to": "அல்லது இதற்குச் செலுத்துங்கள்:",
+    "Scan with any UPI app, or pay to": "எந்த UPI ஆப்பிலும் ஸ்கேன் செய்யுங்கள், அல்லது இதற்குச் செலுத்துங்கள்:",
+    "Payment details look wrong — please call the shop": "பணம் செலுத்தும் விவரங்கள் தவறாகத் தெரிகின்றன — தயவுசெய்து கடையை அழைக்கவும்",
+    "Copy UPI ID": "UPI ஐடியை நகலெடு",
+    "Copied": "நகலெடுக்கப்பட்டது",
+    "Select and copy the ID": "ஐடியைத் தேர்ந்தெடுத்து நகலெடுங்கள்",
+    "After paying, enter the 12-digit": "பணம் செலுத்திய பிறகு, உங்கள் ரசீதில் உள்ள 12 இலக்க",
+    "UPI Ref No. / UTR": "UPI Ref No. / UTR",
+    "from your payment receipt": "எண்ணை உள்ளிடுங்கள்",
+    "e.g. 412345678901": "எ.கா. 412345678901",
+    "I've paid": "செலுத்திவிட்டேன்",
+    "QR code couldn't load. Use the UPI ID below.": "QR ஏற்றப்படவில்லை. கீழே உள்ள UPI ஐடியைப் பயன்படுத்துங்கள்.",
+    "The UPI reference is 12 digits. Find it in your payment app's receipt.": "UPI குறிப்பு எண் 12 இலக்கங்கள். உங்கள் கட்டண ஆப்பின் ரசீதில் பாருங்கள்.",
+    "Online ordering isn't switched on yet.": "ஆன்லைன் ஆர்டர் இன்னும் தொடங்கவில்லை.",
+    "Couldn't reach SEREN. Check your internet and try again.": "செரெனை அணுக முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
+    "Something went wrong. Please try again.": "ஏதோ தவறு நடந்தது. மீண்டும் முயலுங்கள்.",
+    "Too many tries. Please wait a few minutes and try again.": "அதிக முயற்சிகள். சில நிமிடங்கள் கழித்து மீண்டும் முயலுங்கள்.",
+
+    /* table bar */
+    "Call waiter": "சர்வரை அழை",
+    "Our tab": "எங்கள் கணக்கு",
+    "Your table's tab": "உங்கள் மேசைக் கணக்கு",
+    "Loading your tab…": "உங்கள் கணக்கு ஏற்றப்படுகிறது…",
+    "Close": "மூடு",
+    "Total so far": "இதுவரை மொத்தம்",
+    "Paid. Thank you!": "செலுத்தப்பட்டது. நன்றி!",
+    "See your bill": "உங்கள் பில்லைப் பாருங்கள்",
+    "When you're ready, tap": "தயாரானதும்,",
+    ". We'll make one bill for the whole table.": "என்பதைத் தட்டுங்கள். முழு மேசைக்கும் ஒரே பில் தருவோம்.",
+    "We already know. Someone's coming!": "எங்களுக்குத் தெரியும். யாராவது வருகிறார்கள்!",
+    "We're bringing your bill": "உங்கள் பில்லைக் கொண்டு வருகிறோம்",
+    "A waiter is on the way": "சர்வர் வந்துகொண்டிருக்கிறார்",
+    "Nothing on your tab yet.": "உங்கள் கணக்கில் இன்னும் எதுவும் இல்லை.",
+    "Order from the menu and choose": "மெனுவிலிருந்து ஆர்டர் செய்து",
+    "Pay at the end": "இறுதியில் செலுத்து",
+    "Please scan the QR code on your table again": "உங்கள் மேசையில் உள்ள QR குறியீட்டை மீண்டும் ஸ்கேன் செய்யுங்கள்",
+
+    /* order page */
+    "Back to the menu": "மெனுவுக்குத் திரும்பு",
+    "Finding your order…": "உங்கள் ஆர்டரைத் தேடுகிறோம்…",
+    "Orders on this phone": "இந்த போனில் உள்ள ஆர்டர்கள்",
+    "Your orders": "உங்கள் ஆர்டர்கள்",
+    "Forget my orders on this device": "இந்த சாதனத்தில் என் ஆர்டர்களை அழித்துவிடு",
+    "Pick an order below.": "கீழே ஒரு ஆர்டரைத் தேர்ந்தெடுங்கள்.",
+    "Orders you place on this phone show up here. Open the link from your order to see it.": "இந்த போனில் நீங்கள் செய்யும் ஆர்டர்கள் இங்கே தெரியும். பார்க்க உங்கள் ஆர்டர் இணைப்பைத் திறக்கவும்.",
+    "Hmm.": "ம்ம்.",
+    "Try again": "மீண்டும் முயல்",
+    "Order not found": "ஆர்டர் கிடைக்கவில்லை",
+    "Order placed": "ஆர்டர் பதிவானது",
+    "Payment sent": "பணம் அனுப்பப்பட்டது",
+    "Payment confirmed": "பணம் உறுதியானது",
+    "Being made": "தயாராகிறது",
+    "Ready": "தயார்",
+    "Done": "முடிந்தது",
+    "On the way": "வந்துகொண்டிருக்கிறது",
+    "Ready to go": "அனுப்பத் தயார்",
+    "Coming to you": "உங்களிடம் வருகிறது",
+    "Served": "பரிமாறப்பட்டது",
+    "Waiting for payment": "பணத்திற்காகக் காத்திருக்கிறது",
+    "Payment sent, checking": "பணம் அனுப்பப்பட்டது, சரிபார்க்கிறோம்",
+    "Paid, confirmed": "செலுத்தப்பட்டது, உறுதியானது",
+    "Sent to kitchen, pay at the end": "சமையலறைக்கு அனுப்பப்பட்டது, இறுதியில் செலுத்தலாம்",
+    "Out for delivery": "டெலிவரிக்குப் புறப்பட்டது",
+    "Completed": "நிறைவுற்றது",
+    "Cancelled": "ரத்துசெய்யப்பட்டது",
+    "Expired (not paid)": "காலாவதியானது (செலுத்தவில்லை)",
+    "This order wasn't paid in time. If you've already paid, enter your UPI reference below and we'll sort it out.": "இந்த ஆர்டருக்கு நேரத்தில் பணம் செலுத்தப்படவில்லை. ஏற்கனவே செலுத்தியிருந்தால், கீழே UPI குறிப்பு எண்ணை உள்ளிடுங்கள், நாங்கள் சரிசெய்கிறோம்.",
+    "This order was cancelled. If you paid, we'll refund you. Questions? Call us.": "இந்த ஆர்டர் ரத்துசெய்யப்பட்டது. நீங்கள் செலுத்தியிருந்தால் திருப்பித் தருவோம். கேள்விகளா? எங்களை அழையுங்கள்.",
+    "You're paying at the end. Tap": "நீங்கள் இறுதியில் செலுத்துகிறீர்கள். தயாரானதும் மெனு பக்கத்தில்",
+    "on the menu page when you're ready.": "என்பதைத் தட்டுங்கள்.",
+    "We have your UPI reference": "உங்கள் UPI குறிப்பு எண்",
+    "and we're checking it with the bank.": "எங்களிடம் உள்ளது, வங்கியுடன் சரிபார்க்கிறோம்.",
+    "Need help?": "உதவி வேண்டுமா?",
+    "Need help? Call": "உதவி வேண்டுமா? அழையுங்கள்",
+    "Nothing on your tab yet. Order from the menu and choose": "உங்கள் கணக்கில் இன்னும் எதுவும் இல்லை. மெனுவிலிருந்து ஆர்டர் செய்து இதைத் தேர்ந்தெடுங்கள்:",
+    /* messages from the order system */
+    "Your box is empty.": "உங்கள் பெட்டி காலியாக உள்ளது.",
+    "That code doesn't exist": "அந்தக் குறியீடு இல்லை",
+    "That code isn't active yet": "அந்தக் குறியீடு இன்னும் செயல்படவில்லை",
+    "That code has expired": "அந்தக் குறியீடு காலாவதியாகிவிட்டது",
+    "That code has been fully used": "அந்தக் குறியீடு முழுமையாகப் பயன்படுத்தப்பட்டுவிட்டது",
+    "That code has just been fully used": "அந்தக் குறியீடு இப்போதுதான் முழுமையாகப் பயன்படுத்தப்பட்டது",
+    "You've already used this code": "இந்தக் குறியீட்டை ஏற்கனவே பயன்படுத்திவிட்டீர்கள்",
+    "Online orders are paused right now. Please message us instead.": "ஆன்லைன் ஆர்டர்கள் தற்போது நிறுத்தப்பட்டுள்ளன. தயவுசெய்து எங்களுக்குச் செய்தி அனுப்புங்கள்.",
+    "We're very busy right now. Please try again in a few minutes or message us.": "இப்போது மிகவும் பரபரப்பாக உள்ளோம். சில நிமிடங்கள் கழித்து முயலுங்கள் அல்லது செய்தி அனுப்புங்கள்.",
+    "We're very busy right now. Please try again in a few minutes.": "இப்போது மிகவும் பரபரப்பாக உள்ளோம். சில நிமிடங்கள் கழித்து முயலுங்கள்.",
+    "Sorry, we don't deliver to that pincode yet. Pickup is available.": "மன்னிக்கவும், அந்தப் பின்கோடுக்கு இன்னும் டெலிவரி இல்லை. பிக்கப் உண்டு.",
+    "We're not taking orders for that day": "அந்த நாளுக்கு ஆர்டர் எடுப்பதில்லை",
+    "That time isn't available any more. Please pick another.": "அந்த நேரம் இப்போது கிடைக்காது. வேறு நேரத்தைத் தேர்ந்தெடுங்கள்.",
+    "Entremets are made to order, so they can't be ordered at the table. Ask us, or pre-order for pickup.": "ஆன்ட்ரமே கேக்குகள் ஆர்டருக்கு ஏற்பச் செய்யப்படுவதால் மேசையிலிருந்து ஆர்டர் செய்ய முடியாது. எங்களிடம் கேளுங்கள், அல்லது பிக்கப்புக்கு முன்பதிவு செய்யுங்கள்.",
+    "To pay at the end, ask our staff to open your table. Or choose \"Now, by UPI\".": "இறுதியில் செலுத்த, உங்கள் மேசையைத் திறக்க எங்கள் ஊழியரிடம் கேளுங்கள். அல்லது \"இப்போதே, UPI மூலம்\" என்பதைத் தேர்ந்தெடுங்கள்.",
+    "Your table's bill has already been made. Please pay it, or ask us to add more.": "உங்கள் மேசையின் பில் ஏற்கனவே தயாராகிவிட்டது. அதைச் செலுத்துங்கள், அல்லது மேலும் சேர்க்க எங்களிடம் கேளுங்கள்.",
+    "Your table's bill is being made right now. Please ask us to add this.": "உங்கள் மேசையின் பில் இப்போது தயாராகிறது. இதைச் சேர்க்க எங்களிடம் கேளுங்கள்.",
+    "That UPI reference was already used for another order. Please check the number.": "அந்த UPI குறிப்பு எண் ஏற்கனவே வேறு ஆர்டருக்குப் பயன்படுத்தப்பட்டது. எண்ணைச் சரிபாருங்கள்.",
+    "We already have your payment reference. We're checking it.": "உங்கள் கட்டணக் குறிப்பு எண் ஏற்கனவே எங்களிடம் உள்ளது. சரிபார்க்கிறோம்.",
+    "This order can't take a payment now.": "இந்த ஆர்டருக்கு இப்போது பணம் செலுத்த முடியாது.",
+    "Choose dine-in, pickup or delivery": "இங்கேயே சாப்பிட, பிக்கப் அல்லது டெலிவரி என்பதைத் தேர்ந்தெடுங்கள்",
+    "Please choose a day and time.": "தயவுசெய்து நாளையும் நேரத்தையும் தேர்ந்தெடுங்கள்.",
+    "Something just sold out. Please check your box.": "ஏதோ ஒன்று இப்போதுதான் தீர்ந்துவிட்டது. உங்கள் பெட்டியைச் சரிபாருங்கள்.",
+    "A product in your box is no longer on the menu": "உங்கள் பெட்டியில் உள்ள ஒரு பொருள் இப்போது மெனுவில் இல்லை",
+    "Paying at the end only works from the QR code on your table": "இறுதியில் செலுத்துவது உங்கள் மேசையில் உள்ள QR குறியீட்டிலிருந்து மட்டுமே",
+    "You can rate an order once it's paid": "பணம் செலுத்திய பிறகுதான் மதிப்பிட முடியும்",
+    "Choose 1 to 5 stars": "1 முதல் 5 நட்சத்திரங்கள் தேர்ந்தெடுங்கள்",
+    "Call": "அழையுங்கள்",
+    "or": "அல்லது",
+    "WhatsApp us": "வாட்ஸ்அப்பில் தொடர்புகொள்ளுங்கள்",
+    "Order history": "ஆர்டர் வரலாறு",
+    "How was it?": "எப்படி இருந்தது?",
+    "Thanks for your rating!": "உங்கள் மதிப்பீட்டுக்கு நன்றி!",
+    "Your rating": "உங்கள் மதிப்பீடு",
+    "Tell us more (optional)": "மேலும் சொல்லுங்கள் (விருப்பம்)",
+    "Update": "புதுப்பி",
+    "Send": "அனுப்பு",
+    "Tap the stars first": "முதலில் நட்சத்திரங்களைத் தட்டுங்கள்",
+    "Thank you! We read every message.": "நன்றி! ஒவ்வொரு செய்தியையும் படிக்கிறோம்.",
+    "Thank you! Would you share it on Google?": "நன்றி! இதை கூகுளில் பகிர்வீர்களா?",
+    "Write a Google review →": "கூகுள் மதிப்புரை எழுதுங்கள் →",
+
+    /* menu: bomboloni */
+    "Bombolone al Tiramisù": "டிராமிசு பொம்பொலோனே",
+    "Bombolone alla Cheesecake ai Mirtilli": "புளூபெர்ரி சீஸ்கேக் பொம்பொலோனே",
+    "Bombolone alla Vaniglia": "வெனிலா பொம்பொலோனே",
+    "Bombolone alla Nocciola": "ஹேசல்நட் பொம்பொலோனே",
+    "Bombolone alla Fragola": "ஸ்ட்ராபெர்ரி பொம்பொலோனே",
+    "Bombolone al Cioccolato": "சாக்லேட் பொம்பொலோனே",
+    "Miso-Caramel Bombolone": "மிசோ-கேரமல் பொம்பொலோனே",
+    "Tiramisu": "டிராமிசு",
+    "Blueberry cheesecake": "புளூபெர்ரி சீஸ்கேக்",
+    "Vanilla": "வெனிலா",
+    "Hazelnut": "ஹேசல்நட்",
+    "Strawberry": "ஸ்ட்ராபெர்ரி",
+    "Chocolate": "சாக்லேட்",
+    "Miso caramel": "மிசோ கேரமல்",
+    "Mascarpone & coffee cream, espresso-Kahlúa soak, ladyfinger crumb.": "மஸ்கார்போனே & காபி க்ரீம், எஸ்பிரெசோ ஊறல், லேடிஃபிங்கர் தூள்.",
+    "Cream cheese filling with a bright blueberry compote.": "க்ரீம் சீஸ் நிரப்புடன் பளிச்சென்ற புளூபெர்ரி கம்போட்.",
+    "Silky vanilla pastry cream that runs when you bite.": "கடித்ததும் வழியும் மென்மையான வெனிலா பேஸ்ட்ரி க்ரீம்.",
+    "Roasted hazelnut ganache, rich and nutty.": "வறுத்த ஹேசல்நட் கனாஷ், செழுமையான கொட்டைச் சுவை.",
+    "Strawberry cream with a ribbon of strawberry compote.": "ஸ்ட்ராபெர்ரி கம்போட் கோடுடன் ஸ்ட்ராபெர்ரி க்ரீம்.",
+    "Glossy dark chocolate ganache, finished with butter.": "வெண்ணெய் சேர்த்த பளபளப்பான டார்க் சாக்லேட் கனாஷ்.",
+    "White-miso caramel over a chocolate crémeux. Salty, sweet, deep.": "சாக்லேட் க்ரெமு மேல் வெள்ளை மிசோ கேரமல். உப்பு, இனிப்பு, ஆழமான சுவை.",
+    "Mascarpone cream": "மஸ்கார்போனே க்ரீம்",
+    "Coffee soak": "காபி ஊறல்",
+    "Cream cheese": "க்ரீம் சீஸ்",
+    "Blueberry compote": "புளூபெர்ரி கம்போட்",
+    "Vanilla pastry cream": "வெனிலா பேஸ்ட்ரி க்ரீம்",
+    "Hazelnut ganache": "ஹேசல்நட் கனாஷ்",
+    "Strawberry cream": "ஸ்ட்ராபெர்ரி க்ரீம்",
+    "Compote": "கம்போட்",
+    "Chocolate ganache": "சாக்லேட் கனாஷ்",
+    "Chocolate crémeux": "சாக்லேட் க்ரெமு",
+
+    /* cookies */
+    "Biscoff": "பிஸ்காஃப்",
+    "Sea Salt Chocochip": "கடல் உப்பு சாக்கோசிப்",
+    "Brownie": "பிரவுனி",
+    "Red Velvet Cream Cheese": "ரெட் வெல்வெட் க்ரீம் சீஸ்",
+    "Matcha": "மாட்சா",
+    "Triple Chocolate": "டிரிபிள் சாக்லேட்",
+    "Brown-butter dough, Biscoff spread centre, cinnamon.": "பழுப்பு வெண்ணெய் மாவு, நடுவில் பிஸ்காஃப் ஸ்ப்ரெட், இலவங்கப்பட்டை.",
+    "Chopped and whole dark chocolate, flaky salt on top.": "நறுக்கிய மற்றும் முழு டார்க் சாக்லேட், மேலே கடல் உப்புத் துகள்கள்.",
+    "70% dark chocolate, crackled top, fudgy middle.": "70% டார்க் சாக்லேட், வெடித்த மேற்பரப்பு, மென்மையான நடுப்பகுதி.",
+    "Cocoa red velvet stuffed with cream cheese.": "க்ரீம் சீஸ் நிரப்பிய கோகோ ரெட் வெல்வெட்.",
+    "Chocolate dough with a hazelnut spread core.": "நடுவில் ஹேசல்நட் ஸ்ப்ரெட் கொண்ட சாக்லேட் மாவு.",
+    "Matcha dough, white chocolate chunks and ganache.": "மாட்சா மாவு, வெள்ளை சாக்லேட் துண்டுகள் மற்றும் கனாஷ்.",
+    "Charcoal-dark dough with dark, milk and white chocolate.": "கரி நிற மாவில் டார்க், மில்க் மற்றும் வெள்ளை சாக்லேட்.",
+
+    /* illusory fruit */
+    "Cocoa Pod": "கோகோ காய்",
+    "Pear": "பேரிக்காய்",
+    "Banana": "வாழைப்பழம்",
+    "Coconut": "தேங்காய்",
+    "Coffee Bean × Tiramisu": "காபி கொட்டை × டிராமிசு",
+    "Mango": "மாம்பழம்",
+    "Blueberry": "புளூபெர்ரி",
+    "Almond": "பாதாம்",
+    "Strawberry mousse around a strawberry centre, in a ruby shell.": "மாணிக்க நிற ஓட்டுக்குள் ஸ்ட்ராபெர்ரி மூஸ், நடுவில் ஸ்ட்ராபெர்ரி.",
+    "Dark chocolate mousse, hazelnut praline, cocoa sponge.": "டார்க் சாக்லேட் மூஸ், ஹேசல்நட் பிராலின், கோகோ ஸ்பாஞ்ச்.",
+    "Pear mousse with a pear jelly heart on sponge.": "ஸ்பாஞ்ச் மேல் பேரிக்காய் ஜெல்லி நடுவுடன் பேரிக்காய் மூஸ்.",
+    "Banana mousse with a salted caramel core.": "நடுவில் உப்பு கேரமலுடன் வாழைப்பழ மூஸ்.",
+    "Coconut mousse hiding a burst of liquid coconut water.": "உள்ளே இளநீர் வெடிப்பை மறைத்திருக்கும் தேங்காய் மூஸ்.",
+    "Coffee mousse and caramel ganache in dark chocolate.": "டார்க் சாக்லேட்டுக்குள் காபி மூஸ் மற்றும் கேரமல் கனாஷ்.",
+    "Mango cream-cheese mousse around a mango-lime insert.": "மாம்பழ-எலுமிச்சை நடுவைச் சுற்றி மாம்பழ க்ரீம் சீஸ் மூஸ்.",
+    "Blueberry mousse with a whole-berry insert.": "முழு பெர்ரி நடுவுடன் புளூபெர்ரி மூஸ்.",
+    "Almond mousse, almond praline and a caramel core.": "பாதாம் மூஸ், பாதாம் பிராலின், நடுவில் கேரமல்.",
+    "Red shell": "சிவப்பு ஓடு",
+    "Strawberry mousse": "ஸ்ட்ராபெர்ரி மூஸ்",
+    "Strawberry filling": "ஸ்ட்ராபெர்ரி நிரப்பு",
+    "Cocoa shell": "கோகோ ஓடு",
+    "Dark chocolate mousse": "டார்க் சாக்லேட் மூஸ்",
+    "Hazelnut praline": "ஹேசல்நட் பிராலின்",
+    "Pear shell": "பேரிக்காய் ஓடு",
+    "Pear mousse": "பேரிக்காய் மூஸ்",
+    "Pear jelly insert": "பேரிக்காய் ஜெல்லி நடு",
+    "Sponge": "ஸ்பாஞ்ச்",
+    "Banana shell": "வாழைப்பழ ஓடு",
+    "Banana mousse": "வாழைப்பழ மூஸ்",
+    "Salted caramel": "உப்பு கேரமல்",
+    "White shell": "வெள்ளை ஓடு",
+    "Coconut mousse": "தேங்காய் மூஸ்",
+    "Coconut water sphere": "இளநீர் உருண்டை",
+    "Dark chocolate shell": "டார்க் சாக்லேட் ஓடு",
+    "Coffee mousse": "காபி மூஸ்",
+    "Caramel ganache": "கேரமல் கனாஷ்",
+    "Mango shell": "மாம்பழ ஓடு",
+    "Mango mousse": "மாம்பழ மூஸ்",
+    "Mango insert": "மாம்பழ நடு",
+    "Blue shell": "நீல ஓடு",
+    "Blueberry mousse": "புளூபெர்ரி மூஸ்",
+    "Blueberry insert": "புளூபெர்ரி நடு",
+    "Almond shell": "பாதாம் ஓடு",
+    "Almond mousse": "பாதாம் மூஸ்",
+    "Praline": "பிராலின்",
+    "Caramel core": "கேரமல் நடு",
+
+    /* entremets */
+    "Hazelnut Symphony": "ஹேசல்நட் சிம்பொனி",
+    "Strawberry Entremet": "ஸ்ட்ராபெர்ரி ஆன்ட்ரமே",
+    "White Chocolate × Biscoff": "வெள்ளை சாக்லேட் × பிஸ்காஃப்",
+    "Hazelnut × Biscoff": "ஹேசல்நட் × பிஸ்காஃப்",
+    "Hazelnut chocolate entremet": "ஹேசல்நட் சாக்லேட் ஆன்ட்ரமே",
+    "Bright and airy": "பளிச்சென்ற, லேசான சுவை",
+    "Toasted white chocolate": "வறுத்த வெள்ளை சாக்லேட்",
+    "Nutty, spiced, crunchy": "கொட்டை, மசாலா, மொறுமொறுப்பு",
+    "Chocolate mirror glaze": "சாக்லேட் கண்ணாடி மெருகு",
+    "Hazelnut mousse": "ஹேசல்நட் மூஸ்",
+    "Milk chocolate crémeux": "மில்க் சாக்லேட் க்ரெமு",
+    "Hazelnut praline crunch": "ஹேசல்நட் பிராலின் மொறுமொறுப்பு",
+    "Vanilla sponge": "வெனிலா ஸ்பாஞ்ச்",
+    "Strawberry mirror glaze": "ஸ்ட்ராபெர்ரி கண்ணாடி மெருகு",
+    "Strawberry crémeux": "ஸ்ட்ராபெர்ரி க்ரெமு",
+    "Strawberry gel": "ஸ்ட்ராபெர்ரி ஜெல்",
+    "Dark chocolate glaze": "டார்க் சாக்லேட் மெருகு",
+    "Chocolate mousse": "சாக்லேட் மூஸ்",
+    "Biscuit ganache": "பிஸ்கட் கனாஷ்",
+    "Chocolate sponge": "சாக்லேட் ஸ்பாஞ்ச்",
+    "Chocolate wafer crust": "சாக்லேட் வேஃபர் அடி",
+    "Hazelnut chocolate mousse": "ஹேசல்நட் சாக்லேட் மூஸ்",
+    "Biscoff ganache": "பிஸ்காஃப் கனாஷ்",
+    "Cocoa sponge": "கோகோ ஸ்பாஞ்ச்",
+
+    /* pastry */
+    "Almond Praline Choux": "பாதாம் பிராலின் ஷூ",
+    "Matcha Choux": "மாட்சா ஷூ",
+    "Choux au Craquelin": "கிராக்லின் ஷூ",
+    "Hazelnut Tart": "ஹேசல்நட் டார்ட்",
+    "Citron Tart": "எலுமிச்சை டார்ட்",
+    "Classic Tiramisù": "கிளாசிக் டிராமிசு",
+    "Charcoal craquelin, almond praline heart, vanilla cream.": "கரி கிராக்லின், பாதாம் பிராலின் நடு, வெனிலா க்ரீம்.",
+    "Matcha craquelin, matcha cream, white chocolate ganache.": "மாட்சா கிராக்லின், மாட்சா க்ரீம், வெள்ளை சாக்லேட் கனாஷ்.",
+    "Crisp sugared crust over a light choux puff.": "லேசான ஷூ பஃப் மேல் மொறுமொறுப்பான சர்க்கரை மேல்தோல்.",
+    "Hazelnut chocolate filling in a crisp tart shell.": "மொறுமொறு டார்ட் ஓட்டில் ஹேசல்நட் சாக்லேட் நிரப்பு.",
+    "Lemon curd, almond frangipane, meringue, citron glaze.": "எலுமிச்சை கர்ட், பாதாம் ஃப்ராஞ்சிபேன், மெரிங்க், எலுமிச்சை மெருகு.",
+    "Mascarpone cream and espresso-soaked ladyfingers.": "மஸ்கார்போனே க்ரீம், எஸ்பிரெசோவில் ஊறிய லேடிஃபிங்கர்ஸ்.",
+
+    /* gelato & sorbet */
+    "Salted Caramel & Charcoal": "உப்பு கேரமல் & கரி",
+    "Mango & Cream Cheese": "மாம்பழம் & க்ரீம் சீஸ்",
+    "Filter Coffee": "ஃபில்டர் காபி",
+    "Caramelised Pineapple": "கேரமல் அன்னாசி",
+    "Lotus Biscoff": "லோட்டஸ் பிஸ்காஃப்",
+    "Caramelised Banana": "கேரமல் வாழைப்பழம்",
+    "Honey Caramelised Peach": "தேன் கேரமல் பீச்",
+    "Pistachio": "பிஸ்தா",
+    "Fior di Latte": "ஃபியோர் டி லாட்டே (பால்)",
+    "Vanilla Bean": "வெனிலா பீன்",
+    "Sapota (Chikoo)": "சப்போட்டா",
+    "Jackfruit": "பலாப்பழம்",
+    "Peach": "பீச்",
+    "Strawberry Mint": "ஸ்ட்ராபெர்ரி புதினா",
+    "Pineapple": "அன்னாசி",
+    "Coco Colada": "கோகோ கொலாடா",
+    "Raw Mango & Chilli": "மாங்காய் & மிளகாய்",
+    "Mango, Lime & Coconut Sundae": "மாம்பழம், எலுமிச்சை & தேங்காய் சண்டே",
+
+    /* chocolates */
+    "Traditional Chocolate Truffle": "பாரம்பரிய சாக்லேட் ட்ரஃபுள்",
+    "Praline Feuilletine Truffle": "பிராலின் ஃபுயேட்டின் ட்ரஃபுள்",
+    "Sea Salt Caramel": "கடல் உப்பு கேரமல்",
+    "Roasted Almond Praline": "வறுத்த பாதாம் பிராலின்",
+    "Hazelnut Praline": "ஹேசல்நட் பிராலின்",
+    "Coffee Espresso": "காபி எஸ்பிரெசோ",
+    "Silky ganache, cocoa-dusted, flaky salt.": "மென்மையான கனாஷ், கோகோ தூவல், உப்புத் துகள்கள்.",
+    "Hazelnut praline with crisp feuilletine.": "மொறுமொறு ஃபுயேட்டினுடன் ஹேசல்நட் பிராலின்.",
+    "Fleur de sel caramel in a dark shell.": "டார்க் ஓட்டுக்குள் கடல் உப்பு கேரமல்.",
+    "Roasted almond praline, amber shell.": "வறுத்த பாதாம் பிராலின், அம்பர் நிற ஓடு.",
+    "Toasted coconut ganache, white shell.": "வறுத்த தேங்காய் கனாஷ், வெள்ளை ஓடு.",
+    "Hazelnut praline over 811 ganache.": "811 கனாஷ் மேல் ஹேசல்நட் பிராலின்.",
+    "A liquid espresso centre. Bite carefully.": "நடுவில் திரவ எஸ்பிரெசோ. கவனமாகக் கடியுங்கள்.",
+
+    /* focaccia + kitchen */
+    "Roasted Garlic Chicken & Jalapeño": "வறுத்த பூண்டு சிக்கன் & ஜலபீனோ",
+    "Black Pepper Chicken & Charred Onion": "மிளகு சிக்கன் & கருக்கிய வெங்காயம்",
+    "Spicy Peri Peri Paneer": "காரமான பெரி பெரி பனீர்",
+    "Mixed Vegetable Supreme": "கலப்புக் காய்கறி சுப்ரீம்",
+    "Garlic-butter chicken, triple cheese, jalapeños, Tabasco honey.": "பூண்டு வெண்ணெய் சிக்கன், மூன்று வகை சீஸ், ஜலபீனோ, டபாஸ்கோ தேன்.",
+    "Cracked pepper chicken, charred onion, garlic cream, curry leaf oil.": "மிளகு சிக்கன், கருக்கிய வெங்காயம், பூண்டு க்ரீம், கறிவேப்பிலை எண்ணெய்.",
+    "Charred paneer, onion jam, mint labneh, smoked paprika oil.": "கருக்கிய பனீர், வெங்காய ஜாம், புதினா லப்னே, புகைத்த பாப்ரிகா எண்ணெய்.",
+    "Seasonal vegetables, mozzarella, herb-infused olive oil.": "பருவகாலக் காய்கறிகள், மொஸரெல்லா, மூலிகை ஆலிவ் எண்ணெய்.",
+    "Soups": "சூப்கள்",
+    "To begin": "தொடக்க உணவுகள்",
+    "Mains": "முதன்மை உணவுகள்",
+    "Outer coastal": "கடற்கரைச் சுவைகள்",
+    "Roasted Chicken & Burnt Garlic Velouté": "வறுத்த சிக்கன் & கருக்கிய பூண்டு சூப்",
+    "Roasted Tomato & Charred Pepper": "வறுத்த தக்காளி & கருக்கிய குடைமிளகாய் சூப்",
+    "Mushroom Arancini, Garlic Aioli": "காளான் அரான்சினி, பூண்டு அயோலி",
+    "Smoked Cheddar & Potato Croquettes, Sweet Chilli Jam": "புகைத்த செடார் & உருளைக்கிழங்கு குரோக்கெட், இனிப்பு மிளகாய் ஜாம்",
+    "The Charred: Chicken & Smoked Cheese, Cold Honey-Lemon": "தி சார்டு: சிக்கன் & புகைத்த சீஸ், குளிர் தேன்-எலுமிச்சை",
+    "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream": "தி சார்டு: பனீர் & கேரமல் வெங்காயம், வறுத்த பூண்டு க்ரீம்",
+    "Chargrilled Chicken Brochette, Honey-Mustard": "தணலில் சுட்ட சிக்கன் குச்சி, தேன்-கடுகு",
+    "French Onion Mousse & Potato Crisps": "ஃப்ரெஞ்ச் வெங்காய மூஸ் & உருளைக்கிழங்கு சிப்ஸ்",
+    "Burrata & Hot Honey, Charred Sourdough": "புர்ராட்டா & காரத் தேன், கருக்கிய சோர்டோ ரொட்டி",
+    "Charcoal Risotto, Wild Mushroom, Parmesan Foam": "கரி ரிசோட்டோ, காட்டுக் காளான், பார்மேசன் நுரை",
+    "Prawn Bisque Risotto, Aged Parmigiano Foam": "இறால் பிஸ்க் ரிசோட்டோ, பார்மிஜானோ நுரை",
+    "Chicken Parmigiana": "சிக்கன் பார்மிஜானா",
+    "Roasted Vegetable Lasagna al Forno": "வறுத்த காய்கறி லசானியா",
+    "Suprême de Volaille, White Wine Velouté": "சிக்கன் சுப்ரீம், ஒயிட் ஒயின் சாஸ்",
+    "Smoked & Fried Quail, BBQ Lacquer": "புகைத்து பொரித்த காடை, BBQ மெருகு",
+    "Pollo Asado Tacos": "பொல்லோ அசாடோ டாக்கோஸ்",
+    "Charred Corn Ribs, Smoked Brown Butter": "கருக்கிய சோள விலா, புகைத்த பழுப்பு வெண்ணெய்",
+    "Original Fried Chicken Wings, Tabasco Honey": "பொரித்த சிக்கன் விங்ஸ், டபாஸ்கோ தேன்",
+    "Tater Tots": "டேட்டர் டாட்ஸ்",
+
+    /* today's menu (src/daily.js) */
+    "Today": "இன்று",
+    "Today's menu": "இன்றைய மெனு",
+    "Pick of the day": "இன்றைய சிறப்பு",
+    "Choose a day": "ஒரு நாளைத் தேர்ந்தெடுங்கள்",
+    "New today": "இன்று புதிது",
+    "Last day this week": "இந்த வாரம் கடைசி நாள்",
+    "On today's menu": "இன்று கிடைக்கும்",
+    "Resting this week": "இந்த வாரம் இல்லை",
+    "Prices include GST. Made in small batches, so an item can finish before closing.": "விலையில் GST அடங்கும். சிறிய அளவில் தயாரிப்பதால், கடை மூடும் முன்பே சில தீர்ந்துவிடலாம்.",
+    "Not every dish is on every day.": "எல்லா உணவுகளும் தினமும் கிடைக்காது.",
+    "See today's menu": "இன்றைய மெனுவைப் பாருங்கள்",
+    "Choux au craquelin": "கிராக்லின் ஷூ",
+    "Light choux puffs under a crisp craquelin top, filled with praline or matcha cream. Hover to cut one open.": "மொறுமொறு கிராக்லின் மேல் கொண்ட மென்மையான ஷூ, உள்ளே பிராலின் அல்லது மாட்சா க்ரீம். வெட்டிப் பார்க்க மேலே வையுங்கள்.",
+    "Croissants, choux, tarts & more": "குரோசான், ஷூ, டார்ட் & பல",
+    "Choux under a crisp craquelin top, laminated croissants, flower-piped tarts, madeleines and French toast.": "மொறுமொறு கிராக்லின் ஷூ, அடுக்கடுக்கான குரோசான், மலர் வடிவ டார்ட், மேடலின் மற்றும் ஃப்ரெஞ்ச் டோஸ்ட்.",
+    "Gelato bars": "ஜெலாட்டோ பார்கள்",
+    "Focaccia & the kitchen": "ஃபொகாச்சா & சமையலறை",
+    "Focaccia sandos, single-serve slabs from a 72-hour dough, and a full kitchen.": "ஃபொகாச்சா சாண்டோ, 72 மணி நேரம் புளிக்கவைத்த மாவில் ஒருவருக்கான துண்டுகள், முழு சமையலறை.",
+    "Pastry": "பேஸ்ட்ரி",
+    "Raspberry Noir": "ராஸ்பெர்ரி நுவார்",
+    "Dark chocolate and cream cheese mousse with a hidden raspberry gel, coated in red velvet.": "டார்க் சாக்லேட், க்ரீம் சீஸ் மூஸ், உள்ளே மறைந்த ராஸ்பெர்ரி ஜெல், ரெட் வெல்வெட் மேற்பூச்சு.",
+    "Peanut": "வேர்க்கடலை",
+    "Silky peanut praline mousse with a rich, nutty centre.": "மென்மையான வேர்க்கடலை பிராலின் மூஸ், நடுவில் செறிவான கடலைச் சுவை.",
+    "Red velvet coat": "ரெட் வெல்வெட் பூச்சு",
+    "Chocolate & cream cheese mousse": "சாக்லேட் & க்ரீம் சீஸ் மூஸ்",
+    "Raspberry gel": "ராஸ்பெர்ரி ஜெல்",
+    "Peanut shell": "வேர்க்கடலை ஓடு",
+    "Peanut praline mousse": "வேர்க்கடலை பிராலின் மூஸ்",
+    "Nutty centre": "கடலைச் சுவை நடுப்பகுதி",
+    "Chocolate Pain Suisse": "சாக்லேட் பேன் சுவிஸ்",
+    "Vanilla Les Fleurs": "வெனிலா லே ஃப்ளர்",
+    "Pistachio Les Fleurs": "பிஸ்தா லே ஃப்ளர்",
+    "Chocolate Hazelnut Les Fleurs": "சாக்லேட் ஹேசல்நட் லே ஃப்ளர்",
+    "Tiramisu Petit Gâteau": "டிராமிசு சிறு கேக்",
+    "Strawberry Blossom": "ஸ்ட்ராபெர்ரி பிளாசம்",
+    "Dark Chocolate Madeleine": "டார்க் சாக்லேட் மேடலின்",
+    "Hazelnut French Toast": "ஹேசல்நட் ஃப்ரெஞ்ச் டோஸ்ட்",
+    "Strawberry & Mascarpone French Toast": "ஸ்ட்ராபெர்ரி & மஸ்கார்போனே ஃப்ரெஞ்ச் டோஸ்ட்",
+    "Banoffee Pecan": "பனோஃபி பெக்கன்",
+    "Toasted White Chocolate": "வறுத்த வெள்ளை சாக்லேட்",
+    "Strawberry Cheesecake": "ஸ்ட்ராபெர்ரி சீஸ்கேக்",
+    "Malai Saffron Pista": "மலாய் குங்குமப்பூ பிஸ்தா",
+    "Amarena": "அமரேனா செர்ரி",
+    "Almond Praline": "பாதாம் பிராலின்",
+    "Lychee Raspberry": "லிச்சி ராஸ்பெர்ரி",
+    "Fig & Candied Almond": "அத்தி & சர்க்கரை பாதாம்",
+    "Sorbetto al Cioccolato": "சாக்லேட் சார்பே",
+    "Hazelnut Praliné": "ஹேசல்நட் பிராலின்",
+    "Dark Chocolate × Caramel": "டார்க் சாக்லேட் × கேரமல்",
+    "Toasted White Chocolate × Raspberry": "வறுத்த வெள்ளை சாக்லேட் × ராஸ்பெர்ரி",
+    "Flaky, buttery layers, baked golden.": "மொறுமொறுவென அடுக்கடுக்காக, பொன்னிறமாகச் சுட்டது.",
+    "Topped with flaked almonds and a dusting of sugar.": "மேலே பாதாம் சீவல்களும் சர்க்கரைத் தூவலும்.",
+    "Crisp laminated dough wrapped around dark chocolate.": "டார்க் சாக்லேட்டைச் சுற்றிய மொறுமொறு அடுக்கு மாவு.",
+    "Dark chocolate laminated pastry, filled and folded.": "டார்க் சாக்லேட் அடுக்கு பேஸ்ட்ரி, நிரப்பி மடித்தது.",
+    "A signature tart, piped petal by petal in vanilla.": "வெனிலாவில் இதழ் இதழாக வரைந்த எங்கள் சிறப்பு டார்ட்.",
+    "A signature tart, piped petal by petal in pistachio.": "பிஸ்தாவில் இதழ் இதழாக வரைந்த எங்கள் சிறப்பு டார்ட்.",
+    "A signature tart, piped petal by petal in chocolate hazelnut.": "சாக்லேட் ஹேசல்நட்டில் இதழ் இதழாக வரைந்த எங்கள் சிறப்பு டார்ட்.",
+    "Our tiramisu, served as a petit gâteau.": "எங்கள் டிராமிசு, சிறு கேக் வடிவில்.",
+    "A strawberry petit gâteau. Seasonal.": "ஸ்ட்ராபெர்ரி சிறு கேக். பருவகாலத்தில் மட்டும்.",
+    "A golden shell-shaped cake with a soft centre.": "மென்மையான நடுப்பகுதியுடன் சிப்பி வடிவ பொன்னிற கேக்.",
+    "A shell-shaped cake with a pistachio centre.": "பிஸ்தா நடுப்பகுதியுடன் சிப்பி வடிவ கேக்.",
+    "A dark chocolate shell cake with a chocolate centre.": "சாக்லேட் நடுப்பகுதியுடன் டார்க் சாக்லேட் சிப்பி கேக்.",
+    "Brioche soaked in crème anglaise, caramelised, with warm strawberry compote and strawberry gelato.": "க்ரீம் ஆங்லேஸில் ஊறிய பிரியோஷ், கேரமலாக்கி, சூடான ஸ்ட்ராபெர்ரி காம்போட் மற்றும் ஸ்ட்ராபெர்ரி ஜெலாட்டோவுடன்.",
+    "Deeply caramelised brioche with silky hazelnut praline and roasted hazelnut gelato.": "நன்கு கேரமலாக்கிய பிரியோஷ், ஹேசல்நட் பிராலின் மற்றும் வறுத்த ஹேசல்நட் ஜெலாட்டோவுடன்.",
+    "Caramelised brioche with warm strawberry compote, strawberry gelato and mascarpone.": "கேரமலாக்கிய பிரியோஷ், சூடான ஸ்ட்ராபெர்ரி காம்போட், ஸ்ட்ராபெர்ரி ஜெலாட்டோ மற்றும் மஸ்கார்போனேவுடன்.",
+    "Mangalorean-spiced chicken, creamy sauce and fresh greens in soft golden focaccia.": "மங்களூர் மசாலா சிக்கன், க்ரீமி சாஸ், புதிய கீரைகள், மென்மையான ஃபொகாச்சாவில்.",
+    "Shaved mushrooms, capsicum and onions with our cheese dip and pickled jalapeños.": "மெல்லிய காளான், குடைமிளகாய், வெங்காயம், எங்கள் சீஸ் டிப் மற்றும் ஊறுகாய் ஹலபீன்யோ.",
+    "Slow Monday": "நிதானமான திங்கள்",
+    "Nut Tuesday": "நட்ஸ் செவ்வாய்",
+    "Madras Wednesday": "மெட்ராஸ் புதன்",
+    "Chocolate Thursday": "சாக்லேட் வியாழன்",
+    "Friday Table": "வெள்ளி விருந்து",
+    "Illusion Saturday": "மாயச் சனி",
+    "Sunday Brunch": "ஞாயிறு பிரஞ்ச்",
+    "Showpiece desserts": "சிறப்பு இனிப்புகள்",
+    "Bakery": "பேக்கரி",
+    "Trifles & warm desserts": "ட்ரைஃபிள் & சூடான இனிப்புகள்",
+    "Savoury": "கார வகைகள்",
+    "Pizza": "பீட்சா",
+    "Hot chocolate": "ஹாட் சாக்லேட்",
+    "Cold drinks": "குளிர் பானங்கள்",
+    "Mango Trompe-l'oeil": "மாய மாம்பழம்",
+    "Coffee Bean Trompe-l'oeil": "மாய காபி கொட்டை",
+    "Tender Coconut Trompe-l'oeil": "மாய இளநீர்",
+    "Almond Praline Choux au Craquelin": "பாதாம் பிராலின் கிராக்லின் ஷூ",
+    "Matcha Choux au Craquelin": "மாட்சா கிராக்லின் ஷூ",
+    "Butter Croissant": "வெண்ணெய் குரோசான்",
+    "Pain au Chocolat": "சாக்லேட் குரோசான்",
+    "Almond Croissant": "பாதாம் குரோசான்",
+    "Biscoff Cookie": "பிஸ்காஃப் குக்கீ",
+    "Sea Salt Choco-Chip Cookie": "கடல் உப்பு சாக்கோசிப் குக்கீ",
+    "Brownie Cookie": "பிரவுனி குக்கீ",
+    "Madeleine Dorée": "மேடலின்",
+    "Pistachio Madeleine": "பிஸ்தா மேடலின்",
+    "Classic French Toast": "கிளாசிக் ஃப்ரெஞ்ச் டோஸ்ட்",
+    "Dark Chocolate & Hazelnut Praline Trifle": "டார்க் சாக்லேட் & ஹேசல்நட் பிராலின் ட்ரைஃபிள்",
+    "Salted Caramel Trifle": "உப்பு கேரமல் ட்ரைஃபிள்",
+    "Toasted White Chocolate & Sea Salt Trifle": "வறுத்த வெள்ளை சாக்லேட் & கடல் உப்பு ட்ரைஃபிள்",
+    "Cookies & Cream Trifle": "குக்கீஸ் & க்ரீம் ட்ரைஃபிள்",
+    "Dark Chocolate (sugar-free)": "டார்க் சாக்லேட் (சர்க்கரை இல்லாதது)",
+    "Mango Sorbet": "மாம்பழ சார்பே",
+    "Website": "இணையதளம்",
+    "Full menu": "முழு மெனு",
+    "Everything we make. The menu changes every day, so look for the items that are on today.": "நாங்கள் செய்யும் அனைத்தும் இங்கே. மெனு தினமும் மாறும்; இன்று கிடைப்பவற்றைப் பாருங்கள்.",
+    "Show only what is on today": "இன்று கிடைப்பவை மட்டும்",
+    "Ask us today": "இன்று உண்டா எனக் கேளுங்கள்",
+    "Trifles": "ட்ரைஃபிள்",
+    "Visit the SEREN website": "SEREN இணையதளத்தைப் பாருங்கள்",
+    "SEREN menu": "SEREN மெனு",
+    "350 ml cup": "350 மி.லி கப்",
+    "Served in a 350 ml cup.": "350 மி.லி கப்பில் வழங்கப்படும்.",
+    "3 pieces": "3 துண்டுகள்",
+    "6 pieces": "6 துண்டுகள்",
+    "10-inch": "10 அங்குலம்",
+    "Mangalorean Chicken Focaccia Sando": "மங்களூர் சிக்கன் ஃபொகாச்சா சாண்டோ",
+    "Truffle-Mushroom Philly Focaccia Sando": "ட்ரஃபுள் காளான் ஃபில்லி ஃபொகாச்சா சாண்டோ",
+    "Mushroom Arancini, Aioli": "காளான் அரான்சினி, அயோலி",
+    "Podi Ghee Garlic Bread": "பொடி நெய் பூண்டு ரொட்டி",
+    "Korean Cream Cheese Garlic Bread": "கொரியன் க்ரீம் சீஸ் பூண்டு ரொட்டி",
+    "Chips & French Onion Dip": "சிப்ஸ் & ஃப்ரெஞ்ச் வெங்காய டிப்",
+    "Margherita": "மார்கரீட்டா",
+    "Peri Peri Paneer & Onion Jam": "பெரி பெரி பனீர் & வெங்காய ஜாம்",
+    "Bonbon Box": "போன்போன் பெட்டி",
+    "Chocolat Chaud": "பாரம்பரிய ஹாட் சாக்லேட்",
+    "Toasted Blonde Hot Chocolate": "வறுத்த பிளாண்ட் ஹாட் சாக்லேட்",
+    "Hazelnut Praline Hot Chocolate": "ஹேசல்நட் பிராலின் ஹாட் சாக்லேட்",
+    "Chocolate Milk": "சாக்லேட் மில்க்",
+    "Strawberry Milk": "ஸ்ட்ராபெர்ரி மில்க்",
+    "Salted Caramel Milk": "உப்பு கேரமல் மில்க்",
+    "Virgin Mojito": "வர்ஜின் மொஹிட்டோ",
+    "Peach Iced Tea": "பீச் ஐஸ்டு டீ",
+    "Lychee Lemonade": "லிச்சி லெமனேட்",
+    "Mango Passion Cooler": "மாம்பழ பேஷன் கூலர்",
+    "Soft Drink": "குளிர்பானம்",
+    "Coke, Diet Coke or Sprite Zero": "கோக், டயட் கோக் அல்லது ஸ்பிரைட் ஜீரோ",
+    "Monday": "திங்கட்கிழமை",
+    "Mon": "திங்",
+    "Monday's menu": "திங்கள் மெனு",
+    "Back on Monday": "மீண்டும்: திங்கள்",
+    "Tuesday": "செவ்வாய்க்கிழமை",
+    "Tue": "செவ்",
+    "Tuesday's menu": "செவ்வாய் மெனு",
+    "Back on Tuesday": "மீண்டும்: செவ்வாய்",
+    "Wednesday": "புதன்கிழமை",
+    "Wed": "புத",
+    "Wednesday's menu": "புதன் மெனு",
+    "Back on Wednesday": "மீண்டும்: புதன்",
+    "Thursday": "வியாழக்கிழமை",
+    "Thu": "வியா",
+    "Thursday's menu": "வியாழன் மெனு",
+    "Back on Thursday": "மீண்டும்: வியாழன்",
+    "Friday": "வெள்ளிக்கிழமை",
+    "Fri": "வெள்",
+    "Friday's menu": "வெள்ளி மெனு",
+    "Back on Friday": "மீண்டும்: வெள்ளி",
+    "Saturday": "சனிக்கிழமை",
+    "Sat": "சனி",
+    "Saturday's menu": "சனி மெனு",
+    "Back on Saturday": "மீண்டும்: சனி",
+    "Sunday": "ஞாயிற்றுக்கிழமை",
+    "Sun": "ஞாயி",
+    "Sunday's menu": "ஞாயிறு மெனு",
+    "Back on Sunday": "மீண்டும்: ஞாயிறு",
+
+    /* item choices (size, add-ons), charges, table PIN */
+    "Required": "தேவை",
+    "Optional": "விருப்பம்",
+    "Pick any": "எத்தனையும் தேர்ந்தெடுக்கலாம்",
+    "None": "எதுவும் வேண்டாம்",
+    "Size": "அளவு",
+    "Flavour": "சுவை",
+    "Add-ons": "கூடுதல் சேர்க்கைகள்",
+    "Extras": "கூடுதல்",
+    "Small": "சிறியது",
+    "Regular": "வழக்கமானது",
+    "Medium": "நடுத்தரம்",
+    "Large": "பெரியது",
+    "Extra large": "மிகப் பெரியது",
+    "Nutella": "நியூட்டெல்லா",
+    "Extra cream": "கூடுதல் க்ரீம்",
+    "That choice isn't available any more. Please pick again.": "அந்தத் தேர்வு இப்போது இல்லை. மீண்டும் தேர்ந்தெடுங்கள்.",
+    "Packing": "பேக்கிங்",
+    "Discount": "தள்ளுபடி",
+    "Goes well with": "இதனுடன் சேர்த்து சுவைக்க",
+    "Or open": "அல்லது திறக்க",
+    "Used only for this order — never shared.": "இந்த ஆர்டருக்கு மட்டுமே பயன்படும் — யாருடனும் பகிரப்படாது.",
+    "View box": "பெட்டியைப் பார்",
+    "Taxes included. The final amount is confirmed when you place your order.": "வரிகள் உட்பட. நீங்கள் ஆர்டர் செய்யும்போது இறுதித் தொகை உறுதிசெய்யப்படும்.",
+    "GST is added to these prices. The final amount is confirmed when you place your order.": "இந்த விலைகளுடன் GST சேர்க்கப்படும். நீங்கள் ஆர்டர் செய்யும்போது இறுதித் தொகை உறுதிசெய்யப்படும்.",
+    "Round-off": "முழு ரூபாய் சீர்செய்தல்",
+    "on your final bill": "உங்கள் இறுதிப் பில்லில்",
+    "Estimated total": "மதிப்பிடப்பட்ட மொத்தம்",
+    "Estimated total. The final amount is confirmed when you place your order.": "இது மதிப்பீடு மட்டுமே. நீங்கள் ஆர்டர் செய்யும்போது இறுதித் தொகை உறுதிசெய்யப்படும்.",
+    "Packing, service charge & round-off": "பேக்கிங், சேவைக் கட்டணம் & சீர்செய்தல்",
+    "Order total": "ஆர்டர் மொத்தம்",
+    "Table PIN": "மேசை பின் எண்",
+    "4 digits": "4 இலக்கம்",
+    "Show our tab": "எங்கள் கணக்கைக் காட்டு",
+    "Type the 4-digit table PIN our staff gave you": "எங்கள் ஊழியர்கள் தந்த 4 இலக்க மேசை பின் எண்ணை உள்ளிடுங்கள்",
+    "Please type the 4-digit table PIN our staff gave you": "எங்கள் ஊழியர்கள் தந்த 4 இலக்க மேசை பின் எண்ணை உள்ளிடுங்கள்",
+    "Too many wrong PINs. Please ask our staff.": "தவறான பின் எண்கள் அதிகமாகிவிட்டன. எங்கள் ஊழியர்களிடம் கேளுங்கள்.",
+  };
+
+  const rupees = (s) => s; // amounts like ₹180 read the same in Tamil
+  const patterns = [
+    [/^Add to box · (₹[\d,.]+)$/, (m) => `பெட்டியில் சேர் · ${m[1]}`],
+    [/^\+ Add · from (₹[\d,.]+)$/, (m) => `+ சேர் · ${m[1]} முதல்`],
+    [/^\+ Add · from (₹[\d,.]+) · (\d+) left$/, (m) => `+ சேர் · ${m[1]} முதல் · ${m[2]} மீதம்`],
+    [/^Please choose: (.+)$/, (m, name) => `தேர்ந்தெடுங்கள்: ${name(m[1])}`],
+    [/^Service charge (\d+(?:\.\d+)?)%$/, (m) => `சேவைக் கட்டணம் ${m[1]}%`],
+    [/^(\d+) items? · (₹[\d,.]+)$/, (m) => `${m[1]} பொருட்கள் · ${m[2]}`],
+    [/^(\d+) items?$/, (m) => `${m[1]} பொருட்கள்`],
+    [/^Service charge (\d+(?:\.\d+)?)% \(optional — ask staff to remove\)$/, (m) => `சேவைக் கட்டணம் ${m[1]}% (விருப்பமானது — வேண்டாமெனில் ஊழியர்களிடம் சொல்லுங்கள்)`],
+    [/^(.+) added to your box$/, (m, name) => `${name(m[1])} உங்கள் பெட்டியில் சேர்க்கப்பட்டது`],
+    [/^✓ In box \((\d+)\)$/, (m) => `✓ பெட்டியில் (${m[1]})`],
+    [/^✓ (\d+) in box · add another$/, (m) => `✓ பெட்டியில் ${m[1]} · இன்னொன்று சேர்`],
+    [/^FSSAI Lic\. No\. (\d{14})$/, (m) => `FSSAI உரிம எண் ${m[1]}`],
+    [/^Items \((\d+)\)$/, (m) => `பொருட்கள் (${m[1]})`],
+    [/^Discount · ([A-Z0-9]+)$/, (m) => `தள்ளுபடி · ${m[1]}`],
+    [/^\+ Add · (₹[\d,.]+)$/, (m) => `+ சேர் · ${rupees(m[1])}`],
+    [/^\+ Add · (₹[\d,.]+) · (\d+) left$/, (m) => `+ சேர் · ${m[1]} · ${m[2]} மீதம்`],
+    [/^Checkout · (₹[\d,.]+)$/, (m) => `செக்அவுட் · ${m[1]}`],
+    [/^(₹[\d,.]+) · (.+)$/, (m) => `${m[1]} · ${words[m[2]] || m[2]}`],
+    [/^(.+), cut open$/, (m, name) => `${name(m[1])}, வெட்டிப் பார்த்தால்`],
+    [/^\. Your food is on its way to table (.+)\.$/, (m) => `க்கான கட்டணம் சரிபார்க்கப்படுகிறது. உங்கள் உணவு மேசை ${m[1]}-க்கு வந்துகொண்டிருக்கிறது.`],
+    [/^This code works on orders of (₹[\d,.]+) or more$/, (m) => `இந்தக் குறியீடு ${m[1]} அல்லது அதற்கு மேற்பட்ட ஆர்டர்களுக்கு மட்டும்`],
+    [/^Delivery orders start at (₹[\d,.]+)$/, (m) => `டெலிவரி ஆர்டர்கள் ${m[1]} முதல்`],
+    [/^The kitchen is closed right now\. We're open (.+)\.$/, (m) => `சமையலறை இப்போது மூடப்பட்டுள்ளது. நாங்கள் திறந்திருக்கும் நேரம்: ${m[1]}.`],
+    [/^Cakes need (\d+) days' notice\. Please pick a later day\.$/, (m) => `கேக்குகளுக்கு ${m[1]} நாட்கள் முன்னறிவிப்பு தேவை. பிந்தைய நாளைத் தேர்ந்தெடுங்கள்.`],
+    [/^Only (\d+) (.+) left for that day$/, (m, name) => `அந்த நாளுக்கு ${name(m[2])} ${m[1]} மட்டுமே உள்ளது`],
+    [/^(.+) is sold out for that day$/, (m, name) => `அந்த நாளுக்கு ${name(m[1])} தீர்ந்துவிட்டது`],
+    [/^(.+) isn't available right now$/, (m, name) => `${name(m[1])} இப்போது கிடைக்காது`],
+    [/^Couldn't copy automatically\. Here's your order: (.+)$/, (m) => `தானாக நகலெடுக்க முடியவில்லை. உங்கள் ஆர்டர்: ${m[1]}`],
+    [/^(\d+) × (.+)$/, (m, name) => `${m[1]} × ${name(m[2])}`],
+    [/^Follow @(.+)$/, (m) => `@${m[1]} -ஐப் பின்தொடருங்கள்`],
+    [/^Ordering for table (.+)$/, (m) => `மேசை ${m[1]}-க்கான ஆர்டர்`],
+    [/^Table (.+)$/, (m) => `மேசை ${m[1]}`],
+    [/^Order (SRN-[A-Z0-9]{6})$/, (m) => `ஆர்டர் ${m[1]}`],
+    [/^· please pay within (\d+) min$/, (m) => `· ${m[1]} நிமிடத்திற்குள் செலுத்துங்கள்`],
+    [/^One fewer (.+)$/, (m, name) => `${name(m[1])} ஒன்று குறை`],
+    [/^One more (.+)$/, (m, name) => `${name(m[1])} ஒன்று கூட்டு`],
+    [/^Got it, (.+)!$/, (m) => `கிடைத்தது, ${m[1]}!`],
+    [/^On its way, (.+)!$/, (m) => `வந்துகொண்டிருக்கிறது, ${m[1]}!`],
+    [/^Entremets are made to order, so the earliest day is (\d+) days from today\.$/, (m) => `ஆன்ட்ரமே கேக்குகள் ஆர்டருக்கு ஏற்பச் செய்யப்படுவதால், இன்றிலிருந்து குறைந்தது ${m[1]} நாட்கள் கழித்துதான் கிடைக்கும்.`],
+    [/^Delivery (₹[\d,.]+)(?:, free above (₹[\d,.]+))?(?: · minimum order (₹[\d,.]+))?$/, (m) => `டெலிவரி ${m[1]}${m[2] ? `, ${m[2]}-க்கு மேல் இலவசம்` : ""}${m[3] ? ` · குறைந்தபட்ச ஆர்டர் ${m[3]}` : ""}`],
+    [/^(₹[\d,.]+) \((.+)\)$/, (m) => `${m[1]} (${m[2].replace(/incl\. (₹[\d,.]+) delivery/, "$1 டெலிவரி உட்பட").replace(/(₹[\d,.]+) off/, "$1 தள்ளுபடி")})`],
+    [/^(\d+)% off · −(₹[\d,.]+)$/, (m) => `${m[1]}% தள்ளுபடி · −${m[2]}`],
+    [/^(₹[\d,.]+) off · −(₹[\d,.]+)$/, (m) => `${m[1]} தள்ளுபடி · −${m[2]}`],
+    [/^Discount(?: \((.+)\))?$/, (m) => `தள்ளுபடி${m[1] ? ` (${m[1]})` : ""}`],
+    [/^View & print bill(?: · (.+))?$/, (m) => `பில்லைப் பார்த்து அச்சிடு${m[1] ? ` · ${m[1]}` : ""}`],
+    [/^Not available online right now: (.+)\. Remove (?:it|them) to check out\.$/, (m) => `இப்போது ஆன்லைனில் கிடைக்காதவை: ${m[1]}. செக்அவுட் செய்ய அவற்றை நீக்குங்கள்.`],
+    [/^This order was refunded \(credit note (.+)\)\.$/, (m) => `இந்த ஆர்டருக்குப் பணம் திருப்பித் தரப்பட்டது (கிரெடிட் நோட் ${m[1]}).`],
+    [/^UPI QR code for (₹[\d,.]+)$/, (m) => `${m[1]}-க்கான UPI QR குறியீடு`],
+    [/^(\d) stars?$/, (m) => `${m[1]} நட்சத்திரம்`],
+    [/^(.+) bombolone cut open$/, (m) => `வெட்டிய ${words[m[1]] || m[1]} பொம்பொலோனே`],
+    [/^(.+) illusory fruit dessert$/, (m) => `${words[m[1]] || m[1]} மாயப் பழ இனிப்பு`],
+    [/^(.+) focaccia slab$/, (m) => `${words[m[1]] || m[1]} ஃபொகாச்சா துண்டு`],
+    [/^(.+) (cookie|bonbon)$/, (m) => `${words[m[1]] || m[1]} ${m[2] === "cookie" ? "குக்கீ" : "போன்போன்"}`],
+  ];
+  // the catalog adds a word after some names ("Biscoff cookie"): translate the name, then add the Tamil word
+  const suffixes = [["gelato bar", "ஜெலாட்டோ பார்"], ["illusory fruit", "மாயப் பழம்"], ["cookie", "குக்கீ"], ["gelato", "ஜெலாட்டோ"], ["sorbet", "சார்பே"], ["bonbon", "போன்போன்"], ["slab", "ஃபொகாச்சா"]];
+  window.SEREN_TA = { words, patterns, suffixes };
+})();
+
+/* English / தமிழ் switch for the whole customer website.
+   English is the default; a visitor's choice is remembered on their device.
+   Every piece of text on the page (and anything shown later: box, checkout, payment, messages)
+   is looked up in the Tamil dictionary (i18n-ta.js) and swapped in, so the page code stays in English. */
+(function () {
+  "use strict";
+  const KEY = "seren-lang-v1";
+  const FONTS = "https://fonts.googleapis.com/css2?family=Catamaran:wght@800;900&family=Kavivanar&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap";
+  const WORDMARK_TA = "செரென்"; // SEREN in Tamil: செ | ரென் mirrors SE | REN
+
+  function saved() {
+    try { return localStorage.getItem(KEY) === "ta" ? "ta" : "en"; } catch (e) { return "en"; }
+  }
+  const lang = saved();
+  window.SEREN_LANG = lang;
+  window.serenLocale = () => (lang === "ta" ? "ta-IN" : "en-IN");
+  // "16:30" -> "4:30 pm", or in Tamil "மாலை 4:30" (morning / noon / evening / night)
+  window.serenTimeLabel = (hhmm) => {
+    const [h, m] = String(hhmm).split(":").map(Number);
+    const clock = `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")}`;
+    if (lang !== "ta") return `${clock} ${h < 12 ? "am" : "pm"}`;
+    const part = h < 12 ? "காலை" : h < 16 ? "மதியம்" : h < 19 ? "மாலை" : "இரவு";
+    return `${part} ${clock}`;
+  };
+
+  const TA = window.SEREN_TA || { words: {}, patterns: [] };
+  const words = TA.words;
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+
+  // Translates one string (exact phrase first, then the patterns for text with numbers or names in it).
+  function tr(text) {
+    const key = norm(text);
+    if (!key) return null;
+    if (Object.prototype.hasOwnProperty.call(words, key)) return words[key];
+    for (const [re, fn] of TA.patterns) {
+      const m = key.match(re);
+      if (m) return fn(m, name);
+    }
+    const asName = name(key); // e.g. "Mango sorbet" in the box
+    return asName !== key ? asName : null;
+  }
+  // product names, including the catalog's "… cookie", "… gelato" style names
+  function name(n) {
+    const key = norm(n);
+    if (Object.prototype.hasOwnProperty.call(words, key)) return words[key];
+    // "Tiramisu (Large, Nutella)": a product with the choices made, as the order page and the bill write it
+    const withChoices = key.match(/^(.+) \(([^()]+)\)$/);
+    if (withChoices) {
+      const choices = withChoices[2].split(", ").map((c) => (Object.prototype.hasOwnProperty.call(words, c) ? words[c] : c));
+      return `${name(withChoices[1])} (${choices.join(", ")})`;
+    }
+    for (const [suffix, ta] of TA.suffixes || []) {
+      if (key.endsWith(` ${suffix}`)) {
+        const base = key.slice(0, -suffix.length - 1);
+        return `${Object.prototype.hasOwnProperty.call(words, base) ? words[base] : base} ${ta}`;
+      }
+    }
+    return key;
+  }
+  window.serenT = (s) => (lang === "ta" ? tr(s) ?? s : s);
+
+  /* ---------- the switch button ---------- */
+  function addSwitch() {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lang-btn";
+    btn.setAttribute("data-no-i18n", "");
+    btn.lang = lang === "ta" ? "en" : "ta";
+    btn.setAttribute("aria-label", lang === "ta" ? "Switch to English" : "தமிழுக்கு மாற்றவும் (Switch to Tamil)");
+    btn.innerHTML = lang === "ta" ? `<span class="lb-a">EN</span><span class="lb-b">English</span>` : `<span class="lb-a">த</span><span class="lb-b">தமிழ்</span>`;
+    btn.addEventListener("click", () => {
+      try { localStorage.setItem(KEY, lang === "ta" ? "en" : "ta"); } catch (e) { /* storage blocked: switch for this visit only */ }
+      document.documentElement.classList.add("lang-leaving");
+      setTimeout(() => location.reload(), 220);
+    });
+    const spot = document.querySelector(".nav .box-btn") || document.querySelector(".op-top .pill");
+    if (spot) spot.parentNode.insertBefore(btn, spot);
+  }
+  addSwitch();
+  if (lang !== "ta") return;
+
+  /* ---------- Tamil: fonts, page language, and translating text as it appears ---------- */
+  document.documentElement.lang = "ta";
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = FONTS;
+  document.head.appendChild(link);
+  if (words[document.title]) document.title = words[document.title];
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta && words[meta.content]) meta.content = words[meta.content];
+
+  const ATTRS = ["placeholder", "aria-label", "alt", "title"];
+  const SKIP = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "SELECT", "CODE"]);
+
+  function translateNode(node) {
+    if (node.nodeType === 3) {
+      const out = tr(node.data);
+      if (out !== null && out !== norm(node.data)) {
+        const lead = node.data.match(/^\s*/)[0];
+        const trail = node.data.match(/\s*$/)[0];
+        node.data = lead + out + trail;
+      }
+      return;
+    }
+    if (node.nodeType !== 1 || SKIP.has(node.tagName) || node.closest("[data-no-i18n]")) return;
+    for (const a of ATTRS) {
+      const v = node.getAttribute(a);
+      if (v) { const out = tr(v); if (out !== null && out !== v) node.setAttribute(a, out); }
+    }
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: (n) => (n.nodeType === 1 && (SKIP.has(n.tagName) || n.hasAttribute("data-no-i18n")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    let n = walker.nextNode();
+    while (n) {
+      if (n.nodeType === 3) translateNode(n);
+      else for (const a of ATTRS) { const v = n.getAttribute(a); if (v) { const out = tr(v); if (out !== null && out !== v) n.setAttribute(a, out); } }
+      n = walker.nextNode();
+    }
+    // form boxes: translate their hints, never what the customer typed
+    node.querySelectorAll("input[placeholder], textarea[placeholder], input[aria-label], select[aria-label]").forEach((f) => {
+      for (const a of ["placeholder", "aria-label"]) { const v = f.getAttribute(a); if (v) { const out = tr(v); if (out !== null && out !== v) f.setAttribute(a, out); } }
+    });
+  }
+  window.serenTranslate = translateNode;
+
+  // Tamil names and descriptions the owner typed in the dashboard (for renamed and new products)
+  const api = String((window.SEREN_CONFIG || {}).api || "").replace(/\/+$/, "");
+  if (api) {
+    fetch(`${api}/api/menu`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+      if (!data || !Array.isArray(data.products)) return;
+      let added = false;
+      for (const p of data.products) {
+        if (p.nameTa) { words[norm(p.name)] = p.nameTa; added = true; }
+        if (p.descriptionTa && p.description) { words[norm(p.description)] = p.descriptionTa; added = true; }
+      }
+      if (added) translateNode(document.body);
+    }).catch(() => { /* offline: built-in Tamil still shows */ });
+  }
+
+  // product details in the menu data (so cards, tabs and layers are built in Tamil)
+  const M = window.SEREN_MENU;
+  if (M) {
+    const item = (i) => ({ ...i, desc: i.desc ? tr(i.desc) ?? i.desc : i.desc, kicker: i.kicker ? tr(i.kicker) ?? i.kicker : i.kicker,
+      notes: (i.notes || []).map((x) => tr(x) ?? x), layers: Array.isArray(i.layers) ? i.layers.map((l) => (Array.isArray(l) ? [tr(l[0]) ?? l[0], l[1]] : tr(l) ?? l)) : i.layers });
+    window.SEREN_MENU = {
+      ...M,
+      bomboloni: M.bomboloni.map((b) => ({ ...item(b), en: tr(b.en) ?? b.en })),
+      cookies: M.cookies.map(item), fruit: M.fruit.map(item), entremets: M.entremets.map(item), pastry: M.pastry.map(item), focaccia: M.focaccia.map(item),
+      chocolates: { truffles: M.chocolates.truffles.map(item), bonbons: M.chocolates.bonbons.map(item) },
+      kitchen: M.kitchen.map((g) => ({ ...g, group: tr(g.group) ?? g.group })),
+    };
+  }
+
+  // The big SEREN (opening animation, logo, footer) rebuilt from whole Tamil letters, one span each,
+  // so the rise-in, wobble and scroll-split animations work exactly as in English.
+  function wordmark() {
+    const seg = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("ta", { granularity: "grapheme" }) : null;
+    const letters = seg ? [...seg.segment(WORDMARK_TA)].map((x) => x.segment) : ["செ", "ரெ", "ன்"];
+    document.querySelectorAll(".hero-word, .logo, footer .big").forEach((el) => {
+      el.replaceChildren(...letters.map((ch) => { const s = document.createElement("span"); s.textContent = ch; return s; }));
+      el.dataset.left = "1"; // how many letters sit on the dark side of the seam
+      el.classList.add("wordmark-ta");
+      if (el.hasAttribute("aria-label")) el.setAttribute("aria-label", el.classList.contains("logo") ? "செரென் முகப்பு" : WORDMARK_TA);
+    });
+  }
+  wordmark();
+
+  translateNode(document.body); // the page as written, before the animations split headings into letters
+  new MutationObserver((list) => {
+    for (const m of list) {
+      if (m.type === "characterData") translateNode(m.target);
+      else if (m.type === "attributes") translateNode(m.target.nodeType === 1 ? m.target : m.target.parentNode);
+      else m.addedNodes.forEach(translateNode);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+})();
+
+/* Every product a customer can put in the box, built from SEREN_MENU.
+   The website and the order backend both read this list, so ids and names always match.
+   Prices are not here: the owner sets them in the dashboard. */
+(function (root) {
+  "use strict";
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  function buildCatalog(menu) {
+    const out = [];
+    const add = (category, id, name, img, veg) => out.push({ id, name, category, img: img || null, veg: veg === undefined ? null : veg });
+    menu.bomboloni.forEach((b) => add("bomboloni", b.id, b.name, b.img));
+    menu.cookies.forEach((c) => add("cookies", c.id, `${c.name} cookie`, c.img));
+    menu.fruit.forEach((f) => add("fruit", f.id, `${f.name} illusory fruit`, f.img));
+    menu.entremets.forEach((e) => add("entremets", e.id, e.name, e.img));
+    menu.pastry.forEach((p) => add("pastry", p.id, p.name, p.img));
+    const GELATO = { signature: "gelato", classic: "gelato", sorbet: "sorbet", bar: "gelato bar" };
+    Object.entries(GELATO).forEach(([kind, word]) =>
+      menu.gelato[kind].forEach(([name, , , img]) => add("gelato", `gelato-${kind}-${slug(name)}`, /^sorbetto/i.test(name) ? name : `${name} ${word}`, img)));
+    menu.chocolates.bonbons.forEach((b) => add("chocolates", b.id, `${b.name} bonbon`, b.img));
+    menu.chocolates.truffles.forEach((t) => add("chocolates", t.id, t.name, t.img));
+    menu.focaccia.forEach((s) => add("focaccia", s.id, s.sando ? s.name : `${s.name} slab`, s.img, s.veg));
+    return out;
+  }
+
+  const CATEGORIES = {
+    bomboloni: "Bomboloni", cookies: "Cookies", fruit: "Illusory fruit", entremets: "Entremets",
+    pastry: "Pastry", gelato: "Gelato & sorbet", chocolates: "Chocolates", focaccia: "Focaccia slabs",
+  };
+
+  root.SEREN_CATEGORIES = CATEGORIES;
+  root.SEREN_CATALOG = buildCatalog(root.SEREN_MENU);
+  root.serenGelatoId = (kind, name) => `gelato-${kind}-${slug(name)}`;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* The menu that changes every day, and the menu prices.
+   Source: SEREN_Rotating_Menu_and_Forecast.xlsx (sheet "2 Menu plan") and SEREN_New_Menu_Prices.xlsx, 23 Dec 2026.
+
+   To change what is on: edit an item's days below ("daily", or the days in a row, e.g. "Thu Fri Sat Sun"),
+   run `node tools/dailytest.mjs`, then rebuild (`python3 -I tools/build.py`) and push.
+   The page picks the day by itself from India's date. No page code runs in this file, so it can be tested alone. */
+(function (root) {
+  "use strict";
+  const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+  // name, price in rupees (GST included), days; then, when they apply:
+  // id = the same product's card further down the page, note = size, pic = its picture (src/img/t-<pic>.webp) when it has no card, veg = true / false (only where it is confirmed)
+  const GROUPS = [
+    { group: "Showpiece desserts", items: [
+      { name: "Mango Trompe-l'oeil", price: 430, days: "daily", id: "fruit-mango" },
+      { name: "Coffee Bean Trompe-l'oeil", price: 400, days: "Sat Sun Mon Tue", id: "fruit-coffee" },
+      { name: "Tender Coconut Trompe-l'oeil", price: 400, days: "Thu Fri Sat Sun", id: "fruit-coconut" },
+      { name: "Hazelnut Symphony", price: 380, days: "Tue Wed Thu Fri", id: "ent-hazelnut" },
+      { name: "Tiramisu", note: "Petit gâteau", price: 330, days: "Mon Tue Wed", id: "ent-tiramisu" },
+      { name: "Almond Praline Choux au Craquelin", price: 250, days: "Wed Thu Fri", id: "choux-almond" },
+      { name: "Matcha Choux au Craquelin", price: 250, days: "Fri Sat Sun", id: "choux-matcha" },
+    ] },
+    { group: "Bakery", items: [
+      { name: "Butter Croissant", price: 160, days: "daily", id: "croissant-butter" },
+      { name: "Pain au Chocolat", price: 190, days: "Thu Fri Sat Sun", id: "croissant-chocolat" },
+      { name: "Almond Croissant", price: 240, days: "Sun Mon Tue Wed", id: "croissant-almond" },
+      { name: "Bombolone alla Vaniglia", price: 150, days: "Mon Tue Wed", id: "bomb-vanilla" },
+      { name: "Bombolone al Cioccolato", price: 180, days: "Wed Thu Fri", id: "bomb-chocolate" },
+      { name: "Bombolone alla Nocciola", price: 210, days: "Sat Sun Mon", id: "bomb-hazelnut" },
+      { name: "Biscoff Cookie", price: 170, days: "Tue Wed Thu Fri", id: "cookie-biscoff" },
+      { name: "Sea Salt Choco-Chip Cookie", price: 150, days: "daily", id: "cookie-seasalt" },
+      { name: "Brownie Cookie", price: 180, days: "Fri Sat Sun Mon", id: "cookie-brownie" },
+      { name: "Madeleine Dorée", price: 110, days: "Sun Mon Tue", id: "madeleine-doree" },
+      { name: "Pistachio Madeleine", price: 150, days: "Wed Thu Fri Sat", id: "madeleine-pistachio" },
+    ] },
+    { group: "Trifles & warm desserts", items: [
+      { name: "Classic French Toast", price: 380, days: "Fri Sat Sun", id: "toast-classic" },
+      { name: "Dark Chocolate & Hazelnut Praline Trifle", price: 440, days: "Thu Fri Sat", pic: "trifle-hazelnut" },
+      { name: "Salted Caramel Trifle", price: 350, days: "Mon Tue Wed", pic: "trifle-caramel" },
+      { name: "Toasted White Chocolate & Sea Salt Trifle", price: 350, days: "Wed Thu Fri", pic: "trifle-white" },
+      { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon", pic: "trifle-cookies" },
+    ] },
+    { group: "Gelato & sorbet", items: [
+      { name: "Fior di Latte", note: "350 ml cup", price: 200, days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
+      { name: "Vanilla Bean", note: "350 ml cup", price: 310, days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
+      { name: "Dark Chocolate (sugar-free)", note: "350 ml cup", price: 250, days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
+      { name: "Filter Coffee", note: "350 ml cup", price: 230, days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
+      { name: "Sapota (Chikoo)", note: "350 ml cup", price: 290, days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
+      { name: "Salted Caramel & Charcoal", note: "350 ml cup", price: 230, days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
+      { name: "Pistachio", note: "350 ml cup", price: 360, days: "Fri Sat Sun", id: "gelato-classic-pistachio" },
+      { name: "Hazelnut", note: "350 ml cup", price: 340, days: "Tue Wed Thu", id: "gelato-classic-hazelnut" },
+      { name: "Mango Sorbet", note: "350 ml cup", price: 190, days: "Sat Sun Mon", id: "gelato-sorbet-mango" },
+    ] },
+    { group: "Savoury", items: [
+      { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false, id: "sando-chicken" },
+      { name: "Truffle-Mushroom Philly Focaccia Sando", price: 390, days: "Sun Mon Tue Wed", id: "sando-mushroom" },
+      { name: "Mushroom Arancini, Aioli", note: "3 pieces", price: 430, days: "Thu Fri Sat Sun", veg: true, pic: "arancini" },
+      { name: "Podi Ghee Garlic Bread", price: 240, days: "Tue Wed Thu", pic: "podi-garlic" },
+      { name: "Korean Cream Cheese Garlic Bread", price: 370, days: "Fri Sat Sun Mon", pic: "korean-garlic" },
+      { name: "Chips & French Onion Dip", price: 240, days: "daily", pic: "onion-dip" },
+    ] },
+    { group: "Pizza", items: [
+      { name: "Margherita", note: "10-inch", price: 540, days: "daily", pic: "pizza-margherita", veg: true },
+      { name: "Peri Peri Paneer & Onion Jam", note: "10-inch", price: 570, days: "Mon Tue Wed Thu", veg: true, pic: "pizza-paneer" },
+      { name: "Black Pepper Chicken & Charred Onion", note: "10-inch", price: 600, days: "Thu Fri Sat Sun", veg: false, pic: "pizza-pepper" },
+    ] },
+    { group: "Chocolates", items: [
+      { name: "Bonbon Box", note: "6 pieces", price: 590, days: "daily", pic: "bonbon-box" },
+    ] },
+    { group: "Hot chocolate", items: [
+      { name: "Chocolat Chaud", price: 310, days: "daily", pic: "chocolat-chaud" },
+      { name: "Toasted Blonde Hot Chocolate", price: 290, days: "Mon Tue Wed", pic: "blonde-choc" },
+      { name: "Hazelnut Praline Hot Chocolate", price: 340, days: "Thu Fri Sat Sun", pic: "hazelnut-choc" },
+    ] },
+    { group: "Cold drinks", items: [
+      { name: "Chocolate Milk", price: 320, days: "Thu Fri Sat Sun", pic: "choc-milk" },
+      { name: "Strawberry Milk", price: 300, days: "Sat Sun Mon", pic: "strawberry-milk" },
+      { name: "Salted Caramel Milk", price: 220, days: "Mon Tue Wed Thu", pic: "caramel-milk" },
+      { name: "Virgin Mojito", price: 200, days: "Thu Fri Sat Sun", pic: "mojito" },
+      { name: "Peach Iced Tea", price: 200, days: "Mon Tue Wed Thu", pic: "peach-tea" },
+      { name: "Lychee Lemonade", price: 270, days: "Tue Wed Thu", pic: "lychee-lemonade" },
+      { name: "Mango Passion Cooler", price: 390, days: "Fri Sat Sun Mon", pic: "mango-passion" },
+      { name: "Soft Drink", note: "Coke, Diet Coke or Sprite Zero", price: 110, days: "daily", pic: "soft-drink" },
+    ] },
+  ];
+
+  // One theme a day (sheet "5 Day topics"). The pick must be on the menu that day.
+  const THEMES = [
+    { title: "Slow Monday", pick: "Tiramisu" },
+    { title: "Nut Tuesday", pick: "Hazelnut Symphony" },
+    { title: "Madras Wednesday", pick: "Mangalorean Chicken Focaccia Sando" },
+    { title: "Chocolate Thursday", pick: "Dark Chocolate & Hazelnut Praline Trifle" },
+    { title: "Friday Table", pick: "Black Pepper Chicken & Charred Onion" },
+    { title: "Illusion Saturday", pick: "Mango Trompe-l'oeil" },
+    { title: "Sunday Brunch", pick: "Classic French Toast" },
+  ];
+
+  // Menu prices in rupees (GST included) for the product cards. Used until the order system is on;
+  // after that the dashboard's prices win. Cards without a line here have no price in the price list yet.
+  const PRICES = {
+    "fruit-raspberry": 470, "fruit-peanut": 390, "ent-blossom": 380,
+    "croissant-suisse": 260, "madeleine-chocolate": 130,
+    "fleurs-vanilla": 590, "fleurs-pistachio": 730, "fleurs-chocolate": 660,
+    "toast-hazelnut": 490, "toast-strawberry": 450,
+    "gelato-signature-banoffee-pecan": 330, "gelato-signature-toasted-white-chocolate": 320, "gelato-signature-strawberry-cheesecake": 270,
+    "gelato-signature-malai-saffron-pista": 380, "gelato-signature-amarena": 310, "gelato-signature-almond-praline": 320,
+    "gelato-signature-lychee-raspberry": 300, "gelato-signature-fig-candied-almond": 270, "gelato-sorbet-sorbetto-al-cioccolato": 190,
+    "gelato-bar-hazelnut-pralin": 330, "gelato-bar-malai-saffron-pista": 280, "gelato-bar-vanilla": 230,
+    "gelato-bar-dark-chocolate-caramel": 270, "gelato-bar-toasted-white-chocolate-raspberry": 250,
+    "bomb-tiramisu": 180, "bomb-cheesecake": 190, "bomb-strawberry": 170,
+    "cookie-hazelnut": 300, "cookie-matcha": 170, "cookie-triple": 150,
+    "fruit-cocoa": 450, "fruit-pear": 400, "fruit-banana": 420, "fruit-blueberry": 480, "fruit-almond": 420,
+    "ent-whitebiscoff": 350,
+    "gelato-signature-mango-cream-cheese": 340, "gelato-signature-caramelised-pineapple": 270,
+    "gelato-signature-lotus-biscoff": 340, "gelato-signature-honey-caramelised-peach": 290,
+    "gelato-classic-coconut": 290, "gelato-classic-strawberry": 350, "gelato-classic-jackfruit": 310,
+    "gelato-sorbet-peach": 220, "gelato-sorbet-strawberry-mint": 230, "gelato-sorbet-pineapple": 230,
+    "truffle-classic": 90, "truffle-praline": 110,
+    "bonbon-caramel": 90, "bonbon-almond": 100, "bonbon-coconut": 90, "bonbon-hazelnut": 100, "bonbon-coffee": 100,
+    "slab-garlic": 170, "slab-pepper": 170, "slab-paneer": 160, "slab-veg": 140,
+  };
+  // The kitchen list has names only (no product ids).
+  const KITCHEN_PRICES = {
+    "Roasted Chicken & Burnt Garlic Velouté": 280,
+    "Mushroom Arancini, Garlic Aioli": 430,
+    "Smoked Cheddar & Potato Croquettes, Sweet Chilli Jam": 320,
+    "The Charred: Chicken & Smoked Cheese, Cold Honey-Lemon": 460,
+    "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream": 760,
+    "Chargrilled Chicken Brochette, Honey-Mustard": 560,
+    "Burrata & Hot Honey, Charred Sourdough": 1210,
+    "Charcoal Risotto, Wild Mushroom, Parmesan Foam": 800,
+    "Prawn Bisque Risotto, Aged Parmigiano Foam": 1060,
+    "Chicken Parmigiana": 870,
+    "Roasted Vegetable Lasagna al Forno": 430,
+    "Suprême de Volaille, White Wine Velouté": 970,
+    "Smoked & Fried Quail, BBQ Lacquer": 760,
+    "Original Fried Chicken Wings, Tabasco Honey": 770,
+  };
+
+  const daysOf = (item) => {
+    if (item.days === "daily") return DAYS.map(() => true);
+    const list = item.days.split(" ");
+    const bad = list.find((d) => !DAYS.includes(d));
+    if (bad !== undefined) throw new Error(`${item.name}: "${bad}" is not a day (use ${DAYS.join(" ")})`);
+    return DAYS.map((d) => list.includes(d));
+  };
+  const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, on: daysOf(it) })) }));
+  const all = plan.flatMap((g) => g.items.map((it) => ({ ...it, group: g.group })));
+  const byId = new Map(all.filter((it) => it.id).map((it) => [it.id, it]));
+
+  // India has one time zone, 5:30 ahead of UTC, with no clock changes.
+  const IST = 330 * 60000;
+  const DAY = 86400000;
+  /** 0 = Monday … 6 = Sunday, in India, whatever the phone's own time zone is. */
+  const dayIndex = (now = Date.now()) => (new Date(Number(now) + IST).getUTCDay() + 6) % 7;
+  const msToMidnight = (now = Date.now()) => DAY - ((Number(now) + IST) % DAY);
+
+  // "new" = wasn't on yesterday, "last" = won't be on tomorrow, "" = in between or every day
+  const stage = (it, day) => (!it.on[(day + 6) % 7] ? "new" : !it.on[(day + 1) % 7] ? "last" : "");
+  const menuFor = (day) => plan
+    .map((g) => ({ group: g.group, items: g.items.filter((it) => it.on[day]).map((it) => ({ ...it, stage: stage(it, day) })) }))
+    .filter((g) => g.items.length);
+
+  /** For a product card: { today } or { next: day index }, or null when the product isn't in this week's plan. */
+  function when(id, day) {
+    const it = byId.get(id);
+    if (!it) return null;
+    if (it.on[day]) return { today: true };
+    for (let n = 1; n < 7; n++) if (it.on[(day + n) % 7]) return { today: false, next: (day + n) % 7 };
+    return null;
+  }
+  const priceOf = (id) => (byId.has(id) ? byId.get(id).price : Object.hasOwn(PRICES, id) ? PRICES[id] : null);
+  const kitchenPrice = (name) => (Object.hasOwn(KITCHEN_PRICES, name) ? KITCHEN_PRICES[name] : null);
+
+  root.SEREN_DAILY = { DAYS, DAY_NAMES, THEMES, PRICES, KITCHEN_PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, kitchenPrice };
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* SEREN colour palettes + the preview switcher.
+   Roles: caramel = warm light section, plum = deep section, aubergine = dark accent/text,
+   butter = highlight, cream = light background, ink = darkest background. */
+window.SEREN_PALETTES = [
+  { name: "SEREN Original", mood: "Your cover today", caramel: "#C89B6F", plum: "#662937", aubergine: "#57293A", butter: "#EBCB8B", cream: "#F8EEDC", ink: "#140C0E" },
+  { name: "Pistachio & Cocoa", mood: "Fresh, nutty, calm", caramel: "#B9C78F", plum: "#3E2A20", aubergine: "#2B1C15", butter: "#F1E3B5", cream: "#F6F2E4", ink: "#13100C" },
+  { name: "Raspberry Ganache", mood: "Romantic, jewel-toned", caramel: "#E8A0A8", plum: "#5B1A2E", aubergine: "#4A1424", butter: "#F7D6A0", cream: "#FCEFEA", ink: "#160A0E" },
+  { name: "Matcha Noir", mood: "Japanese café luxe", caramel: "#9DB57A", plum: "#1F2B22", aubergine: "#16201A", butter: "#E6E0B8", cream: "#F2F0E3", ink: "#0C110E" },
+  { name: "Blood Orange Tart", mood: "Warm, bold, juicy", caramel: "#F2A65A", plum: "#7A1F1F", aubergine: "#5E1717", butter: "#FFD9A8", cream: "#FFF3E6", ink: "#150B08" },
+  { name: "Blueberry Cheesecake", mood: "Cool, modern, soft", caramel: "#A9B8E0", plum: "#2B2F5E", aubergine: "#1F2247", butter: "#F4D9A7", cream: "#F5F3EE", ink: "#0D0E1C" },
+  { name: "Sea Salt Caramel", mood: "Coastal, grown-up", caramel: "#D8A35D", plum: "#2E3A40", aubergine: "#1F2A30", butter: "#F3E2C0", cream: "#F7F4EE", ink: "#0F1316" },
+  { name: "Rose Pâtisserie", mood: "Parisian pastel", caramel: "#F1B8C4", plum: "#7A3B4E", aubergine: "#5C2A3A", butter: "#F9E4B7", cream: "#FFF5F4", ink: "#1A0F13" },
+  { name: "Espresso & Cream", mood: "Quiet coffee-house", caramel: "#C4A484", plum: "#3B2418", aubergine: "#2A1910", butter: "#E9D8BE", cream: "#F5EEE4", ink: "#110A07" },
+  { name: "Mango Lassi", mood: "Sunny, Indian summer", caramel: "#F7C85C", plum: "#1F5E4A", aubergine: "#164536", butter: "#FFF0C2", cream: "#FFFAEC", ink: "#0B1A15" },
+  { name: "Black Forest", mood: "Dark, rich, dramatic", caramel: "#B8484E", plum: "#2A1A1A", aubergine: "#1C1111", butter: "#F2C9A0", cream: "#F6EFE8", ink: "#0E0909" },
+  { name: "Lemon Meringue", mood: "Bright and airy", caramel: "#F2DD7A", plum: "#3C4A63", aubergine: "#2B364A", butter: "#FFF6D6", cream: "#FFFDF5", ink: "#10131A" },
+  { name: "Midnight Praline", mood: "Night-time luxury", caramel: "#C08A5B", plum: "#1E2C3A", aubergine: "#15202B", butter: "#E7C9A0", cream: "#F2EEE8", ink: "#0A0F14" },
+  { name: "Strawberry Milk", mood: "Playful, Gen-Z pink", caramel: "#F4A6B5", plum: "#C13B4F", aubergine: "#8E2638", butter: "#FFF0D1", cream: "#FFF7F8", ink: "#1E0F12" },
+  { name: "Saffron & Kulfi", mood: "Royal, festive", caramel: "#E9B949", plum: "#6E2A3E", aubergine: "#52202F", butter: "#F6E6B4", cream: "#FBF5E6", ink: "#140C0B" },
+];
+
+(function () {
+  "use strict";
+  const KEY = "seren-palette-v1";
+  const ROLES = ["caramel", "plum", "aubergine", "butter", "cream", "ink"];
+  const list = window.SEREN_PALETTES;
+  const cfg = window.SEREN_CONFIG || {};
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function apply(p) {
+    const root = document.documentElement;
+    ROLES.forEach((r) => root.style.setProperty(`--${r}`, p[r]));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = p.plum;
+  }
+  function find(name) { return list.find((p) => p.name === name) || list[0]; }
+  function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(name) { try { localStorage.setItem(KEY, name); } catch (e) { /* preview still works without storage */ } }
+
+  const chosen = find(cfg.palette || "SEREN Original");
+  apply(cfg.showPalettePicker ? find(saved() || chosen.name) : chosen);
+  if (!cfg.showPalettePicker) return;
+
+  const swatch = (p) => ROLES.map((r) => `<b style="background:${p[r]}"></b>`).join("");
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "pal-btn"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "palPanel");
+  const panel = document.createElement("div");
+  panel.id = "palPanel"; panel.className = "pal-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Try a colour palette");
+
+  function render(active) {
+    const dots = ["caramel", "plum", "butter"].map((r) => `<b style="background:${active[r]}"></b>`).join("");
+    btn.innerHTML = `<i aria-hidden="true">${dots}</i><span class="t">Colours: ${esc(active.name)}&nbsp;</span>`;
+    btn.setAttribute("aria-label", `Colours: ${active.name}. Try another palette`);
+    panel.innerHTML = `<h3>Try a palette</h3><p>Preview only. Tell Claude the name you like and it becomes the site's colours.</p>
+      <div class="pal-grid">${list.map((p) => `<button type="button" data-pal="${esc(p.name)}" aria-pressed="${p.name === active.name}"><span class="sw">${swatch(p)}</span>${esc(p.name)}</button>`).join("")}</div>`;
+  }
+  btn.addEventListener("click", () => {
+    const on = !panel.classList.contains("on");
+    panel.classList.toggle("on", on); btn.setAttribute("aria-expanded", String(on));
+  });
+  panel.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pal]");
+    if (!b) return;
+    const p = find(b.dataset.pal);
+    apply(p); save(p.name); render(p);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { panel.classList.remove("on"); btn.setAttribute("aria-expanded", "false"); } });
+  render(find(saved() || chosen.name));
+  document.body.append(btn, panel);
+})();
+
+/* "Today's menu": on the website (…/#today) and on the phone menu the shop's NFC tags and QR codes open (menu.html).
+   Shows India's current day, moves on by itself at midnight, and lets guests look at the other days. */
+(function () {
+  "use strict";
+  const D = window.SEREN_DAILY;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
+  const img = (name) => `img/${name}.webp`;
+  const CAT = new Map(window.SEREN_CATALOG.map((c) => [c.id, c]));
+  const STAGE = { new: "New today", last: "Last day this week" };
+  let today = D.dayIndex();
+  let shown = today;
+
+  const mark = (veg) => (veg === undefined ? "" : `<span class="mark ${veg ? "veg" : "non"}" role="img" aria-label="${veg ? "Vegetarian" : "Non-vegetarian"}"></span>`);
+
+  // Once the order system is on, its price and sold-out state win for the products it knows.
+  function live(it) {
+    const shop = window.SEREN_SHOP;
+    const p = shop && it.id ? shop.prices[it.id] : null;
+    if (!p) return { price: it.price, soldOut: false };
+    return { price: p.price / 100, soldOut: shown === today && (!p.available || p.left === 0) };
+  }
+
+  function row(it) {
+    const { price, soldOut } = live(it);
+    const tag = soldOut ? "Sold out today" : shown === today ? STAGE[it.stage] : "";
+    const card = it.id && CAT.get(it.id);
+    const pic = it.pic || (card && card.img);
+    const src = pic && `t-${pic}`; // the small copy
+    return `<li class="${soldOut ? "out" : ""}">${src ? `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">` : ""}
+      <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
+      <span class="td-p">${esc(rupees(price))}</span></li>`;
+  }
+
+  function render() {
+    const theme = D.THEMES[shown];
+    $("#todayTitle").textContent = shown === today ? "Today's menu" : `${D.DAY_NAMES[shown]}'s menu`;
+    $("#todayTheme").textContent = theme.title;
+    $("#todayPick").innerHTML = `<span>Pick of the day</span> <b>${esc(theme.pick)}</b>`;
+    document.querySelectorAll("#todayDays button").forEach((b) => {
+      const d = Number(b.dataset.day);
+      b.setAttribute("aria-pressed", String(d === shown));
+      b.classList.toggle("is-today", d === today);
+    });
+    $("#todayList").innerHTML = D.menuFor(shown).map((g) => `<div class="td-g"><h3>${esc(g.group)}</h3><ul>${g.items.map(row).join("")}</ul></div>`).join("");
+    $("#todayPick").dataset.pick = theme.pick;
+    document.dispatchEvent(new CustomEvent("seren:today"));
+    // the list's height changes, so the scroll animations below it must be measured again
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+
+  function newDay() {
+    const now = D.dayIndex();
+    if (now === today) return;
+    const following = shown === today; // someone reading another day keeps it
+    today = now;
+    if (following) shown = today;
+    render();
+    if (window.SEREN_BOX) window.SEREN_BOX.refreshDays(); // the phone menu has no order box
+  }
+  // Phones pause timers while locked, so the day is checked again whenever the page comes back.
+  function waitForMidnight() { setTimeout(() => { newDay(); waitForMidnight(); }, D.msToMidnight() + 1000); }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) newDay(); });
+  window.addEventListener("pageshow", newDay);
+
+  $("#todayDays").innerHTML = D.DAYS.map((d, i) => `<button type="button" data-day="${i}" aria-label="${D.DAY_NAMES[i]}">${d}</button>`).join("");
+  $("#todayDays").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-day]");
+    if (b) { shown = Number(b.dataset.day); render(); }
+  });
+  document.addEventListener("seren:shop", render);
+  render();
+  waitForMidnight();
+
+  // Opened from a tag: the sections above were just filled in, so go to the menu again now.
+  if (location.hash === "#today") $("#today").scrollIntoView();
+})();
+
+/* The phone menu (menu.html), opened by the shop's QR codes and NFC tags.
+   The "Today" tab is filled by today.js. This file adds the picture of the day's pick and the "Full menu" tab:
+   every priced product of the website, the drinks, trifles, pizzas and kitchen dishes, and when each one is on. */
+(function () {
+  "use strict";
+  const D = window.SEREN_DAILY;
+  const M = window.SEREN_MENU;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const CAT = new Map(window.SEREN_CATALOG.map((c) => [c.id, c]));
+  const DESC = new Map([M.bomboloni, M.cookies, M.fruit, M.pastry, M.focaccia, M.chocolates.truffles, M.chocolates.bonbons].flat().map((p) => [p.id, p.desc]));
+  M.entremets.forEach((e) => DESC.set(e.id, e.kicker));
+  const pictureOf = (it) => it.pic || (CAT.get(it.id) || {}).img;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- everything, in sections ---------- */
+  const fromCatalog = (category, keep = () => true) => window.SEREN_CATALOG
+    .filter((c) => c.category === category && D.priceOf(c.id) !== null && keep(c))
+    .map((c) => ({ id: c.id, name: c.name.replace(/ (illusory fruit|gelato bar|gelato|sorbet|cookie|bonbon|slab)$/, ""), desc: DESC.get(c.id), price: D.priceOf(c.id), pic: c.img, veg: c.veg }));
+  const fromPlan = (group) => D.items.filter((it) => it.group === group && !it.id).map((it) => ({ name: it.name, desc: it.note, price: it.price, pic: it.pic, veg: it.veg, on: it.on }));
+  const kitchen = M.kitchen.flatMap((g) => g.items).filter((it) => D.kitchenPrice(it.name) !== null)
+    .map((it) => ({ name: it.name, price: D.kitchenPrice(it.name), pic: it.thumb || it.img, veg: it.veg, ask: true }));
+  const savoury = fromPlan("Savoury");
+  const inPlan = new Set(savoury.map((it) => it.pic)); // arancini are in the daily plan and in the kitchen list
+  const SECTIONS = [
+    ["Illusory fruit", fromCatalog("fruit")],
+    ["Entremets", fromCatalog("entremets")],
+    ["Pastry", fromCatalog("pastry")],
+    ["Bomboloni", fromCatalog("bomboloni")],
+    ["Cookies", fromCatalog("cookies")],
+    ["Trifles", fromPlan("Trifles & warm desserts")],
+    ["Gelato", fromCatalog("gelato", (c) => !/^gelato-(bar|sorbet)-/.test(c.id))],
+    ["Sorbet", fromCatalog("gelato", (c) => c.id.startsWith("gelato-sorbet-"))],
+    ["Gelato bars", fromCatalog("gelato", (c) => c.id.startsWith("gelato-bar-"))],
+    ["Chocolates", [...fromPlan("Chocolates"), ...fromCatalog("chocolates")]],
+    ["Focaccia", fromCatalog("focaccia")],
+    ["Pizza", fromPlan("Pizza")],
+    ["Kitchen", [...savoury, ...kitchen.filter((it) => !inPlan.has(it.pic))]],
+    ["Hot chocolate", fromPlan("Hot chocolate")],
+    ["Cold drinks", fromPlan("Cold drinks")],
+  ].filter(([, items]) => items.length);
+
+  function whenOn(it, day) {
+    if (it.ask) return { label: "Ask us today", rank: 1 };
+    const next = it.on ? [0, 1, 2, 3, 4, 5, 6].find((n) => it.on[(day + n) % 7]) : undefined;
+    const w = it.id ? D.when(it.id, day) : { today: next === 0, next: (day + next) % 7 };
+    if (!w && /^(truffle|bonbon|slab)-/.test(it.id)) return { label: "Ask us today", rank: 1 }; // not part of the daily plan
+    if (!w) return { label: "Resting this week", rank: 3 };
+    return w.today ? { label: "On today's menu", rank: 0 } : { label: `Back on ${D.DAY_NAMES[w.next]}`, rank: 2 };
+  }
+
+  const slug = (s) => `m-${s.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  const mark = (veg) => (veg === undefined || veg === null ? "" : `<span class="mark ${veg ? "veg" : "non"}" role="img" aria-label="${veg ? "Vegetarian" : "Non-vegetarian"}"></span>`);
+  const row = (it) => `<li class="w${it.when.rank}"><img class="td-pic" src="img/t-${esc(it.pic)}.webp" alt="" width="84" height="84" loading="lazy">
+    <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.desc ? `<small class="mp-d">${esc(it.desc)}</small>` : ""}<em class="mp-w">${esc(it.when.label)}</em></span></span>
+    <span class="td-p">₹${it.price.toLocaleString("en-IN")}</span></li>`;
+
+  function showEverything() {
+    const day = D.dayIndex();
+    const only = $("#onlyToday").checked;
+    const sections = SECTIONS
+      .map(([title, items]) => [title, items.map((it) => ({ ...it, when: whenOn(it, day) })).filter((it) => !only || it.when.rank === 0).sort((a, b) => a.when.rank - b.when.rank)])
+      .filter(([, items]) => items.length);
+    $("#chips").innerHTML = sections.map(([title]) => `<a href="#${slug(title)}">${esc(title)}</a>`).join("");
+    $("#allList").innerHTML = sections.map(([title, items]) => `<div class="td-g" id="${slug(title)}"><h3>${esc(title)}</h3><ul>${items.map(row).join("")}</ul></div>`).join("");
+    watchSections();
+  }
+
+  /* the chip of the section being read is highlighted and kept in view */
+  let sectionsSeen;
+  function watchSections() {
+    if (sectionsSeen) sectionsSeen.disconnect();
+    sectionsSeen = new IntersectionObserver((entries) => {
+      const e = entries.find((x) => x.isIntersecting);
+      if (!e) return;
+      document.querySelectorAll("#chips a").forEach((a) => {
+        const on = a.hash === `#${e.target.id}`;
+        a.classList.toggle("on", on);
+        if (on) $("#chips").scrollTo({ left: a.offsetLeft - 60, behavior: reduce ? "auto" : "smooth" });
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    document.querySelectorAll("#allList .td-g").forEach((g) => sectionsSeen.observe(g));
+  }
+
+  /* ---------- today's pick, with its picture ---------- */
+  function showPick() {
+    const name = $("#todayPick").dataset.pick;
+    const it = D.items.find((x) => x.name === name);
+    const pic = $("#pickPic");
+    const src = it && `img/t-${pictureOf(it)}.webp`;
+    if (!src || pic.getAttribute("src") === src) return;
+    pic.src = src;
+    if (!reduce && pic.animate) pic.animate([{ transform: "translateY(-30px) rotate(-14deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 700, easing: "cubic-bezier(.3,1.5,.5,1)" });
+  }
+
+  /* ---------- tabs ---------- */
+  function show(view) {
+    document.querySelectorAll(".mp-view").forEach((v) => { v.hidden = v.id !== view; });
+    document.querySelectorAll(".mp-tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
+  }
+  $(".mp-tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-view]");
+    if (b) { show(b.dataset.view); window.scrollTo(0, 0); }
+  });
+  $("#chips").addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault(); // the Back button should leave the menu, not walk through the sections
+    document.getElementById(a.hash.slice(1)).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  });
+  $("#onlyToday").addEventListener("change", showEverything);
+  document.addEventListener("seren:today", () => { showPick(); showEverything(); });
+  showPick();
+  showEverything();
+  if (location.hash === "#all") show("everything");
+})();
+
+</script>
+
+</body>
+</html>

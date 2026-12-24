@@ -1,0 +1,42 @@
+<title>SEREN menu</title>
+<meta name="description" content="Today's menu at SEREN, and everything we make.">
+<meta name="theme-color" content="#662937">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<!--STYLES-->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<!-- The phone menu: what the shop's QR codes and NFC tags open. It reads the same daily plan (src/daily.js) as the website. -->
+<header class="mp-top op-top">
+  <a class="logo" href="./" aria-label="SEREN website">SEREN</a>
+  <a class="pill light" href="./">Website</a>
+</header>
+<nav class="mp-tabs" role="tablist" aria-label="Menu">
+  <button type="button" role="tab" id="tabToday" data-view="today" aria-selected="true" aria-controls="today">Today</button>
+  <button type="button" role="tab" id="tabAll" data-view="everything" aria-selected="false" aria-controls="everything">Full menu</button>
+</nav>
+
+<main>
+  <section class="today mp-view" id="today" role="tabpanel" aria-labelledby="tabToday">
+    <div class="mp-hero">
+      <div><span class="hand" id="todayTheme"></span><h1 class="display" id="todayTitle" aria-live="polite">Today's menu</h1><p id="todayPick"></p></div>
+      <img id="pickPic" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+    </div>
+    <div class="td-days" id="todayDays" role="group" aria-label="Choose a day"></div>
+    <div class="td-list" id="todayList"></div>
+  </section>
+  <section class="today mp-view" id="everything" role="tabpanel" aria-labelledby="tabAll" hidden>
+    <h2 class="display">Full menu</h2>
+    <p class="mp-lead">Everything we make. The menu changes every day, so look for the items that are on today.</p>
+    <label class="mp-only"><input type="checkbox" id="onlyToday"> <span>Show only what is on today</span></label>
+    <div class="mp-chips" id="chips"></div>
+    <div id="allList"></div>
+  </section>
+</main>
+<footer class="mp-foot">
+  <p>Prices include GST. Made in small batches, so an item can finish before closing.</p>
+  <p><span class="mark veg" aria-hidden="true"></span> vegetarian &nbsp; <span class="mark non" aria-hidden="true"></span> non-vegetarian</p>
+  <a href="./">Visit the SEREN website</a>
+</footer>
+<!--SCRIPTS-->

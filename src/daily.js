@@ -42,15 +42,15 @@
       { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon", pic: "trifle-cookies" },
     ] },
     { group: "Gelato & sorbet", items: [
-      { name: "Fior di Latte", note: "1 scoop", price: 200, days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
-      { name: "Vanilla Bean", note: "1 scoop", price: 310, days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
-      { name: "Dark Chocolate (sugar-free)", note: "1 scoop", price: 250, days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
-      { name: "Filter Coffee", note: "1 scoop", price: 230, days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
-      { name: "Sapota (Chikoo)", note: "1 scoop", price: 290, days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
-      { name: "Salted Caramel & Charcoal", note: "1 scoop", price: 230, days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
-      { name: "Pistachio", note: "1 scoop", price: 360, days: "Fri Sat Sun", id: "gelato-classic-pistachio" },
-      { name: "Hazelnut", note: "1 scoop", price: 340, days: "Tue Wed Thu", id: "gelato-classic-hazelnut" },
-      { name: "Mango Sorbet", note: "1 scoop", price: 190, days: "Sat Sun Mon", id: "gelato-sorbet-mango" },
+      { name: "Fior di Latte", note: "350 ml cup", price: 200, days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
+      { name: "Vanilla Bean", note: "350 ml cup", price: 310, days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
+      { name: "Dark Chocolate (sugar-free)", note: "350 ml cup", price: 250, days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
+      { name: "Filter Coffee", note: "350 ml cup", price: 230, days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
+      { name: "Sapota (Chikoo)", note: "350 ml cup", price: 290, days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
+      { name: "Salted Caramel & Charcoal", note: "350 ml cup", price: 230, days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
+      { name: "Pistachio", note: "350 ml cup", price: 360, days: "Fri Sat Sun", id: "gelato-classic-pistachio" },
+      { name: "Hazelnut", note: "350 ml cup", price: 340, days: "Tue Wed Thu", id: "gelato-classic-hazelnut" },
+      { name: "Mango Sorbet", note: "350 ml cup", price: 190, days: "Sat Sun Mon", id: "gelato-sorbet-mango" },
     ] },
     { group: "Savoury", items: [
       { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false, id: "sando-chicken" },
@@ -146,7 +146,7 @@
     return DAYS.map((d) => list.includes(d));
   };
   const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, on: daysOf(it) })) }));
-  const all = plan.flatMap((g) => g.items);
+  const all = plan.flatMap((g) => g.items.map((it) => ({ ...it, group: g.group })));
   const byId = new Map(all.filter((it) => it.id).map((it) => [it.id, it]));
 
   // India has one time zone, 5:30 ahead of UTC, with no clock changes.
