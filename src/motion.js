@@ -33,26 +33,26 @@
   /* ---------- hero ---------- */
   function heroIntro() {
     const letters = gsap.utils.toArray(".hero-word span");
-    const arrow = document.getElementById("heroArrow");
-    const len = arrow.getTotalLength();
-    gsap.set(arrow, { strokeDasharray: len, strokeDashoffset: len });
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.from(".hero .half.l", { yPercent: -100, duration: 1.1 })
-      .from(".hero .half.r", { yPercent: 100, duration: 1.1 }, "<")
-      .from(letters, { yPercent: 110, rotate: (i) => (i % 2 ? 6 : -6), duration: 1.1, stagger: 0.07 }, "-=0.55")
-      .to(arrow, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, "-=0.6")
-      .from(".hero .floater img", { scale: 0, duration: 0.9, stagger: 0.08, ease: "back.out(2)" }, "-=1")
-      .from(".hero .tag, .hero .burst, .hero .cta", { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.05 }, "-=0.8");
+    // the doors close, the S unrolls, the arc sweeps round it, the dot drops in, the letters rise
+    tl.from(".hero .half.l", { xPercent: -105, duration: 1.1 })
+      .from(".hero .half.r", { xPercent: 105, duration: 1.1 }, "<")
+      .fromTo(".hero-mark .m-s", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power2.inOut", clearProps: "clipPath" }, "-=0.5")
+      .from(".hero-mark .m-arc", { rotate: -120, opacity: 0, svgOrigin: "160 180", duration: 1.3, ease: "power3.out" }, "-=0.75")
+      .from(".hero-mark .m-dot", { y: -140, opacity: 0, duration: 0.9, ease: "bounce.out" }, "-=0.85")
+      .from(letters, { yPercent: 60, opacity: 0, duration: 1.1, stagger: 0.08 }, "-=0.75")
+      .from(".hero .tag, .hero .cta", { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.08 }, "-=0.8")
+      .from(".hero .floater img", { scale: 0, duration: 0.9, stagger: 0.08, ease: "back.out(2)" }, "-=1");
 
-    // Scroll away: the word splits along the seam, like the cover pulled apart.
+    // Scroll away: the doors part and the word opens with them.
     // Each floater has three layers so the three motions never fight:
     // .floater = scroll, .fl-p = pointer, img = idle bob + intro.
     const out = gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
     const left = Number(document.querySelector(".hero-word").dataset.left || 2); // SE|REN in English, செ|ரென் in Tamil
-    out.to(letters.slice(0, left), { xPercent: -40, ease: "none" }, 0)
-      .to(letters.slice(left), { xPercent: 40, ease: "none" }, 0)
-      .to(".hero .half.l", { xPercent: -30, ease: "none" }, 0)
-      .to(".hero .half.r", { xPercent: 30, ease: "none" }, 0)
+    out.to(letters.slice(0, left), { xPercent: -14, ease: "none" }, 0)
+      .to(letters.slice(left), { xPercent: 14, ease: "none" }, 0)
+      .fromTo(".hero .half.l", { xPercent: 0 }, { xPercent: -30, ease: "none", immediateRender: false }, 0)
+      .fromTo(".hero .half.r", { xPercent: 0 }, { xPercent: 30, ease: "none", immediateRender: false }, 0)
       .to(".hero .floater", { y: (i) => -120 - i * 60, rotate: (i) => (i % 2 ? 30 : -30), ease: "none" }, 0);
 
     const floaters = gsap.utils.toArray(".hero .floater").map((el) => {
@@ -296,7 +296,14 @@
     wobble(letters);
   }
 
-  heroIntro(); headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); footer();
+  /* ---------- the room: the camera drifts back, the card settles ---------- */
+  function room() {
+    gsap.fromTo(".room-pic img", { scale: 1.18, yPercent: -4 }, { scale: 1.02, yPercent: 4, ease: "none", scrollTrigger: { trigger: "#room", start: "top bottom", end: "bottom top", scrub: true } });
+    gsap.from(".room-card", { y: 60, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#room", start: "top 45%" } });
+    gsap.from(".visit-pic img", { scale: 1.15, ease: "none", scrollTrigger: { trigger: ".visit-pic", start: "top bottom", end: "bottom 40%", scrub: true } });
+  }
+
+  heroIntro(); room(); headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); footer();
 
   // Re-measure trigger points once images have loaded and changed the page height.
   let refreshTimer;

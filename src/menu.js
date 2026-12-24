@@ -10,7 +10,7 @@ window.SEREN_CONFIG = {
   currency: "₹",
   api: "",                     // the order system's web address (Cloudflare Worker). Empty = orders go by WhatsApp / copy.
   hideUnpriced: true,          // true = cards for products missing from the price list (src/daily.js) stay off the page. Ignored once ordering is on: the dashboard decides then.
-  palette: "SEREN Original",    // the site's colours: any name from palettes.js
+  palette: "SEREN Elevated",    // the site's colours: any name from palettes.js
   showPalettePicker: false,    // preview tool; set true to try colours, false for customers
 };
 

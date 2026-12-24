@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   const KEY = "seren-lang-v1";
-  const FONTS = "https://fonts.googleapis.com/css2?family=Catamaran:wght@800;900&family=Kavivanar&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap";
+  const FONTS = "https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap";
   const WORDMARK_TA = "செரென்"; // SEREN in Tamil: செ | ரென் mirrors SE | REN
 
   function saved() {
@@ -157,7 +157,8 @@
     const seg = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("ta", { granularity: "grapheme" }) : null;
     const letters = seg ? [...seg.segment(WORDMARK_TA)].map((x) => x.segment) : ["செ", "ரெ", "ன்"];
     document.querySelectorAll(".hero-word, .logo, footer .big").forEach((el) => {
-      el.replaceChildren(...letters.map((ch) => { const s = document.createElement("span"); s.textContent = ch; return s; }));
+      el.querySelectorAll("span").forEach((s) => s.remove()); // the logo's symbol stays
+      el.append(...letters.map((ch) => { const s = document.createElement("span"); s.textContent = ch; return s; }));
       el.dataset.left = "1"; // how many letters sit on the dark side of the seam
       el.classList.add("wordmark-ta");
       if (el.hasAttribute("aria-label")) el.setAttribute("aria-label", el.classList.contains("logo") ? "செரென் முகப்பு" : WORDMARK_TA);

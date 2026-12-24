@@ -3,7 +3,8 @@
 Usage: python3 tools/pictures.py <picture-sources folder>
 Needs Pillow. The folder (SEREN project files, website/picture-sources) holds:
   cutouts/  <name>.png  desserts cut out of the portfolio, transparent around the food
-  cups/     <name>.png  gelato flavours in the SEREN cup, transparent
+  cups/     <name>.png  gelato flavours in the portfolio's SEREN cup, transparent
+  scenes/   room.png, boxes.png  the shop and the packaging, from the portfolio
   drawn/    <name>.png  drawings for items the portfolio has no picture of, on cream paper
   kitchen/  zk-<name>.png  kitchen dishes: their transparency only marks where the food is
 Every dessert is saved whole, with room around it, so no card cuts it off. t-<name>.webp is the small copy for lists.
@@ -69,6 +70,8 @@ def main(root):
         thumb(im.crop(im.getbbox()), f"gelato-{name}")
     for name, im in named(f"{root}/drawn"):
         save(fit(im.convert("RGBA"), THUMB, THUMB).convert("RGB"), f"t-{name}")
+    for name, im in named(f"{root}/scenes"):
+        save(im.convert("RGB").resize((1400, round(1400 * im.height / im.width)), Image.LANCZOS), name)
     for f, im in named(f"{root}/kitchen"):
         x0, y0, x1, y1 = im.getchannel("A").point(lambda a: 255 if a > 128 else 0).getbbox()
         side = min(round(max(x1 - x0, y1 - y0) * 1.08), min(im.size))

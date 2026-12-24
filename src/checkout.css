@@ -35,11 +35,11 @@
 .err:empty{display:none}
 
 .pay{display:grid;gap:12px;text-align:center}
-.pay-amt{margin:0;font-family:var(--display);font-size:54px;line-height:1;text-transform:uppercase}
+.pay-amt{margin:0;font-family:var(--display);font-size:54px;line-height:1}
 .pay-amt span{font-size:22px;vertical-align:middle;color:var(--plum);margin-right:6px}
 .pay-note,.pay-id{margin:0;font-size:14px;color:var(--muted-dark)}
 .pay-id b{color:var(--ink);word-break:break-all;font-size:16px}
-.pay-qr{justify-self:center;width:min(240px,70vw);aspect-ratio:1;display:grid;place-items:center;background:var(--white);border-radius:18px;padding:10px;box-shadow:0 12px 30px -16px rgba(20,12,14,.45);animation:qr-in .7s var(--ease) both}
+.pay-qr{justify-self:center;width:min(240px,70vw);aspect-ratio:1;display:grid;place-items:center;background:var(--white);border-radius:18px;padding:10px;box-shadow:0 12px 30px -16px rgba(36,51,59,.45);animation:qr-in .7s var(--ease) both}
 .pay-qr svg{width:100%;height:100%}
 .pay-qr span{font-size:14px;color:var(--muted-dark)}
 @keyframes qr-in{from{transform:scale(.92) rotate(-2deg);opacity:0}}
@@ -68,7 +68,7 @@
 
 .tablebar{position:fixed;z-index:70;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;
   background:var(--ink);color:var(--cream);border-radius:999px;padding:6px;box-shadow:0 16px 40px -16px rgba(0,0,0,.7);max-width:calc(100% - 24px);animation:tb-in .7s var(--ease) both}
-.tablebar .tb-t{font-family:var(--display);text-transform:uppercase;font-size:18px;padding:0 10px;white-space:nowrap;color:var(--butter)}
+.tablebar .tb-t{font-family:var(--display);font-size:18px;padding:0 10px;white-space:nowrap;color:var(--butter)}
 .tablebar button{border:0;border-radius:999px;padding:10px 13px;background:color-mix(in srgb,var(--cream) 12%,transparent);color:var(--cream);font:600 13px/1 var(--body);cursor:pointer;white-space:nowrap}
 .tablebar button:hover,.tablebar button:focus-visible{background:var(--butter);color:var(--ink);outline:none}
 .tablebar button:disabled{opacity:.5}
@@ -77,12 +77,12 @@ body:has(.tablebar) .pal-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))
 @media (max-width:420px){.tablebar .tb-t{font-size:15px;padding:0 6px}.tablebar button{padding:9px 9px;font-size:12px}}
 .tabsheet{border:0;padding:0;border-radius:26px 26px 0 0;width:min(520px,100%);max-height:88vh;margin:auto auto 0;background:var(--cream);color:var(--ink)}
 .tabsheet[open]{animation:tb-sheet .45s var(--ease) both}
-.tabsheet::backdrop{background:rgba(20,12,14,.55)}
+.tabsheet::backdrop{background:rgba(36,51,59,.55)}
 @keyframes tb-sheet{from{transform:translateY(40px);opacity:0}}
 @media (min-width:700px){.tabsheet{border-radius:26px;margin:auto}}
 .ts-in{padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
 .ts-head{display:flex;justify-content:space-between;align-items:center}
-.ts-head h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:40px;margin:0;line-height:1}
+.ts-head h2{font-family:var(--display);font-weight:500;font-size:40px;margin:0;line-height:1}
 .ts-head .close{border:0;background:var(--ink);color:var(--cream);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
 .ts-lines,.ts-rounds{list-style:none;margin:0;padding:0}
 .ts-lines li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}

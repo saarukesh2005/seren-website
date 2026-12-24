@@ -321,7 +321,7 @@
     if (placed.onTab) {
       $("#checkout").innerHTML = `
         <div class="done">
-          <svg aria-hidden="true"><use href="#burst"/></svg>
+          <svg aria-hidden="true"><use href="#mark"/></svg>
           <p class="hand">On its way, ${esc((form && form.name.split(" ")[0]) || "friend")}!</p>
           <p>Order <b>${esc(placed.code)}</b> is with the kitchen. Order more any time; when you're done, tap <b>Ask for the bill</b> at the bottom of the screen.</p>
           <p class="done-total"><span>Order total</span> <b>${esc(money(placed.total))}</b></p>
@@ -332,7 +332,7 @@
     }
     $("#checkout").innerHTML = `
       <div class="done">
-        <svg aria-hidden="true"><use href="#burst"/></svg>
+        <svg aria-hidden="true"><use href="#mark"/></svg>
         <p class="hand">Got it, ${esc((form && form.name.split(" ")[0]) || "friend")}!</p>
         <p>We're checking your payment for order <b>${esc(placed.code)}</b>${form && form.mode === "dinein" ? `. Your food is on its way to table ${esc(form.table)}` : ". You'll see it confirmed on your order page, usually within a few minutes"}.</p>
         <p class="done-total"><span>Order total</span> <b>${esc(money(placed.total))}</b></p>

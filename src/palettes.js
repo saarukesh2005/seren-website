@@ -2,7 +2,8 @@
    Roles: caramel = warm light section, plum = deep section, aubergine = dark accent/text,
    butter = highlight, cream = light background, ink = darkest background. */
 window.SEREN_PALETTES = [
-  { name: "SEREN Original", mood: "Your cover today", caramel: "#C89B6F", plum: "#662937", aubergine: "#57293A", butter: "#EBCB8B", cream: "#F8EEDC", ink: "#140C0E" },
+  { name: "SEREN Elevated", mood: "The final logo and the shop", caramel: "#A6B1B4", plum: "#405B67", aubergine: "#2F4550", butter: "#E6D8CB", cream: "#EFEDE7", ink: "#24333B" },
+  { name: "SEREN Original", mood: "The first cover", caramel: "#C89B6F", plum: "#662937", aubergine: "#57293A", butter: "#EBCB8B", cream: "#F8EEDC", ink: "#140C0E" },
   { name: "Pistachio & Cocoa", mood: "Fresh, nutty, calm", caramel: "#B9C78F", plum: "#3E2A20", aubergine: "#2B1C15", butter: "#F1E3B5", cream: "#F6F2E4", ink: "#13100C" },
   { name: "Raspberry Ganache", mood: "Romantic, jewel-toned", caramel: "#E8A0A8", plum: "#5B1A2E", aubergine: "#4A1424", butter: "#F7D6A0", cream: "#FCEFEA", ink: "#160A0E" },
   { name: "Matcha Noir", mood: "Japanese café luxe", caramel: "#9DB57A", plum: "#1F2B22", aubergine: "#16201A", butter: "#E6E0B8", cream: "#F2F0E3", ink: "#0C110E" },
@@ -31,13 +32,13 @@ window.SEREN_PALETTES = [
     const root = document.documentElement;
     ROLES.forEach((r) => root.style.setProperty(`--${r}`, p[r]));
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = p.plum;
+    if (meta) meta.content = p.cream;
   }
   function find(name) { return list.find((p) => p.name === name) || list[0]; }
   function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function save(name) { try { localStorage.setItem(KEY, name); } catch (e) { /* preview still works without storage */ } }
 
-  const chosen = find(cfg.palette || "SEREN Original");
+  const chosen = find(cfg.palette || "SEREN Elevated");
   apply(cfg.showPalettePicker ? find(saved() || chosen.name) : chosen);
   if (!cfg.showPalettePicker) return;
 

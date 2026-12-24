@@ -9,12 +9,12 @@ def read(p):
 
 PAGES = {
     # page: (template, stylesheets, scripts)
-    "index.html": ("index.html", ["styles.css", "today.css", "effects.css", "checkout.css", "i18n.css"],
+    "index.html": ("index.html", ["styles.css", "today.css", "effects.css", "checkout.css", "brand.css", "i18n.css"],
                    ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "render.js", "today.js", "motion.js", "interactions.js", "vendor-qrcode.js", "pay.js", "checkout.js", "products.js", "table.js"]),
     # the phone menu, for the shop's QR codes and NFC tags (address: …/menu)
-    "menu.html": ("menu.html", ["styles.css", "today.css", "i18n.css", "menu-page.css"],
+    "menu.html": ("menu.html", ["styles.css", "today.css", "brand.css", "i18n.css", "menu-page.css"],
                   ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "today.js", "menu-page.js"]),
-    "order.html": ("order.html", ["styles.css", "effects.css", "checkout.css", "order.css", "i18n.css"],
+    "order.html": ("order.html", ["styles.css", "effects.css", "checkout.css", "order.css", "brand.css", "i18n.css"],
                    ["menu.js", "i18n-ta.js", "i18n.js", "palettes.js", "vendor-qrcode.js", "pay.js", "order.js"]),
 }
 
@@ -38,9 +38,18 @@ def config_js():
         js = js.replace(marker, f'api: "{api}",')
     return js
 
+def logo(page):
+    """Put the logo in: its symbol, its five letters and, once, the shapes they are made of (brand-sprite.svg)."""
+    sprite = read("brand-sprite.svg")
+    colour = re.search(r'<symbol id="mark-colour"[^>]*>(.*?)</symbol>', sprite, re.S)
+    letters = {k: w for k, w in re.findall(r'id="wl-(\w)" viewBox="0 0 (\d+) ', sprite)}
+    word = "".join(f'<span><svg class="wl" viewBox="0 0 {letters[c]} 790" aria-hidden="true"><use href="#wl-{c}"/></svg></span>' for c in "seren")
+    return (page.replace("<!--SPRITE-->", sprite.replace(colour[0], "").strip()).replace("<!--MARK-COLOUR-->", colour[1])
+            .replace("<!--MARK-->", '<svg class="mark-s" viewBox="0 0 345 352" aria-hidden="true"><use href="#mark"/></svg>').replace("<!--WORDMARK-->", word))
+
 def bundle(name):
     template, styles, scripts = PAGES[name]
-    page = read(template)
+    page = logo(read(template))
     css = "\n".join(read(p) for p in styles)
     js = "\n".join(config_js() if p == "menu.js" else read(p) for p in scripts)
     if "</script" in js.lower():
@@ -75,9 +84,9 @@ def standalone(page, body_attrs=""):
             f'<meta http-equiv="Content-Security-Policy" content="{content_security_policy(page)}">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
-            '<meta property="og:title" content="SEREN Entremets">\n'
+            '<meta property="og:title" content="SEREN · Elevated Desserts">\n'
             '<meta property="og:description" content="Bomboloni, cookies, illusory fruit, entremets, gelato, chocolates and a wood-fired kitchen.">\n'
-            '<meta property="og:image" content="img/bonbon-caramel.webp">\n')
+            '<meta property="og:image" content="img/room.webp">\n')
     body_start = page.index("<svg width=\"0\"")
     return head + page[:body_start] + f"</head>\n<body{body_attrs}>\n" + page[body_start:] + "\n</body>\n</html>\n"
 

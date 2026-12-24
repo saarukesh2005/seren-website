@@ -65,7 +65,7 @@ async function ownerSetsTamilName() {
     await wait(2200);
     const ta = await p.evaluate(() => ({ lang: document.documentElement.lang, btn: document.querySelector(".lang-btn")?.textContent, h: document.getElementById("bombTitle").getAttribute("aria-label"), add: document.querySelector("#cookieGrid .add").textContent, title: document.title }));
     check(`${label}: switch turns the site Tamil`, ta.lang === "ta" && /English/.test(ta.btn) && ta.h === "பொம்பொலோனி" && /சேர்|விரைவில்/.test(ta.add) && /செரென்/.test(ta.title), JSON.stringify(ta));
-    const fontsReady = await p.evaluate(async () => { await document.fonts.ready; return document.fonts.check('800 40px "Catamaran"', "அ") && document.fonts.check('16px "Noto Sans Tamil"', "அ"); });
+    const fontsReady = await p.evaluate(async () => { await document.fonts.ready; return document.fonts.check('500 40px "Noto Serif Tamil"', "அ") && document.fonts.check('16px "Noto Sans Tamil"', "அ"); });
     check(`${label}: Tamil fonts load`, fontsReady);
     await wait(800);
     const owned = await p.evaluate(() => document.querySelector('[data-pid="cookie-matcha"] h3')?.textContent);

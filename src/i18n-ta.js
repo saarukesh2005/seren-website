@@ -4,6 +4,13 @@
   "use strict";
   const words = {
     /* page */
+    "SEREN · Elevated Desserts": "செரென் · உயர்தர இனிப்புகள்",
+    "Elevated desserts": "உயர்தர இனிப்புகள்",
+    "Not just a place to eat. A place to slow down.": "சாப்பிடும் இடம் மட்டுமல்ல. நிதானமாக இருக்கும் இடம்.",
+    "In a city that never stops, we built a room where time loosens, so you can simply be present.": "ஓயாத இந்த நகரத்தில், நேரம் மெதுவாக நகரும் ஓர் இடத்தை உருவாக்கினோம். இங்கே நீங்கள் நிம்மதியாக இருக்கலாம்.",
+    "Our room, as designed": "எங்கள் கடையின் வடிவமைப்பு",
+    "The SEREN room: cream walls, soft lamps, a long blue bench and small round tables": "செரென் கடை: வெளிர் சுவர்கள், மென்மையான விளக்குகள், நீல நிற இருக்கை, சிறிய வட்ட மேசைகள்",
+    "SEREN boxes and bags in powder blue with white dessert drawings": "வெள்ளை இனிப்பு ஓவியங்களுடன் நீல நிற செரென் பெட்டிகளும் பைகளும்",
     "SEREN Entremets": "செரென் ஆன்ட்ரமே",
     "SEREN — entremets, bomboloni, cookies, illusory fruit desserts, gelato, chocolates and a wood-fired kitchen.": "செரென் — ஆன்ட்ரமே கேக்குகள், பொம்பொலோனி, குக்கீஸ், மாயப் பழ இனிப்புகள், ஜெலாட்டோ, சாக்லேட்டுகள் மற்றும் விறகடுப்பு சமையலறை.",
     "Your SEREN order": "உங்கள் செரென் ஆர்டர்",
@@ -46,7 +53,7 @@
     "It isn't.": "ஆனால் பழம் அல்ல.",
     "A thin chocolate shell, coloured and shaped like the real thing, around a mousse and a hidden centre. Pick one to see what's inside.": "உண்மையான பழம் போலவே நிறமும் வடிவமும் கொண்ட மெல்லிய சாக்லேட் ஓடு, உள்ளே மூஸும் மறைந்திருக்கும் நடுப்பகுதியும். உள்ளே என்ன இருக்கிறது என்று பார்க்க ஒன்றைத் தேர்ந்தெடுங்கள்.",
     "Petit gâteau": "சிறு கேக்",
-    "Our namesake. Five layers built from the bottom up, frozen, then glazed to a mirror. Choose one to watch it stack.": "எங்கள் பெயருக்குக் காரணமானது. கீழிருந்து மேலாக ஐந்து அடுக்குகள், உறையவைத்து, கண்ணாடி போல மெருகூட்டப்படுகிறது. அடுக்குகள் உருவாவதைப் பார்க்க ஒன்றைத் தேர்ந்தெடுங்கள்.",
+    "Five layers built from the bottom up, frozen, then glazed to a mirror. Choose one to watch it stack.": "கீழிருந்து மேலாக ஐந்து அடுக்குகள், உறையவைத்து, கண்ணாடி போல மெருகூட்டப்படுகிறது. அடுக்குகள் உருவாவதைப் பார்க்க ஒன்றைத் தேர்ந்தெடுங்கள்.",
     "Mousse outside, a frozen insert in the middle, a crunchy layer for texture and a soft sponge at the base.": "வெளியே மூஸ், நடுவில் உறைந்த நிரப்பு, மொறுமொறுப்புக்கு ஒரு அடுக்கு, அடியில் மென்மையான ஸ்பாஞ்ச்.",
     "Choux, tarts & tiramisù": "ஷூ, டார்ட் & டிராமிசு",
     "The pastry case": "பேஸ்ட்ரி அலமாரி",

@@ -1,0 +1,178 @@
+/* SEREN's look, from the final logo and the portfolio: cream paper, sage and slate blue, powder-blue boxes,
+   white rounded cards, high-contrast serif headings under small spaced capitals, and the glowing arches of the shop.
+   Lettering: headings Noto Serif Display, product names Noto Serif, everything else Lato (as in the portfolio). */
+
+/* ---------- lettering ---------- */
+.display{font-weight:400;line-height:1.06;letter-spacing:-.005em}
+.head h2{font-size:clamp(40px,6vw,88px)}
+.today-head h2{font-size:clamp(40px,6vw,84px)}
+.visit h2{font-size:clamp(44px,7vw,104px)}
+.extras h2{font-size:clamp(40px,6vw,88px)}
+.hand{font-weight:400;font-style:italic}
+html[lang="ta"] :is(.hand,.intro .w.gold,.fruit .head h2 em){font-style:normal}
+/* the small spaced capitals above a heading */
+:is(.head,.today-head,.mp-hero,.visit) .hand,.eyebrow{display:block;font:700 12px/1.5 var(--body);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:inherit;margin-bottom:12px}
+.head p{font-size:16px;line-height:1.65}
+.price,.kp,.td-p{font-variant-numeric:lining-nums tabular-nums}
+
+/* ---------- the logo ---------- */
+.wl{display:block;height:.79em;width:auto;overflow:visible}
+.logo{display:inline-flex;align-items:center;font-family:var(--display);font-size:25px;line-height:1;text-decoration:none;color:var(--plum)}
+.logo .mark-s{height:1.5em;width:auto;margin-right:.42em}
+.nav{color:var(--ink)}
+.nav.solid{background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto;box-shadow:0 1px 0 color-mix(in srgb,var(--plum) 18%,transparent)}
+.links a:hover{color:var(--plum);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.box-btn{background:var(--plum);color:var(--white)}
+.box-btn b{background:var(--white);color:var(--plum)}
+.progress{background:var(--plum)}
+.pill{border-width:1px;font-weight:700}
+.pill.fill{background:var(--plum);color:var(--white);border-color:var(--plum)}
+:focus-visible{outline-color:var(--plum)}
+
+/* ---------- hero: two cream doors with the portfolio cover's thin frame ---------- */
+.hero{position:relative;min-height:min(100svh,920px);display:grid;place-items:center;overflow:hidden;background:var(--caramel)}
+.hero .half{--in:clamp(10px,1.6vw,24px);position:absolute;top:var(--in);bottom:var(--in);width:calc(50% - var(--in));background:var(--cream)}
+.hero .half.l{left:var(--in)} .hero .half.r{right:var(--in)}
+.hero .half::after{content:"";position:absolute;inset:68px 0 10px;border:1px solid color-mix(in srgb,var(--slate) 55%,transparent)}
+.hero .half.l::after{left:10px;border-right:0} .hero .half.r::after{right:10px;border-left:0}
+.hero-logo{position:relative;z-index:2;display:grid;justify-items:center;color:var(--slate);padding:clamp(74px,10vh,100px) 16px clamp(96px,14vh,130px)}
+.hero-mark{height:clamp(170px,34svh,330px);width:auto;overflow:visible}
+.hero-word{display:flex;margin:clamp(16px,3.4svh,34px) 0 0;font-family:var(--display);font-weight:400;font-size:clamp(66px,min(12vw,17svh),160px);line-height:1;user-select:none}
+.hero-word span{display:inline-block;will-change:transform}
+.hero .tag{margin:clamp(14px,2.6svh,26px) 0 0;font-size:clamp(12px,1.3vw,18px);letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;color:var(--plum)}
+html[lang="ta"] .hero .tag{letter-spacing:.06em;margin-right:0}
+.floater{width:clamp(56px,8vw,120px)}
+@media (max-width:600px){.hero-mark{height:min(27svh,58vw)}.room-pic{height:64svh}.hero .floater:nth-of-type(n){width:58px}.hero .cta{bottom:44px}.hero .cta .pill{padding:11px 18px;font-size:14px}}
+
+/* ---------- moving line ---------- */
+.marquee{background:var(--caramel);color:var(--ink);border:0;padding-block:15px}
+.marquee span{font-size:clamp(20px,2.2vw,30px);padding-inline:18px;gap:36px}
+.marquee svg{width:22px;height:22px;color:var(--plum)}
+
+/* ---------- today ---------- */
+.today-head h2,.td-g h3{color:var(--plum)}
+.today-head .hand{color:var(--plum)}
+.td-days button{border:1px solid color-mix(in srgb,var(--plum) 35%,transparent);background:var(--white);color:var(--plum)}
+.td-days button[aria-pressed="true"]{color:var(--white)}
+.td-list{column-gap:clamp(18px,2.4vw,32px)}
+.td-g{background:var(--white);border-radius:14px;padding:20px 20px 8px;margin-bottom:22px}
+.td-g h3{font-size:21px;line-height:1.3;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--slate) 45%,transparent)}
+.td-g li{border-bottom-color:color-mix(in srgb,var(--slate) 28%,transparent)}
+.td-g li:last-child{border-bottom:0}
+.td-p{font-weight:700;color:var(--plum);font-size:16px}
+
+/* ---------- the house, and the room ---------- */
+.intro{background:var(--plum);color:var(--cream)}
+.intro .eyebrow{color:var(--mist);margin-bottom:26px}
+.intro p.big{font-size:clamp(32px,5vw,70px);line-height:1.14;max-width:20ch}
+.intro .w.gold{font-family:var(--name);font-style:italic;font-weight:400;font-size:.92em}
+.intro .meta{color:var(--mist)}
+.room{position:relative;background:var(--cream);display:grid}
+.room-pic{overflow:hidden;height:clamp(420px,86svh,860px)}
+.room-pic img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+/* the wall arches of the shop, one inside the other */
+.room-card{position:relative;justify-self:center;margin:calc(clamp(180px,30vw,330px)*-1) 16px 0;width:min(440px,100% - 32px);padding:64px 40px 48px;text-align:center;background:var(--cream);border-radius:999px 999px 0 0;box-shadow:0 0 0 9px color-mix(in srgb,var(--cream) 62%,transparent),0 0 0 10px #fff6e4,0 0 26px 12px rgba(255,226,178,.55)}
+.room-card .mark-s{height:62px;width:auto;color:var(--slate);margin-bottom:18px}
+.room-card h2{font-family:var(--display);font-weight:400;font-size:clamp(27px,2.7vw,36px);line-height:1.22;margin:0 0 14px;color:var(--plum);text-wrap:balance}
+.room-card p{margin:0;line-height:1.7}
+.room-card .room-note{margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
+html[lang="ta"] .room-card .room-note{letter-spacing:.02em}
+
+/* ---------- white cards ---------- */
+.paper h3,.pcard h3,.slab-card h3,.truffle h3{font-size:20px;line-height:1.3}
+.cookie h3,.bonbon h3{font-size:18px;line-height:1.3}
+.scoop h3{font-size:16px;line-height:1.35}
+.bomb{background:var(--powder);color:var(--ink)}
+.bomb .head h2,.kitchen .head h2,.ent .head h2{color:var(--ink)}
+.bomb .wrap.head{width:100%}
+.paper{transform:none;background:var(--white);border-radius:14px;padding:18px 20px 22px;box-shadow:0 22px 34px -26px rgba(36,51,59,.6)}
+.paper::before{display:none}
+.paper .it{font:700 11px/1.5 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.paper .row{margin-top:4px}
+.cookies{background:var(--butter)}
+.cookies .head h2,.science{color:var(--aubergine)}
+.science{font-size:17px}
+.pastry .pcard{background:var(--white);border-radius:14px;padding:14px 14px 20px}
+.pcard .ph{border-radius:10px;background:var(--card)}
+.pcard .row,.pcard p{padding-inline:6px}
+.pcard .ph .peek{font:400 13px/1.6 var(--body);background:var(--plum);color:var(--white)}
+.slab-card{background:var(--white);border-radius:14px;box-shadow:none}
+.slab-card .ph{background:var(--card)}
+.slab-card h3{align-items:baseline}
+
+/* ---------- illusory fruit, shown in a lit arch like the shop's dessert wall ---------- */
+.fruit{background:var(--plum);color:var(--cream)}
+.fruit .head h2 em{font-family:var(--name);font-style:italic;font-weight:400;font-size:.9em;color:var(--butter)}
+.fruit-view,.fruit-view:nth-child(n){aspect-ratio:auto;border-radius:999px 999px 18px 18px;padding:clamp(56px,7vw,96px) 24px 34px;background:linear-gradient(#efe6da,#ddd0c0);color:var(--ink);margin:22px;box-shadow:0 0 0 1px #fff3da,0 0 22px 4px rgba(255,226,178,.6),0 0 0 14px color-mix(in srgb,var(--plum) 84%,#fff),0 0 0 15px #fff3da,0 0 34px 18px rgba(255,226,178,.28)}
+.fruit-view .ring{display:none}
+.fruit-view .plate{background:radial-gradient(circle,#fff 0 56%,#dfe4e4 57%,#f7f6f1 60% 92%,#cfd6d7 100%);box-shadow:0 26px 36px -18px rgba(36,51,59,.55)}
+.fruit-view .layers li{font:400 italic 16px/1.3 var(--hand);color:var(--ink)}
+html[lang="ta"] .fruit-view .layers li{font-style:normal}
+.fruit-view .layers li::before{background:var(--slate)}
+.fruit-list button{font-size:clamp(20px,2.1vw,28px);color:var(--mist);padding:13px 0}
+.fruit-list button small{font-size:14px}
+.fruit-detail .hand{font-size:20px!important}
+@media (max-width:860px){.fruit-view .dish{width:min(80%,300px)}}
+
+.fruit-stage{align-items:start}
+
+/* ---------- entremets ---------- */
+.ent{background:var(--caramel);color:var(--ink);--muted-light:var(--ink)}
+.ent-tabs button{background:color-mix(in srgb,var(--white) 38%,transparent);border-color:transparent}
+.ent-tabs button[aria-selected="true"]{background:var(--white);border-color:var(--white)}
+.ent-tabs b{font-family:var(--name);font-weight:600;font-size:20px;line-height:1.3}
+.ent-tabs small{color:var(--ink)}
+.cake .layer span{font:400 italic 16px/1.25 var(--hand);color:var(--ink)}
+html[lang="ta"] .cake .layer span{font-style:normal}
+
+/* ---------- gelato, in the portfolio's blue cup ---------- */
+.gelato{background:#DDE5EA}
+.g-tabs button{border:1px solid var(--plum);color:var(--plum);background:var(--white)}
+.g-tabs button[aria-selected="true"]{background:var(--plum);color:var(--white)}
+.g-facts div{border-top:1px solid var(--plum)}
+.g-facts strong{color:var(--plum)}
+
+/* ---------- chocolates: the black and gold bonbon box ---------- */
+.choc{background:#1E2529;color:var(--cream);--section-above:#DDE5EA}
+.choc .head h2,.choc h3{color:var(--gold)}
+.truffle{background:#2A3338;border-radius:14px}
+.kitchen{--muted-dark:var(--ink)}
+.kmenu h3{font-family:var(--name);font-weight:600;font-size:20px;color:var(--ink)}
+.kmenu li:hover{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.kt{background:var(--card)}
+
+/* ---------- visit, with the boxes ---------- */
+.visit{padding-top:0;color:var(--cream)}
+.visit h2{color:var(--white)}
+.visit-pic{overflow:hidden;height:clamp(300px,62vw,720px);margin-bottom:clamp(48px,6vw,84px)}
+.visit-pic img{width:100%;height:100%;object-fit:cover}
+.visit .pill{border-color:var(--cream);color:var(--cream)}
+.visit .pill.fill{background:var(--cream);color:var(--plum)}
+.visit .pill.light:hover{background:var(--white);color:var(--plum)}
+body>footer:not(.mp-foot){background:var(--cream);color:var(--plum);text-align:center;padding-top:clamp(54px,7vw,90px)}
+body>footer>.mark-s{height:clamp(84px,11vw,140px);width:auto;color:var(--slate)}
+footer .big{font-size:clamp(56px,9vw,120px);line-height:1;padding-top:22px;color:var(--slate)}
+footer .big span:nth-child(n){color:inherit}
+.foot-tag{margin:18px 0 44px;font-size:13px;letter-spacing:.34em;text-transform:uppercase}
+html[lang="ta"] .foot-tag{letter-spacing:.06em}
+footer .base{border-top:1px solid color-mix(in srgb,var(--slate) 50%,transparent)}
+
+/* ---------- order box, sheets, order page ---------- */
+.drawer header,.co-total{border-bottom-width:1px;border-top-width:1px}
+.drawer h2,.ts-head h2{font-size:34px;font-weight:400;color:var(--plum)}
+.drawer .close,.ts-head .close{background:var(--plum)}
+.drawer .empty .hand{font-size:22px}
+.add.added,.step,.boxbar,.tablebar{background:var(--plum);color:var(--white);border-color:var(--plum)}
+.choc .add.added,.choc .step,.fruit .add.added,.fruit .step{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.tablebar .tb-t{color:var(--white)}
+.toast{background:var(--plum);color:var(--white)}
+.modes input:checked + span{background:var(--plum);color:var(--white);border-color:var(--plum)}
+.co-form input[readonly]{background:var(--butter)}
+.done .hand,.review .hand,.op-card .hand{font-size:24px;line-height:1.35}
+.extras .eyebrow{color:var(--plum)}
+.extras .extra{background:var(--white);border-radius:14px;padding:12px}
+.op-top .logo{color:var(--cream)}
+.op-card{border-radius:18px}
+.op-card h1{font-size:clamp(32px,8vw,52px)}
+.op-mine a,.op-mine .linkish{color:var(--butter)}
+.mp-foot{background:none}

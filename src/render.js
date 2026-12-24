@@ -157,7 +157,7 @@
   /* ---------- sections ---------- */
   function marquee() {
     const words = ["Bomboloni", "Entremets", "Illusory fruit", "Gelato", "Cookies", "Bonbons", "Choux", "Focaccia"];
-    const one = words.map((w) => `<span>${esc(w)}<svg aria-hidden="true"><use href="#burst"/></svg></span>`).join("");
+    const one = words.map((w) => `<span>${esc(w)}<svg aria-hidden="true"><use href="#mark"/></svg></span>`).join("");
     $("#marquee").innerHTML = one + one;
   }
 
