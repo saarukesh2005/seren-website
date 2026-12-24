@@ -20,7 +20,7 @@
       ...menu,
       bomboloni: priced(menu.bomboloni), cookies: priced(menu.cookies), fruit: priced(menu.fruit),
       entremets: priced(menu.entremets), pastry: priced(menu.pastry), focaccia: priced(menu.focaccia),
-      gelato: { signature: flavours("signature"), classic: flavours("classic"), sorbet: flavours("sorbet") },
+      gelato: { signature: flavours("signature"), classic: flavours("classic"), sorbet: flavours("sorbet"), bar: flavours("bar") },
       chocolates: { truffles: priced(menu.chocolates.truffles), bonbons: priced(menu.chocolates.bonbons) },
       kitchen: menu.kitchen
         .map((g) => ({ ...g, items: g.items.filter((it) => DAILY.kitchenPrice(it.name) !== null) }))
@@ -215,6 +215,7 @@
     const e = MENU.entremets[i];
     document.querySelectorAll("#entTabs button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
     $("#cakeStack").innerHTML = e.layers.map(([label, color]) => `<div class="layer" style="background-color:${esc(color)}"><span>${esc(label)}</span></div>`).join("");
+    $("#entPic").innerHTML = e.img ? `<img src="${img(e.img)}" alt="${esc(e.name)}">` : "";
     $("#entAdd").innerHTML = addBtn(e.id);
     renderBox(); // fresh buttons need their price / "in box" labels
     if (!first) document.dispatchEvent(new CustomEvent("seren:cake"));
@@ -231,10 +232,11 @@
 
   function gelato(kind) {
     const list = MENU.gelato[kind];
-    $("#scoops").innerHTML = list.map(([name, base, fleck]) => {
+    $("#scoops").innerHTML = list.map(([name, base, fleck, pic]) => {
       const id = window.serenGelatoId(kind, name);
       return `<article class="scoop" data-pid="${esc(id)}">
-        <div class="drop"><div class="ball" style="background:${esc(base)};--fleck:${esc(fleck)}"><i></i><b></b></div></div><div class="cone"></div>
+        ${kind === "bar" ? `<div class="drop bar"><img src="${img(pic)}" alt="${esc(name)} gelato bar, whole and bitten"></div>`
+          : `<div class="drop"><div class="ball" style="background:${esc(base)};--fleck:${esc(fleck)}">${pic ? `<img src="${img(pic)}" alt="">` : "<b></b>"}<i></i></div></div><div class="cone"></div>`}
         <h3>${esc(name)}</h3>${addBtn(id)}
       </article>`;
     }).join("");
@@ -256,10 +258,10 @@
 
   function kitchen() {
     $("#slabs").innerHTML = MENU.focaccia.map((s) => `
-      <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph"><img src="${img(s.img)}" alt="${esc(s.name)} focaccia slab" loading="lazy"></div>
+      <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph"><img src="${img(s.img)}" alt="${esc(s.name)} " loading="lazy"></div>
       <div class="body"><h3>${mark(s.veg)}${esc(s.name)}</h3><p>${esc(s.desc)}</p>${addBtn(s.id)}</div></article>`).join("");
     $("#kmenu").innerHTML = MENU.kitchen.map((g) => `
-      <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${mark(it.veg)}<span>${esc(it.name)}</span>${DAILY.kitchenPrice(it.name) === null ? "" : `<b class="kp">${esc(money(DAILY.kitchenPrice(it.name) * 100))}</b>`}</li>`).join("")}</ul></div>`).join("");
+      <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${it.thumb || it.img ? `<img class="kt" src="${img(`t-${it.thumb || it.img}`)}" alt="" loading="lazy" width="52" height="52">` : ""}${mark(it.veg)}<span>${esc(it.name)}</span>${DAILY.kitchenPrice(it.name) === null ? "" : `<b class="kp">${esc(money(DAILY.kitchenPrice(it.name) * 100))}</b>`}</li>`).join("")}</ul></div>`).join("");
     peekImages();
   }
 
@@ -281,7 +283,7 @@
   function counts() {
     const n = {
       bomboloni: MENU.bomboloni.length, cookies: MENU.cookies.length, fruit: MENU.fruit.length,
-      gelato: Object.values(MENU.gelato).flat().length, chocolates: MENU.chocolates.bonbons.length + MENU.chocolates.truffles.length,
+      gelato: MENU.gelato.signature.length + MENU.gelato.classic.length + MENU.gelato.sorbet.length, chocolates: MENU.chocolates.bonbons.length + MENU.chocolates.truffles.length,
     };
     document.querySelectorAll("[data-count-of]").forEach((el) => {
       el.dataset.count = String(n[el.dataset.countOf]);
@@ -368,10 +370,12 @@
     const inBox = new Set(items.map((i) => i.id));
     const taken = new Set(items.map((i) => (CAT.get(i.id) || {}).category));
     const orderable = (c) => !shop || !shop.live || Boolean(shop.prices[c.id] && shop.prices[c.id].available && shop.prices[c.id].left !== 0);
+    // without the order system the weekly plan says what is really in the shop today
+    const onToday = (id) => Boolean(shop) || Boolean((DAILY.when(id, DAILY.dayIndex()) || {}).today);
     const pick = [];
     for (const c of CAT.values()) {
       if (pick.length >= 3) break;
-      if (inBox.has(c.id) || taken.has(c.category) || c.category === "entremets" || !orderable(c) || groupsOf(c.id).length) continue;
+      if (inBox.has(c.id) || taken.has(c.category) || c.category === "entremets" || !orderable(c) || !onToday(c.id) || groupsOf(c.id).length) continue;
       taken.add(c.category);
       pick.push(c);
     }

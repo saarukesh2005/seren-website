@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2/tzMFNgjFrgv/HgDFS6kfOjKFw+0+ijYkAnUEV4QYo=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iCLprhJwSRSJ0x+aYFCH2x3c70FXRbSRHjonaGtzTJg=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN Entremets">
@@ -128,7 +128,7 @@ a{color:inherit}
 .bomb .rail{display:flex;gap:clamp(18px,2.4vw,32px);padding-left:var(--gutter-l);padding-right:20vw;width:max-content;will-change:transform}
 .paper{flex:0 0 clamp(260px,28vw,360px);background:#fbf8f1 repeating-linear-gradient(transparent 0 27px,#cfd8e6 27px 28px);color:var(--ink);border-radius:6px;padding:16px 16px 20px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55);display:grid;gap:10px;position:relative;transform:rotate(var(--r,0deg))}
 .paper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:#e7a3a3}
-.paper .ph{aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#fbf8f1;position:relative}
+.paper .ph{aspect-ratio:1;border-radius:4px;overflow:hidden;background:#fbf8f1;position:relative}
 .paper .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .paper:hover .ph img{transform:scale(1.06) rotate(-2deg)}
 .paper h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;line-height:.95;margin:0}
@@ -358,8 +358,9 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .td-g{break-inside:avoid;margin-bottom:34px}
 .td-g h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;margin:0 0 6px;color:var(--plum)}
 .td-g ul{list-style:none;margin:0;padding:0}
-.td-g li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-.td-n{display:flex;gap:9px;align-items:flex-start}
+.td-g li{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.td-pic{flex:0 0 60px;width:60px;height:60px;border-radius:12px;object-fit:cover;background:var(--card)}
+.td-n{display:flex;gap:9px;align-items:flex-start;flex:1;min-width:0}
 .td-n b{font-weight:600;margin-right:8px}
 .td-n small{margin-right:8px;color:var(--muted-dark);font-size:13px}
 .td-n em{display:inline-block;font:600 12px/1.5 var(--body);padding:1px 9px;border-radius:999px;white-space:nowrap}
@@ -385,6 +386,22 @@ html[lang="ta"] .td-days button{font-size:13px}
 @media (max-width:600px){.td-days{gap:4px}.td-days button{min-width:42px;padding:8px 4px;font-size:13px}html[lang="ta"] .td-days{gap:3px}html[lang="ta"] .td-days button{min-width:0;padding:8px 3px;font-size:11.5px}}
 .kitchen-note{margin:26px 0 0;font-size:15px}
 .kitchen-note a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kmenu li{align-items:center}
+.kmenu li .mark{margin-top:0}
+.kt{flex:0 0 52px;width:52px;height:52px;border-radius:10px;object-fit:cover}
+
+/* ---------- portfolio pictures ---------- */
+.fruit-view img{object-fit:cover}
+.ent-pic img{display:block;width:min(100%,380px);aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-bottom:26px}
+.scoop .ball img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover;z-index:1}
+.scoop .ball i{z-index:2}
+.scoop .drop.bar{width:150px;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#fff}
+.scoop .drop.bar img{width:100%;height:100%;object-fit:contain}
+.scoop{align-content:start}
+.scoops .scoop .addw{align-self:end}
+.bomb .paper .ph{aspect-ratio:8/7}
+.bomb .paper .ph img{object-position:50% 100%}
+@media (hover:none){.pcard .ph .peek{display:none}}
 
 /* SEREN — extra motion pieces: cursor, scroll progress, drips, fruit slice, fly-to-box, colour switcher. */
 
@@ -768,7 +785,7 @@ footer .big.wordmark-ta span:first-child{color:inherit}
     <div class="wrap">
       <div class="head">
         <div><span class="hand" style="color:var(--plum)">80 g of dough, 10 g of extra</span><h2 class="display" id="cookieTitle">Cookies</h2></div>
-        <p>Thick, crackled, gooey in the middle. Melted butter and both chopped and whole chocolate, baked at 175°C for 12 minutes. Hover to see inside.</p>
+        <p>Thick, crackled, gooey in the middle. Melted butter and both chopped and whole chocolate, baked at 175°C for 12 minutes.</p>
       </div>
       <div class="cookie-grid" id="cookieGrid"></div>
       <div class="science"><span>melted butter</span><span>·</span><span>chopped + whole chocolate</span><span>·</span><span>175°C · 12 min</span></div>
@@ -800,7 +817,7 @@ footer .big.wordmark-ta span:first-child{color:inherit}
         <p>Our namesake. Five layers built from the bottom up, frozen, then glazed to a mirror. Choose one to watch it stack.</p>
       </div>
       <div class="ent-stage">
-        <div class="cake" id="cake"><div class="stack" id="cakeStack"></div><div class="plate"></div></div>
+        <div><div class="ent-pic" id="entPic"></div><div class="cake" id="cake"><div class="stack" id="cakeStack"></div><div class="plate"></div></div></div>
         <div>
           <div class="ent-tabs" id="entTabs" role="tablist" aria-label="Entremets"></div>
           <p class="ent-note">Mousse outside, a frozen insert in the middle, a crunchy layer for texture and a soft sponge at the base.</p>
@@ -814,8 +831,8 @@ footer .big.wordmark-ta span:first-child{color:inherit}
   <section class="slab pastry" id="pastry" aria-labelledby="pastryTitle">
     <div class="wrap">
       <div class="head">
-        <div><span class="hand" style="color:var(--caramel-deep)">Choux au craquelin</span><h2 class="display" id="pastryTitle">The pastry case</h2></div>
-        <p>Light choux puffs under a crisp craquelin top, filled with praline or matcha cream. Hover to cut one open.</p>
+        <div><span class="hand" style="color:var(--caramel-deep)">Croissants, choux, tarts &amp; more</span><h2 class="display" id="pastryTitle">The pastry case</h2></div>
+        <p>Choux under a crisp craquelin top, laminated croissants, flower-piped tarts, madeleines and French toast.</p>
       </div>
       <div class="pastry-grid" id="pastryGrid"></div>
     </div>
@@ -832,6 +849,7 @@ footer .big.wordmark-ta span:first-child{color:inherit}
         <button type="button" role="tab" id="g-signature" data-k="signature" aria-selected="true">Signature</button>
         <button type="button" role="tab" id="g-classic" data-k="classic" aria-selected="false">Classic</button>
         <button type="button" role="tab" id="g-sorbet" data-k="sorbet" aria-selected="false">Sorbet</button>
+        <button type="button" role="tab" id="g-bar" data-k="bar" aria-selected="false">Gelato bars</button>
       </div>
       <div class="scoops" id="scoops"></div>
       <div class="g-facts">
@@ -860,8 +878,8 @@ footer .big.wordmark-ta span:first-child{color:inherit}
   <section class="slab kitchen" id="kitchen" aria-labelledby="kitchenTitle">
     <div class="wrap">
       <div class="head">
-        <div><span class="hand" style="color:var(--plum)">Focaccia slabs &amp; the kitchen</span><h2 class="display" id="kitchenTitle">Savoury side</h2></div>
-        <p>Single-serve focaccia slabs from a 72-hour dough, plus a full kitchen. <span class="mark veg" aria-hidden="true"></span> vegetarian &nbsp; <span class="mark non" aria-hidden="true"></span> non-vegetarian</p>
+        <div><span class="hand" style="color:var(--plum)">Focaccia &amp; the kitchen</span><h2 class="display" id="kitchenTitle">Savoury side</h2></div>
+        <p>Focaccia sandos, single-serve slabs from a 72-hour dough, and a full kitchen. <span class="mark veg" aria-hidden="true"></span> vegetarian &nbsp; <span class="mark non" aria-hidden="true"></span> non-vegetarian</p>
       </div>
       <div class="slabs" id="slabs"></div>
       <div class="kmenu" id="kmenu"></div>
@@ -944,7 +962,7 @@ window.SEREN_MENU = {
   ],
 
   cookies: [
-    { id: "cookie-biscoff", name: "Biscoff", desc: "Brown-butter dough, Biscoff spread centre, cinnamon.", img: "cookie-biscoff", hover: "cookie-biscoff-x" },
+    { id: "cookie-biscoff", name: "Biscoff", desc: "Brown-butter dough, Biscoff spread centre, cinnamon.", img: "cookie-biscoff" },
     { id: "cookie-seasalt", name: "Sea Salt Chocochip", desc: "Chopped and whole dark chocolate, flaky salt on top.", img: "cookie-seasalt" },
     { id: "cookie-brownie", name: "Brownie", desc: "70% dark chocolate, crackled top, fudgy middle.", img: "cookie-brownie" },
     { id: "cookie-redvelvet", name: "Red Velvet Cream Cheese", desc: "Cocoa red velvet stuffed with cream cheese.", img: "cookie-redvelvet" },
@@ -963,14 +981,16 @@ window.SEREN_MENU = {
     { id: "fruit-mango", name: "Mango", desc: "Mango cream-cheese mousse around a mango-lime insert.", img: "fruit-mango", layers: ["Mango shell", "Mango mousse", "Mango insert"] },
     { id: "fruit-blueberry", name: "Blueberry", desc: "Blueberry mousse with a whole-berry insert.", img: "fruit-blueberry", layers: ["Blue shell", "Blueberry mousse", "Blueberry insert"] },
     { id: "fruit-almond", name: "Almond", desc: "Almond mousse, almond praline and a caramel core.", img: "fruit-almond", layers: ["Almond shell", "Almond mousse", "Praline", "Caramel core"] },
+    { id: "fruit-raspberry", name: "Raspberry Noir", desc: "Dark chocolate and cream cheese mousse with a hidden raspberry gel, coated in red velvet.", img: "fruit-raspberry", layers: ["Red velvet coat", "Chocolate & cream cheese mousse", "Raspberry gel"] },
+    { id: "fruit-peanut", name: "Peanut", desc: "Silky peanut praline mousse with a rich, nutty centre.", img: "fruit-peanut", layers: ["Peanut shell", "Peanut praline mousse", "Nutty centre"] },
   ],
 
   entremets: [
-    { id: "ent-hazelnut", name: "Hazelnut Symphony", kicker: "Hazelnut chocolate entremet",
+    { id: "ent-hazelnut", name: "Hazelnut Symphony", kicker: "Hazelnut chocolate entremet", img: "ent-hazelnut",
       layers: [["Chocolate mirror glaze", "#3a1c16"], ["Hazelnut mousse", "#b88a5e"], ["Milk chocolate crémeux", "#7a4a2c"], ["Hazelnut praline crunch", "#c69c62"], ["Vanilla sponge", "#e9cf98"]] },
     { id: "ent-strawberry", name: "Strawberry Entremet", kicker: "Bright and airy",
       layers: [["Strawberry mirror glaze", "#b3203a"], ["Strawberry mousse", "#f2a7b4"], ["Strawberry crémeux", "#d9566c"], ["Strawberry gel", "#9e1b30"], ["Vanilla sponge", "#e9cf98"]] },
-    { id: "ent-whitebiscoff", name: "White Chocolate × Biscoff", kicker: "Toasted white chocolate",
+    { id: "ent-whitebiscoff", name: "White Chocolate × Biscoff", kicker: "Toasted white chocolate", img: "ent-whitebiscoff",
       layers: [["Dark chocolate glaze", "#2b1712"], ["Chocolate mousse", "#8a5a3c"], ["Biscuit ganache", "#c48a4f"], ["Chocolate sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
     { id: "ent-hazelbiscoff", name: "Hazelnut × Biscoff", kicker: "Nutty, spiced, crunchy",
       layers: [["Dark chocolate glaze", "#2b1712"], ["Hazelnut chocolate mousse", "#a0744d"], ["Biscoff ganache", "#c9894a"], ["Cocoa sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
@@ -979,6 +999,21 @@ window.SEREN_MENU = {
   pastry: [
     { id: "choux-almond", name: "Almond Praline Choux", desc: "Charcoal craquelin, almond praline heart, vanilla cream.", img: "choux-almond", hover: "choux-almond-x" },
     { id: "choux-matcha", name: "Matcha Choux", desc: "Matcha craquelin, matcha cream, white chocolate ganache.", img: "choux-matcha", hover: "choux-matcha-x" },
+    { id: "croissant-butter", name: "Butter Croissant", desc: "Flaky, buttery layers, baked golden.", img: "croissant-butter" },
+    { id: "croissant-almond", name: "Almond Croissant", desc: "Topped with flaked almonds and a dusting of sugar.", img: "croissant-almond" },
+    { id: "croissant-chocolat", name: "Pain au Chocolat", desc: "Crisp laminated dough wrapped around dark chocolate.", img: "croissant-chocolat" },
+    { id: "croissant-suisse", name: "Chocolate Pain Suisse", desc: "Dark chocolate laminated pastry, filled and folded.", img: "croissant-suisse" },
+    { id: "fleurs-vanilla", name: "Vanilla Les Fleurs", desc: "A signature tart, piped petal by petal in vanilla.", img: "fleurs-vanilla" },
+    { id: "fleurs-pistachio", name: "Pistachio Les Fleurs", desc: "A signature tart, piped petal by petal in pistachio.", img: "fleurs-pistachio" },
+    { id: "fleurs-chocolate", name: "Chocolate Hazelnut Les Fleurs", desc: "A signature tart, piped petal by petal in chocolate hazelnut.", img: "fleurs-chocolate" },
+    { id: "ent-tiramisu", name: "Tiramisu Petit Gâteau", desc: "Our tiramisu, served as a petit gâteau.", img: "ent-tiramisu" },
+    { id: "ent-blossom", name: "Strawberry Blossom", desc: "A strawberry petit gâteau. Seasonal.", img: "ent-blossom" },
+    { id: "madeleine-doree", name: "Madeleine Dorée", desc: "A golden shell-shaped cake with a soft centre.", img: "madeleine-doree" },
+    { id: "madeleine-pistachio", name: "Pistachio Madeleine", desc: "A shell-shaped cake with a pistachio centre.", img: "madeleine-pistachio" },
+    { id: "madeleine-chocolate", name: "Dark Chocolate Madeleine", desc: "A dark chocolate shell cake with a chocolate centre.", img: "madeleine-chocolate" },
+    { id: "toast-classic", name: "Classic French Toast", desc: "Brioche soaked in crème anglaise, caramelised, with warm strawberry compote and strawberry gelato.", img: "toast-classic" },
+    { id: "toast-hazelnut", name: "Hazelnut French Toast", desc: "Deeply caramelised brioche with silky hazelnut praline and roasted hazelnut gelato.", img: "toast-hazelnut" },
+    { id: "toast-strawberry", name: "Strawberry & Mascarpone French Toast", desc: "Caramelised brioche with warm strawberry compote, strawberry gelato and mascarpone.", img: "toast-strawberry" },
     { id: "choux-classic", name: "Choux au Craquelin", desc: "Crisp sugared crust over a light choux puff.", img: "choux-classic" },
     { id: "tart-hazelnut", name: "Hazelnut Tart", desc: "Hazelnut chocolate filling in a crisp tart shell.", img: "tart-hazelnut" },
     { id: "tart-citron", name: "Citron Tart", desc: "Lemon curd, almond frangipane, meringue, citron glaze.", img: "tart-citron" },
@@ -987,20 +1022,30 @@ window.SEREN_MENU = {
 
   gelato: {
     signature: [
-      ["Salted Caramel & Charcoal", "#2a2422", "#c98a3e"], ["Mango & Cream Cheese", "#f2b33d", "#fff2d6"],
-      ["Filter Coffee", "#7b5236", "#e8d2b6"], ["Caramelised Pineapple", "#f0c24b", "#c97b2a"],
-      ["Lotus Biscoff", "#c88a4e", "#f3e1c6"], ["Caramelised Banana", "#efd27a", "#a96a2e"],
-      ["Honey Caramelised Peach", "#f4a675", "#e8b24a"],
+      ["Salted Caramel & Charcoal", "#2a2422", "#c98a3e", "gelato-salted-caramel"], ["Mango & Cream Cheese", "#f2b33d", "#fff2d6", "gelato-mango-cream-cheese"],
+      ["Filter Coffee", "#7b5236", "#e8d2b6", "gelato-filter-coffee"], ["Caramelised Pineapple", "#f0c24b", "#c97b2a", "gelato-pineapple"],
+      ["Lotus Biscoff", "#c88a4e", "#f3e1c6", "gelato-lotus-biscoff"], ["Caramelised Banana", "#efd27a", "#a96a2e"],
+      ["Honey Caramelised Peach", "#f4a675", "#e8b24a", "gelato-peach"],
+      ["Banoffee Pecan", "#d9b26f", "#8a5a2c", "gelato-banoffee-pecan"], ["Toasted White Chocolate", "#e3bf95", "#fff2dc", "gelato-toasted-white"],
+      ["Strawberry Cheesecake", "#f0a9a8", "#c43a4a", "gelato-strawberry-cheesecake"], ["Malai Saffron Pista", "#ecdc9a", "#7f9a4a", "gelato-malai-saffron"],
+      ["Amarena", "#b03a5a", "#4a1226", "gelato-amarena"], ["Almond Praline", "#c08a55", "#7a4a26", "gelato-almond-praline"],
+      ["Lychee Raspberry", "#f3dfe2", "#a3203f", "gelato-lychee-raspberry"], ["Fig & Candied Almond", "#d9b79c", "#5a3226", "gelato-fig-almond"],
     ],
     classic: [
-      ["Coconut", "#f6f1e7", "#d9cbb3"], ["Pistachio", "#a9c46c", "#e9efd0"], ["Fior di Latte", "#fbf7ee", "#eae0cc"],
-      ["Hazelnut", "#b88a5e", "#e9d3b7"], ["Chocolate", "#4b2a1e", "#8d5a3d"], ["Vanilla Bean", "#f5e7c4", "#3b2a1e"],
-      ["Sapota (Chikoo)", "#a8774f", "#e2c4a1"], ["Strawberry", "#f08aa0", "#c4264a"], ["Jackfruit", "#f2c94c", "#e59a2c"],
+      ["Coconut", "#f6f1e7", "#d9cbb3", "gelato-coconut"], ["Pistachio", "#a9c46c", "#e9efd0", "gelato-pistachio"], ["Fior di Latte", "#fbf7ee", "#eae0cc", "gelato-fior-di-latte"],
+      ["Hazelnut", "#b88a5e", "#e9d3b7", "gelato-hazelnut"], ["Chocolate", "#4b2a1e", "#8d5a3d"], ["Vanilla Bean", "#f5e7c4", "#3b2a1e", "gelato-vanilla-bean"],
+      ["Sapota (Chikoo)", "#a8774f", "#e2c4a1", "gelato-chikoo"], ["Strawberry", "#f08aa0", "#c4264a", "gelato-strawberry"], ["Jackfruit", "#f2c94c", "#e59a2c", "gelato-jackfruit"],
+      ["Dark Chocolate (sugar-free)", "#33201b", "#5d3a2c", "gelato-dark-chocolate"],
     ],
     sorbet: [
-      ["Mango", "#f7a928", "#ffd36b"], ["Peach", "#f7b089", "#f4885c"], ["Strawberry Mint", "#e8475f", "#7cc48a"],
-      ["Pineapple", "#f5d547", "#a7c957"], ["Coco Colada", "#fdf6e3", "#f5d547"], ["Raw Mango & Chilli", "#c7d64f", "#d6402b"],
+      ["Mango", "#f7a928", "#ffd36b", "gelato-sorbet-mango"], ["Peach", "#f7b089", "#f4885c", "gelato-sorbet-peach"], ["Strawberry Mint", "#e8475f", "#7cc48a", "gelato-sorbet-strawberry-mint"],
+      ["Pineapple", "#f5d547", "#a7c957", "gelato-sorbet-pineapple"], ["Coco Colada", "#fdf6e3", "#f5d547"], ["Raw Mango & Chilli", "#c7d64f", "#d6402b"],
+      ["Sorbetto al Cioccolato", "#33201b", "#5d3a2c", "gelato-sorbet-cioccolato"],
       ["Mango, Lime & Coconut Sundae", "#f7a928", "#b6d77a"],
+    ],
+    bar: [
+      ["Hazelnut Praliné", "#7a4630", "#d9a566", "bar-hazelnut"], ["Malai Saffron Pista", "#ecdfae", "#7f9a4a", "bar-malai"], ["Vanilla", "#8a5038", "#f5e7c4", "bar-vanilla"],
+      ["Dark Chocolate × Caramel", "#3b211a", "#c98a3e", "bar-dark-caramel"], ["Toasted White Chocolate × Raspberry", "#d9a566", "#a3203f", "bar-white-raspberry"],
     ],
   },
 
@@ -1019,6 +1064,8 @@ window.SEREN_MENU = {
   },
 
   focaccia: [
+    { id: "sando-chicken", name: "Mangalorean Chicken Focaccia Sando", desc: "Mangalorean-spiced chicken, creamy sauce and fresh greens in soft golden focaccia.", img: "sando-chicken", veg: false, sando: true },
+    { id: "sando-mushroom", name: "Truffle-Mushroom Philly Focaccia Sando", desc: "Shaved mushrooms, capsicum and onions with our cheese dip and pickled jalapeños.", img: "sando-mushroom", sando: true },
     { id: "slab-garlic", name: "Roasted Garlic Chicken & Jalapeño", desc: "Garlic-butter chicken, triple cheese, jalapeños, Tabasco honey.", img: "slab-garlic", veg: false },
     { id: "slab-pepper", name: "Black Pepper Chicken & Charred Onion", desc: "Cracked pepper chicken, charred onion, garlic cream, curry leaf oil.", img: "slab-pepper", veg: false },
     { id: "slab-paneer", name: "Spicy Peri Peri Paneer", desc: "Charred paneer, onion jam, mint labneh, smoked paprika oil.", img: "slab-paneer", veg: true },
@@ -1027,14 +1074,14 @@ window.SEREN_MENU = {
 
   kitchen: [
     { group: "Soups", items: [
-      { name: "Roasted Chicken & Burnt Garlic Velouté", veg: false },
+      { name: "Roasted Chicken & Burnt Garlic Velouté", veg: false, thumb: "chicken-soup" },
       { name: "Roasted Tomato & Charred Pepper", veg: true },
     ]},
     { group: "To begin", items: [
       { name: "Mushroom Arancini, Garlic Aioli", veg: true, img: "arancini" },
       { name: "Smoked Cheddar & Potato Croquettes, Sweet Chilli Jam", veg: true, img: "croquettes" },
       { name: "The Charred: Chicken & Smoked Cheese, Cold Honey-Lemon", veg: false, img: "charred-pizza" },
-      { name: "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream", veg: true },
+      { name: "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream", veg: true, thumb: "charred-paneer" },
       { name: "Chargrilled Chicken Brochette, Honey-Mustard", veg: false, img: "brochette" },
       { name: "French Onion Mousse & Potato Crisps", veg: true, img: "onion-mousse" },
       { name: "Burrata & Hot Honey, Charred Sourdough", veg: true, img: "burrata" },
@@ -1095,7 +1142,7 @@ window.SEREN_MENU = {
     "Italian doughnuts, piped full": "நிரம்ப நிரப்பிய இத்தாலிய டோனட்கள்",
     "Brioche dough proofed slowly, fried golden, rolled in sugar and filled the moment you order. One rule: it should run.": "மெதுவாகப் புளிக்கவைத்த பிரியோஷ் மாவு, பொன்னிறமாகப் பொரித்து, சர்க்கரையில் புரட்டி, நீங்கள் ஆர்டர் செய்த நொடியில் நிரப்பப்படுகிறது. ஒரே விதி: கடித்ததும் வழிய வேண்டும்.",
     "80 g of dough, 10 g of extra": "80 கி மாவு, 10 கி கூடுதல்",
-    "Thick, crackled, gooey in the middle. Melted butter and both chopped and whole chocolate, baked at 175°C for 12 minutes. Hover to see inside.": "தடிமனான, மேலே வெடித்த, நடுவில் மென்மையான குக்கீ. உருக்கிய வெண்ணெய், நறுக்கிய மற்றும் முழு சாக்லேட், 175°C-ல் 12 நிமிடம் சுடப்படுகிறது. உள்ளே பார்க்க மேலே வையுங்கள்.",
+    "Thick, crackled, gooey in the middle. Melted butter and both chopped and whole chocolate, baked at 175°C for 12 minutes.": "தடிமனான, மேலே வெடித்த, நடுவில் மென்மையான குக்கீ. உருக்கிய வெண்ணெய், நறுக்கிய மற்றும் முழு சாக்லேட், 175°C-ல் 12 நிமிடம் சுடப்படுகிறது.",
     "melted butter": "உருக்கிய வெண்ணெய்",
     "chopped + whole chocolate": "நறுக்கிய + முழு சாக்லேட்",
     "175°C · 12 min": "175°C · 12 நிமிடம்",
@@ -1572,6 +1619,60 @@ window.SEREN_MENU = {
     "See today's menu": "இன்றைய மெனுவைப் பாருங்கள்",
     "Choux au craquelin": "கிராக்லின் ஷூ",
     "Light choux puffs under a crisp craquelin top, filled with praline or matcha cream. Hover to cut one open.": "மொறுமொறு கிராக்லின் மேல் கொண்ட மென்மையான ஷூ, உள்ளே பிராலின் அல்லது மாட்சா க்ரீம். வெட்டிப் பார்க்க மேலே வையுங்கள்.",
+    "Croissants, choux, tarts & more": "குரோசான், ஷூ, டார்ட் & பல",
+    "Choux under a crisp craquelin top, laminated croissants, flower-piped tarts, madeleines and French toast.": "மொறுமொறு கிராக்லின் ஷூ, அடுக்கடுக்கான குரோசான், மலர் வடிவ டார்ட், மேடலின் மற்றும் ஃப்ரெஞ்ச் டோஸ்ட்.",
+    "Gelato bars": "ஜெலாட்டோ பார்கள்",
+    "Focaccia & the kitchen": "ஃபொகாச்சா & சமையலறை",
+    "Focaccia sandos, single-serve slabs from a 72-hour dough, and a full kitchen.": "ஃபொகாச்சா சாண்டோ, 72 மணி நேரம் புளிக்கவைத்த மாவில் ஒருவருக்கான துண்டுகள், முழு சமையலறை.",
+    "Pastry": "பேஸ்ட்ரி",
+    "Raspberry Noir": "ராஸ்பெர்ரி நுவார்",
+    "Dark chocolate and cream cheese mousse with a hidden raspberry gel, coated in red velvet.": "டார்க் சாக்லேட், க்ரீம் சீஸ் மூஸ், உள்ளே மறைந்த ராஸ்பெர்ரி ஜெல், ரெட் வெல்வெட் மேற்பூச்சு.",
+    "Peanut": "வேர்க்கடலை",
+    "Silky peanut praline mousse with a rich, nutty centre.": "மென்மையான வேர்க்கடலை பிராலின் மூஸ், நடுவில் செறிவான கடலைச் சுவை.",
+    "Red velvet coat": "ரெட் வெல்வெட் பூச்சு",
+    "Chocolate & cream cheese mousse": "சாக்லேட் & க்ரீம் சீஸ் மூஸ்",
+    "Raspberry gel": "ராஸ்பெர்ரி ஜெல்",
+    "Peanut shell": "வேர்க்கடலை ஓடு",
+    "Peanut praline mousse": "வேர்க்கடலை பிராலின் மூஸ்",
+    "Nutty centre": "கடலைச் சுவை நடுப்பகுதி",
+    "Chocolate Pain Suisse": "சாக்லேட் பேன் சுவிஸ்",
+    "Vanilla Les Fleurs": "வெனிலா லே ஃப்ளர்",
+    "Pistachio Les Fleurs": "பிஸ்தா லே ஃப்ளர்",
+    "Chocolate Hazelnut Les Fleurs": "சாக்லேட் ஹேசல்நட் லே ஃப்ளர்",
+    "Tiramisu Petit Gâteau": "டிராமிசு சிறு கேக்",
+    "Strawberry Blossom": "ஸ்ட்ராபெர்ரி பிளாசம்",
+    "Dark Chocolate Madeleine": "டார்க் சாக்லேட் மேடலின்",
+    "Hazelnut French Toast": "ஹேசல்நட் ஃப்ரெஞ்ச் டோஸ்ட்",
+    "Strawberry & Mascarpone French Toast": "ஸ்ட்ராபெர்ரி & மஸ்கார்போனே ஃப்ரெஞ்ச் டோஸ்ட்",
+    "Banoffee Pecan": "பனோஃபி பெக்கன்",
+    "Toasted White Chocolate": "வறுத்த வெள்ளை சாக்லேட்",
+    "Strawberry Cheesecake": "ஸ்ட்ராபெர்ரி சீஸ்கேக்",
+    "Malai Saffron Pista": "மலாய் குங்குமப்பூ பிஸ்தா",
+    "Amarena": "அமரேனா செர்ரி",
+    "Almond Praline": "பாதாம் பிராலின்",
+    "Lychee Raspberry": "லிச்சி ராஸ்பெர்ரி",
+    "Fig & Candied Almond": "அத்தி & சர்க்கரை பாதாம்",
+    "Sorbetto al Cioccolato": "சாக்லேட் சார்பே",
+    "Hazelnut Praliné": "ஹேசல்நட் பிராலின்",
+    "Dark Chocolate × Caramel": "டார்க் சாக்லேட் × கேரமல்",
+    "Toasted White Chocolate × Raspberry": "வறுத்த வெள்ளை சாக்லேட் × ராஸ்பெர்ரி",
+    "Flaky, buttery layers, baked golden.": "மொறுமொறுவென அடுக்கடுக்காக, பொன்னிறமாகச் சுட்டது.",
+    "Topped with flaked almonds and a dusting of sugar.": "மேலே பாதாம் சீவல்களும் சர்க்கரைத் தூவலும்.",
+    "Crisp laminated dough wrapped around dark chocolate.": "டார்க் சாக்லேட்டைச் சுற்றிய மொறுமொறு அடுக்கு மாவு.",
+    "Dark chocolate laminated pastry, filled and folded.": "டார்க் சாக்லேட் அடுக்கு பேஸ்ட்ரி, நிரப்பி மடித்தது.",
+    "A signature tart, piped petal by petal in vanilla.": "வெனிலாவில் இதழ் இதழாக வரைந்த எங்கள் சிறப்பு டார்ட்.",
+    "A signature tart, piped petal by petal in pistachio.": "பிஸ்தாவில் இதழ் இதழாக வரைந்த எங்கள் சிறப்பு டார்ட்.",
+    "A signature tart, piped petal by petal in chocolate hazelnut.": "சாக்லேட் ஹேசல்நட்டில் இதழ் இதழாக வரைந்த எங்கள் சிறப்பு டார்ட்.",
+    "Our tiramisu, served as a petit gâteau.": "எங்கள் டிராமிசு, சிறு கேக் வடிவில்.",
+    "A strawberry petit gâteau. Seasonal.": "ஸ்ட்ராபெர்ரி சிறு கேக். பருவகாலத்தில் மட்டும்.",
+    "A golden shell-shaped cake with a soft centre.": "மென்மையான நடுப்பகுதியுடன் சிப்பி வடிவ பொன்னிற கேக்.",
+    "A shell-shaped cake with a pistachio centre.": "பிஸ்தா நடுப்பகுதியுடன் சிப்பி வடிவ கேக்.",
+    "A dark chocolate shell cake with a chocolate centre.": "சாக்லேட் நடுப்பகுதியுடன் டார்க் சாக்லேட் சிப்பி கேக்.",
+    "Brioche soaked in crème anglaise, caramelised, with warm strawberry compote and strawberry gelato.": "க்ரீம் ஆங்லேஸில் ஊறிய பிரியோஷ், கேரமலாக்கி, சூடான ஸ்ட்ராபெர்ரி காம்போட் மற்றும் ஸ்ட்ராபெர்ரி ஜெலாட்டோவுடன்.",
+    "Deeply caramelised brioche with silky hazelnut praline and roasted hazelnut gelato.": "நன்கு கேரமலாக்கிய பிரியோஷ், ஹேசல்நட் பிராலின் மற்றும் வறுத்த ஹேசல்நட் ஜெலாட்டோவுடன்.",
+    "Caramelised brioche with warm strawberry compote, strawberry gelato and mascarpone.": "கேரமலாக்கிய பிரியோஷ், சூடான ஸ்ட்ராபெர்ரி காம்போட், ஸ்ட்ராபெர்ரி ஜெலாட்டோ மற்றும் மஸ்கார்போனேவுடன்.",
+    "Mangalorean-spiced chicken, creamy sauce and fresh greens in soft golden focaccia.": "மங்களூர் மசாலா சிக்கன், க்ரீமி சாஸ், புதிய கீரைகள், மென்மையான ஃபொகாச்சாவில்.",
+    "Shaved mushrooms, capsicum and onions with our cheese dip and pickled jalapeños.": "மெல்லிய காளான், குடைமிளகாய், வெங்காயம், எங்கள் சீஸ் டிப் மற்றும் ஊறுகாய் ஹலபீன்யோ.",
     "Slow Monday": "நிதானமான திங்கள்",
     "Nut Tuesday": "நட்ஸ் செவ்வாய்",
     "Madras Wednesday": "மெட்ராஸ் புதன்",
@@ -1756,7 +1857,7 @@ window.SEREN_MENU = {
     [/^(.+) (cookie|bonbon)$/, (m) => `${words[m[1]] || m[1]} ${m[2] === "cookie" ? "குக்கீ" : "போன்போன்"}`],
   ];
   // the catalog adds a word after some names ("Biscoff cookie"): translate the name, then add the Tamil word
-  const suffixes = [["illusory fruit", "மாயப் பழம்"], ["cookie", "குக்கீ"], ["gelato", "ஜெலாட்டோ"], ["sorbet", "சார்பே"], ["bonbon", "போன்போன்"], ["slab", "ஃபொகாச்சா"]];
+  const suffixes = [["gelato bar", "ஜெலாட்டோ பார்"], ["illusory fruit", "மாயப் பழம்"], ["cookie", "குக்கீ"], ["gelato", "ஜெலாட்டோ"], ["sorbet", "சார்பே"], ["bonbon", "போன்போன்"], ["slab", "ஃபொகாச்சா"]];
   window.SEREN_TA = { words, patterns, suffixes };
 })();
 
@@ -1950,19 +2051,20 @@ window.SEREN_MENU = {
     menu.bomboloni.forEach((b) => add("bomboloni", b.id, b.name, b.img));
     menu.cookies.forEach((c) => add("cookies", c.id, `${c.name} cookie`, c.img));
     menu.fruit.forEach((f) => add("fruit", f.id, `${f.name} illusory fruit`, f.img));
-    menu.entremets.forEach((e) => add("entremets", e.id, e.name, null));
+    menu.entremets.forEach((e) => add("entremets", e.id, e.name, e.img));
     menu.pastry.forEach((p) => add("pastry", p.id, p.name, p.img));
-    ["signature", "classic", "sorbet"].forEach((kind) =>
-      menu.gelato[kind].forEach(([name]) => add("gelato", `gelato-${kind}-${slug(name)}`, kind === "sorbet" ? `${name} sorbet` : `${name} gelato`, null)));
+    const GELATO = { signature: "gelato", classic: "gelato", sorbet: "sorbet", bar: "gelato bar" };
+    Object.entries(GELATO).forEach(([kind, word]) =>
+      menu.gelato[kind].forEach(([name, , , img]) => add("gelato", `gelato-${kind}-${slug(name)}`, /^sorbetto/i.test(name) ? name : `${name} ${word}`, img)));
     menu.chocolates.bonbons.forEach((b) => add("chocolates", b.id, `${b.name} bonbon`, b.img));
     menu.chocolates.truffles.forEach((t) => add("chocolates", t.id, t.name, t.img));
-    menu.focaccia.forEach((s) => add("focaccia", s.id, `${s.name} slab`, s.img, s.veg));
+    menu.focaccia.forEach((s) => add("focaccia", s.id, s.sando ? s.name : `${s.name} slab`, s.img, s.veg));
     return out;
   }
 
   const CATEGORIES = {
     bomboloni: "Bomboloni", cookies: "Cookies", fruit: "Illusory fruit", entremets: "Entremets",
-    pastry: "Choux & tarts", gelato: "Gelato & sorbet", chocolates: "Chocolates", focaccia: "Focaccia slabs",
+    pastry: "Pastry", gelato: "Gelato & sorbet", chocolates: "Chocolates", focaccia: "Focaccia slabs",
   };
 
   root.SEREN_CATEGORIES = CATEGORIES;
@@ -1982,41 +2084,41 @@ window.SEREN_MENU = {
   const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
   // name, price in rupees (GST included), days; then, when they apply:
-  // id = the same product's card further down the page, note = size, veg = true / false (only where it is confirmed)
+  // id = the same product's card further down the page, note = size, pic = its picture (src/img/t-<pic>.webp) when it has no card, veg = true / false (only where it is confirmed)
   const GROUPS = [
     { group: "Showpiece desserts", items: [
       { name: "Mango Trompe-l'oeil", price: 430, days: "daily", id: "fruit-mango" },
       { name: "Coffee Bean Trompe-l'oeil", price: 400, days: "Sat Sun Mon Tue", id: "fruit-coffee" },
       { name: "Tender Coconut Trompe-l'oeil", price: 400, days: "Thu Fri Sat Sun", id: "fruit-coconut" },
       { name: "Hazelnut Symphony", price: 380, days: "Tue Wed Thu Fri", id: "ent-hazelnut" },
-      { name: "Tiramisu", note: "Petit gâteau", price: 330, days: "Mon Tue Wed" },
+      { name: "Tiramisu", note: "Petit gâteau", price: 330, days: "Mon Tue Wed", id: "ent-tiramisu" },
       { name: "Almond Praline Choux au Craquelin", price: 250, days: "Wed Thu Fri", id: "choux-almond" },
       { name: "Matcha Choux au Craquelin", price: 250, days: "Fri Sat Sun", id: "choux-matcha" },
     ] },
     { group: "Bakery", items: [
-      { name: "Butter Croissant", price: 160, days: "daily" },
-      { name: "Pain au Chocolat", price: 190, days: "Thu Fri Sat Sun" },
-      { name: "Almond Croissant", price: 240, days: "Sun Mon Tue Wed" },
+      { name: "Butter Croissant", price: 160, days: "daily", id: "croissant-butter" },
+      { name: "Pain au Chocolat", price: 190, days: "Thu Fri Sat Sun", id: "croissant-chocolat" },
+      { name: "Almond Croissant", price: 240, days: "Sun Mon Tue Wed", id: "croissant-almond" },
       { name: "Bombolone alla Vaniglia", price: 150, days: "Mon Tue Wed", id: "bomb-vanilla" },
       { name: "Bombolone al Cioccolato", price: 180, days: "Wed Thu Fri", id: "bomb-chocolate" },
       { name: "Bombolone alla Nocciola", price: 210, days: "Sat Sun Mon", id: "bomb-hazelnut" },
       { name: "Biscoff Cookie", price: 170, days: "Tue Wed Thu Fri", id: "cookie-biscoff" },
       { name: "Sea Salt Choco-Chip Cookie", price: 150, days: "daily", id: "cookie-seasalt" },
       { name: "Brownie Cookie", price: 180, days: "Fri Sat Sun Mon", id: "cookie-brownie" },
-      { name: "Madeleine Dorée", price: 110, days: "Sun Mon Tue" },
-      { name: "Pistachio Madeleine", price: 150, days: "Wed Thu Fri Sat" },
+      { name: "Madeleine Dorée", price: 110, days: "Sun Mon Tue", id: "madeleine-doree" },
+      { name: "Pistachio Madeleine", price: 150, days: "Wed Thu Fri Sat", id: "madeleine-pistachio" },
     ] },
     { group: "Trifles & warm desserts", items: [
-      { name: "Classic French Toast", price: 380, days: "Fri Sat Sun" },
-      { name: "Dark Chocolate & Hazelnut Praline Trifle", price: 440, days: "Thu Fri Sat" },
-      { name: "Salted Caramel Trifle", price: 350, days: "Mon Tue Wed" },
-      { name: "Toasted White Chocolate & Sea Salt Trifle", price: 350, days: "Wed Thu Fri" },
-      { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon" },
+      { name: "Classic French Toast", price: 380, days: "Fri Sat Sun", id: "toast-classic" },
+      { name: "Dark Chocolate & Hazelnut Praline Trifle", price: 440, days: "Thu Fri Sat", pic: "trifle-hazelnut" },
+      { name: "Salted Caramel Trifle", price: 350, days: "Mon Tue Wed", pic: "trifle-caramel" },
+      { name: "Toasted White Chocolate & Sea Salt Trifle", price: 350, days: "Wed Thu Fri", pic: "trifle-white" },
+      { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon", pic: "trifle-cookies" },
     ] },
     { group: "Gelato & sorbet", items: [
       { name: "Fior di Latte", note: "1 scoop", price: 200, days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
       { name: "Vanilla Bean", note: "1 scoop", price: 310, days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
-      { name: "Dark Chocolate (sugar-free)", note: "1 scoop", price: 250, days: "Thu Fri Sat Sun" },
+      { name: "Dark Chocolate (sugar-free)", note: "1 scoop", price: 250, days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
       { name: "Filter Coffee", note: "1 scoop", price: 230, days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
       { name: "Sapota (Chikoo)", note: "1 scoop", price: 290, days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
       { name: "Salted Caramel & Charcoal", note: "1 scoop", price: 230, days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
@@ -2025,35 +2127,35 @@ window.SEREN_MENU = {
       { name: "Mango Sorbet", note: "1 scoop", price: 190, days: "Sat Sun Mon", id: "gelato-sorbet-mango" },
     ] },
     { group: "Savoury", items: [
-      { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false },
-      { name: "Truffle-Mushroom Philly Focaccia Sando", price: 390, days: "Sun Mon Tue Wed" },
-      { name: "Mushroom Arancini, Aioli", note: "3 pieces", price: 430, days: "Thu Fri Sat Sun", veg: true },
-      { name: "Podi Ghee Garlic Bread", price: 240, days: "Tue Wed Thu" },
-      { name: "Korean Cream Cheese Garlic Bread", price: 370, days: "Fri Sat Sun Mon" },
-      { name: "Chips & French Onion Dip", price: 240, days: "daily" },
+      { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false, id: "sando-chicken" },
+      { name: "Truffle-Mushroom Philly Focaccia Sando", price: 390, days: "Sun Mon Tue Wed", id: "sando-mushroom" },
+      { name: "Mushroom Arancini, Aioli", note: "3 pieces", price: 430, days: "Thu Fri Sat Sun", veg: true, pic: "arancini" },
+      { name: "Podi Ghee Garlic Bread", price: 240, days: "Tue Wed Thu", pic: "podi-garlic" },
+      { name: "Korean Cream Cheese Garlic Bread", price: 370, days: "Fri Sat Sun Mon", pic: "korean-garlic" },
+      { name: "Chips & French Onion Dip", price: 240, days: "daily", pic: "onion-dip" },
     ] },
     { group: "Pizza", items: [
-      { name: "Margherita", note: "10-inch", price: 540, days: "daily" },
-      { name: "Peri Peri Paneer & Onion Jam", note: "10-inch", price: 570, days: "Mon Tue Wed Thu", veg: true },
-      { name: "Black Pepper Chicken & Charred Onion", note: "10-inch", price: 600, days: "Thu Fri Sat Sun", veg: false },
+      { name: "Margherita", note: "10-inch", price: 540, days: "daily", pic: "pizza-margherita", veg: true },
+      { name: "Peri Peri Paneer & Onion Jam", note: "10-inch", price: 570, days: "Mon Tue Wed Thu", veg: true, pic: "pizza-paneer" },
+      { name: "Black Pepper Chicken & Charred Onion", note: "10-inch", price: 600, days: "Thu Fri Sat Sun", veg: false, pic: "pizza-pepper" },
     ] },
     { group: "Chocolates", items: [
-      { name: "Bonbon Box", note: "6 pieces", price: 590, days: "daily" },
+      { name: "Bonbon Box", note: "6 pieces", price: 590, days: "daily", pic: "bonbon-box" },
     ] },
     { group: "Hot chocolate", items: [
-      { name: "Chocolat Chaud", price: 310, days: "daily" },
-      { name: "Toasted Blonde Hot Chocolate", price: 290, days: "Mon Tue Wed" },
-      { name: "Hazelnut Praline Hot Chocolate", price: 340, days: "Thu Fri Sat Sun" },
+      { name: "Chocolat Chaud", price: 310, days: "daily", pic: "chocolat-chaud" },
+      { name: "Toasted Blonde Hot Chocolate", price: 290, days: "Mon Tue Wed", pic: "blonde-choc" },
+      { name: "Hazelnut Praline Hot Chocolate", price: 340, days: "Thu Fri Sat Sun", pic: "hazelnut-choc" },
     ] },
     { group: "Cold drinks", items: [
-      { name: "Chocolate Milk", price: 320, days: "Thu Fri Sat Sun" },
-      { name: "Strawberry Milk", price: 300, days: "Sat Sun Mon" },
-      { name: "Salted Caramel Milk", price: 220, days: "Mon Tue Wed Thu" },
-      { name: "Virgin Mojito", price: 200, days: "Thu Fri Sat Sun" },
-      { name: "Peach Iced Tea", price: 200, days: "Mon Tue Wed Thu" },
-      { name: "Lychee Lemonade", price: 270, days: "Tue Wed Thu" },
-      { name: "Mango Passion Cooler", price: 390, days: "Fri Sat Sun Mon" },
-      { name: "Soft Drink", note: "Coke, Diet Coke or Sprite Zero", price: 110, days: "daily" },
+      { name: "Chocolate Milk", price: 320, days: "Thu Fri Sat Sun", pic: "choc-milk" },
+      { name: "Strawberry Milk", price: 300, days: "Sat Sun Mon", pic: "strawberry-milk" },
+      { name: "Salted Caramel Milk", price: 220, days: "Mon Tue Wed Thu", pic: "caramel-milk" },
+      { name: "Virgin Mojito", price: 200, days: "Thu Fri Sat Sun", pic: "mojito" },
+      { name: "Peach Iced Tea", price: 200, days: "Mon Tue Wed Thu", pic: "peach-tea" },
+      { name: "Lychee Lemonade", price: 270, days: "Tue Wed Thu", pic: "lychee-lemonade" },
+      { name: "Mango Passion Cooler", price: 390, days: "Fri Sat Sun Mon", pic: "mango-passion" },
+      { name: "Soft Drink", note: "Coke, Diet Coke or Sprite Zero", price: 110, days: "daily", pic: "soft-drink" },
     ] },
   ];
 
@@ -2071,6 +2173,15 @@ window.SEREN_MENU = {
   // Menu prices in rupees (GST included) for the product cards. Used until the order system is on;
   // after that the dashboard's prices win. Cards without a line here have no price in the price list yet.
   const PRICES = {
+    "fruit-raspberry": 470, "fruit-peanut": 390, "ent-blossom": 380,
+    "croissant-suisse": 260, "madeleine-chocolate": 130,
+    "fleurs-vanilla": 590, "fleurs-pistachio": 730, "fleurs-chocolate": 660,
+    "toast-hazelnut": 490, "toast-strawberry": 450,
+    "gelato-signature-banoffee-pecan": 330, "gelato-signature-toasted-white-chocolate": 320, "gelato-signature-strawberry-cheesecake": 270,
+    "gelato-signature-malai-saffron-pista": 380, "gelato-signature-amarena": 310, "gelato-signature-almond-praline": 320,
+    "gelato-signature-lychee-raspberry": 300, "gelato-signature-fig-candied-almond": 270, "gelato-sorbet-sorbetto-al-cioccolato": 190,
+    "gelato-bar-hazelnut-pralin": 330, "gelato-bar-malai-saffron-pista": 280, "gelato-bar-vanilla": 230,
+    "gelato-bar-dark-chocolate-caramel": 270, "gelato-bar-toasted-white-chocolate-raspberry": 250,
     "bomb-tiramisu": 180, "bomb-cheesecake": 190, "bomb-strawberry": 170,
     "cookie-hazelnut": 300, "cookie-matcha": 170, "cookie-triple": 150,
     "fruit-cocoa": 450, "fruit-pear": 400, "fruit-banana": 420, "fruit-blueberry": 480, "fruit-almond": 420,
@@ -2232,7 +2343,7 @@ window.SEREN_PALETTES = [
       ...menu,
       bomboloni: priced(menu.bomboloni), cookies: priced(menu.cookies), fruit: priced(menu.fruit),
       entremets: priced(menu.entremets), pastry: priced(menu.pastry), focaccia: priced(menu.focaccia),
-      gelato: { signature: flavours("signature"), classic: flavours("classic"), sorbet: flavours("sorbet") },
+      gelato: { signature: flavours("signature"), classic: flavours("classic"), sorbet: flavours("sorbet"), bar: flavours("bar") },
       chocolates: { truffles: priced(menu.chocolates.truffles), bonbons: priced(menu.chocolates.bonbons) },
       kitchen: menu.kitchen
         .map((g) => ({ ...g, items: g.items.filter((it) => DAILY.kitchenPrice(it.name) !== null) }))
@@ -2427,6 +2538,7 @@ window.SEREN_PALETTES = [
     const e = MENU.entremets[i];
     document.querySelectorAll("#entTabs button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
     $("#cakeStack").innerHTML = e.layers.map(([label, color]) => `<div class="layer" style="background-color:${esc(color)}"><span>${esc(label)}</span></div>`).join("");
+    $("#entPic").innerHTML = e.img ? `<img src="${img(e.img)}" alt="${esc(e.name)}">` : "";
     $("#entAdd").innerHTML = addBtn(e.id);
     renderBox(); // fresh buttons need their price / "in box" labels
     if (!first) document.dispatchEvent(new CustomEvent("seren:cake"));
@@ -2443,10 +2555,11 @@ window.SEREN_PALETTES = [
 
   function gelato(kind) {
     const list = MENU.gelato[kind];
-    $("#scoops").innerHTML = list.map(([name, base, fleck]) => {
+    $("#scoops").innerHTML = list.map(([name, base, fleck, pic]) => {
       const id = window.serenGelatoId(kind, name);
       return `<article class="scoop" data-pid="${esc(id)}">
-        <div class="drop"><div class="ball" style="background:${esc(base)};--fleck:${esc(fleck)}"><i></i><b></b></div></div><div class="cone"></div>
+        ${kind === "bar" ? `<div class="drop bar"><img src="${img(pic)}" alt="${esc(name)} gelato bar, whole and bitten"></div>`
+          : `<div class="drop"><div class="ball" style="background:${esc(base)};--fleck:${esc(fleck)}">${pic ? `<img src="${img(pic)}" alt="">` : "<b></b>"}<i></i></div></div><div class="cone"></div>`}
         <h3>${esc(name)}</h3>${addBtn(id)}
       </article>`;
     }).join("");
@@ -2468,10 +2581,10 @@ window.SEREN_PALETTES = [
 
   function kitchen() {
     $("#slabs").innerHTML = MENU.focaccia.map((s) => `
-      <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph"><img src="${img(s.img)}" alt="${esc(s.name)} focaccia slab" loading="lazy"></div>
+      <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph"><img src="${img(s.img)}" alt="${esc(s.name)} " loading="lazy"></div>
       <div class="body"><h3>${mark(s.veg)}${esc(s.name)}</h3><p>${esc(s.desc)}</p>${addBtn(s.id)}</div></article>`).join("");
     $("#kmenu").innerHTML = MENU.kitchen.map((g) => `
-      <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${mark(it.veg)}<span>${esc(it.name)}</span>${DAILY.kitchenPrice(it.name) === null ? "" : `<b class="kp">${esc(money(DAILY.kitchenPrice(it.name) * 100))}</b>`}</li>`).join("")}</ul></div>`).join("");
+      <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${it.thumb || it.img ? `<img class="kt" src="${img(`t-${it.thumb || it.img}`)}" alt="" loading="lazy" width="52" height="52">` : ""}${mark(it.veg)}<span>${esc(it.name)}</span>${DAILY.kitchenPrice(it.name) === null ? "" : `<b class="kp">${esc(money(DAILY.kitchenPrice(it.name) * 100))}</b>`}</li>`).join("")}</ul></div>`).join("");
     peekImages();
   }
 
@@ -2493,7 +2606,7 @@ window.SEREN_PALETTES = [
   function counts() {
     const n = {
       bomboloni: MENU.bomboloni.length, cookies: MENU.cookies.length, fruit: MENU.fruit.length,
-      gelato: Object.values(MENU.gelato).flat().length, chocolates: MENU.chocolates.bonbons.length + MENU.chocolates.truffles.length,
+      gelato: MENU.gelato.signature.length + MENU.gelato.classic.length + MENU.gelato.sorbet.length, chocolates: MENU.chocolates.bonbons.length + MENU.chocolates.truffles.length,
     };
     document.querySelectorAll("[data-count-of]").forEach((el) => {
       el.dataset.count = String(n[el.dataset.countOf]);
@@ -2580,10 +2693,12 @@ window.SEREN_PALETTES = [
     const inBox = new Set(items.map((i) => i.id));
     const taken = new Set(items.map((i) => (CAT.get(i.id) || {}).category));
     const orderable = (c) => !shop || !shop.live || Boolean(shop.prices[c.id] && shop.prices[c.id].available && shop.prices[c.id].left !== 0);
+    // without the order system the weekly plan says what is really in the shop today
+    const onToday = (id) => Boolean(shop) || Boolean((DAILY.when(id, DAILY.dayIndex()) || {}).today);
     const pick = [];
     for (const c of CAT.values()) {
       if (pick.length >= 3) break;
-      if (inBox.has(c.id) || taken.has(c.category) || c.category === "entremets" || !orderable(c) || groupsOf(c.id).length) continue;
+      if (inBox.has(c.id) || taken.has(c.category) || c.category === "entremets" || !orderable(c) || !onToday(c.id) || groupsOf(c.id).length) continue;
       taken.add(c.category);
       pick.push(c);
     }
@@ -2801,6 +2916,8 @@ window.SEREN_PALETTES = [
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
+  const img = (name) => `img/${name}.webp`;
+  const CAT = new Map(window.SEREN_CATALOG.map((c) => [c.id, c]));
   const STAGE = { new: "New today", last: "Last day this week" };
   let today = D.dayIndex();
   let shown = today;
@@ -2818,7 +2935,11 @@ window.SEREN_PALETTES = [
   function row(it) {
     const { price, soldOut } = live(it);
     const tag = soldOut ? "Sold out today" : shown === today ? STAGE[it.stage] : "";
-    return `<li class="${soldOut ? "out" : ""}">
+    const card = it.id && CAT.get(it.id);
+    const pic = it.pic || (card && card.img);
+    // gelato close-ups are small already; everything else has a small copy named t-<picture>
+    const src = pic && (pic.startsWith("gelato-") ? pic : `t-${pic}`);
+    return `<li class="${soldOut ? "out" : ""}">${src ? `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">` : ""}
       <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
       <span class="td-p">${esc(rupees(price))}</span></li>`;
   }

@@ -109,7 +109,7 @@ a{color:inherit}
 .bomb .rail{display:flex;gap:clamp(18px,2.4vw,32px);padding-left:var(--gutter-l);padding-right:20vw;width:max-content;will-change:transform}
 .paper{flex:0 0 clamp(260px,28vw,360px);background:#fbf8f1 repeating-linear-gradient(transparent 0 27px,#cfd8e6 27px 28px);color:var(--ink);border-radius:6px;padding:16px 16px 20px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55);display:grid;gap:10px;position:relative;transform:rotate(var(--r,0deg))}
 .paper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:#e7a3a3}
-.paper .ph{aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#fbf8f1;position:relative}
+.paper .ph{aspect-ratio:1;border-radius:4px;overflow:hidden;background:#fbf8f1;position:relative}
 .paper .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .paper:hover .ph img{transform:scale(1.06) rotate(-2deg)}
 .paper h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;line-height:.95;margin:0}

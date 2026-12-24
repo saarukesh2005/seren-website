@@ -4,7 +4,7 @@ export const CATEGORIES = {
   "cookies": "Cookies",
   "fruit": "Illusory fruit",
   "entremets": "Entremets",
-  "pastry": "Choux & tarts",
+  "pastry": "Pastry",
   "gelato": "Gelato & sorbet",
   "chocolates": "Chocolates",
   "focaccia": "Focaccia slabs"
@@ -173,10 +173,24 @@ export const CATALOG = [
     "veg": null
   },
   {
+    "id": "fruit-raspberry",
+    "name": "Raspberry Noir illusory fruit",
+    "category": "fruit",
+    "img": "fruit-raspberry",
+    "veg": null
+  },
+  {
+    "id": "fruit-peanut",
+    "name": "Peanut illusory fruit",
+    "category": "fruit",
+    "img": "fruit-peanut",
+    "veg": null
+  },
+  {
     "id": "ent-hazelnut",
     "name": "Hazelnut Symphony",
     "category": "entremets",
-    "img": null,
+    "img": "ent-hazelnut",
     "veg": null
   },
   {
@@ -190,7 +204,7 @@ export const CATALOG = [
     "id": "ent-whitebiscoff",
     "name": "White Chocolate × Biscoff",
     "category": "entremets",
-    "img": null,
+    "img": "ent-whitebiscoff",
     "veg": null
   },
   {
@@ -212,6 +226,111 @@ export const CATALOG = [
     "name": "Matcha Choux",
     "category": "pastry",
     "img": "choux-matcha",
+    "veg": null
+  },
+  {
+    "id": "croissant-butter",
+    "name": "Butter Croissant",
+    "category": "pastry",
+    "img": "croissant-butter",
+    "veg": null
+  },
+  {
+    "id": "croissant-almond",
+    "name": "Almond Croissant",
+    "category": "pastry",
+    "img": "croissant-almond",
+    "veg": null
+  },
+  {
+    "id": "croissant-chocolat",
+    "name": "Pain au Chocolat",
+    "category": "pastry",
+    "img": "croissant-chocolat",
+    "veg": null
+  },
+  {
+    "id": "croissant-suisse",
+    "name": "Chocolate Pain Suisse",
+    "category": "pastry",
+    "img": "croissant-suisse",
+    "veg": null
+  },
+  {
+    "id": "fleurs-vanilla",
+    "name": "Vanilla Les Fleurs",
+    "category": "pastry",
+    "img": "fleurs-vanilla",
+    "veg": null
+  },
+  {
+    "id": "fleurs-pistachio",
+    "name": "Pistachio Les Fleurs",
+    "category": "pastry",
+    "img": "fleurs-pistachio",
+    "veg": null
+  },
+  {
+    "id": "fleurs-chocolate",
+    "name": "Chocolate Hazelnut Les Fleurs",
+    "category": "pastry",
+    "img": "fleurs-chocolate",
+    "veg": null
+  },
+  {
+    "id": "ent-tiramisu",
+    "name": "Tiramisu Petit Gâteau",
+    "category": "pastry",
+    "img": "ent-tiramisu",
+    "veg": null
+  },
+  {
+    "id": "ent-blossom",
+    "name": "Strawberry Blossom",
+    "category": "pastry",
+    "img": "ent-blossom",
+    "veg": null
+  },
+  {
+    "id": "madeleine-doree",
+    "name": "Madeleine Dorée",
+    "category": "pastry",
+    "img": "madeleine-doree",
+    "veg": null
+  },
+  {
+    "id": "madeleine-pistachio",
+    "name": "Pistachio Madeleine",
+    "category": "pastry",
+    "img": "madeleine-pistachio",
+    "veg": null
+  },
+  {
+    "id": "madeleine-chocolate",
+    "name": "Dark Chocolate Madeleine",
+    "category": "pastry",
+    "img": "madeleine-chocolate",
+    "veg": null
+  },
+  {
+    "id": "toast-classic",
+    "name": "Classic French Toast",
+    "category": "pastry",
+    "img": "toast-classic",
+    "veg": null
+  },
+  {
+    "id": "toast-hazelnut",
+    "name": "Hazelnut French Toast",
+    "category": "pastry",
+    "img": "toast-hazelnut",
+    "veg": null
+  },
+  {
+    "id": "toast-strawberry",
+    "name": "Strawberry & Mascarpone French Toast",
+    "category": "pastry",
+    "img": "toast-strawberry",
     "veg": null
   },
   {
@@ -246,35 +365,35 @@ export const CATALOG = [
     "id": "gelato-signature-salted-caramel-charcoal",
     "name": "Salted Caramel & Charcoal gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-salted-caramel",
     "veg": null
   },
   {
     "id": "gelato-signature-mango-cream-cheese",
     "name": "Mango & Cream Cheese gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-mango-cream-cheese",
     "veg": null
   },
   {
     "id": "gelato-signature-filter-coffee",
     "name": "Filter Coffee gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-filter-coffee",
     "veg": null
   },
   {
     "id": "gelato-signature-caramelised-pineapple",
     "name": "Caramelised Pineapple gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-pineapple",
     "veg": null
   },
   {
     "id": "gelato-signature-lotus-biscoff",
     "name": "Lotus Biscoff gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-lotus-biscoff",
     "veg": null
   },
   {
@@ -288,35 +407,91 @@ export const CATALOG = [
     "id": "gelato-signature-honey-caramelised-peach",
     "name": "Honey Caramelised Peach gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-peach",
+    "veg": null
+  },
+  {
+    "id": "gelato-signature-banoffee-pecan",
+    "name": "Banoffee Pecan gelato",
+    "category": "gelato",
+    "img": "gelato-banoffee-pecan",
+    "veg": null
+  },
+  {
+    "id": "gelato-signature-toasted-white-chocolate",
+    "name": "Toasted White Chocolate gelato",
+    "category": "gelato",
+    "img": "gelato-toasted-white",
+    "veg": null
+  },
+  {
+    "id": "gelato-signature-strawberry-cheesecake",
+    "name": "Strawberry Cheesecake gelato",
+    "category": "gelato",
+    "img": "gelato-strawberry-cheesecake",
+    "veg": null
+  },
+  {
+    "id": "gelato-signature-malai-saffron-pista",
+    "name": "Malai Saffron Pista gelato",
+    "category": "gelato",
+    "img": "gelato-malai-saffron",
+    "veg": null
+  },
+  {
+    "id": "gelato-signature-amarena",
+    "name": "Amarena gelato",
+    "category": "gelato",
+    "img": "gelato-amarena",
+    "veg": null
+  },
+  {
+    "id": "gelato-signature-almond-praline",
+    "name": "Almond Praline gelato",
+    "category": "gelato",
+    "img": "gelato-almond-praline",
+    "veg": null
+  },
+  {
+    "id": "gelato-signature-lychee-raspberry",
+    "name": "Lychee Raspberry gelato",
+    "category": "gelato",
+    "img": "gelato-lychee-raspberry",
+    "veg": null
+  },
+  {
+    "id": "gelato-signature-fig-candied-almond",
+    "name": "Fig & Candied Almond gelato",
+    "category": "gelato",
+    "img": "gelato-fig-almond",
     "veg": null
   },
   {
     "id": "gelato-classic-coconut",
     "name": "Coconut gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-coconut",
     "veg": null
   },
   {
     "id": "gelato-classic-pistachio",
     "name": "Pistachio gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-pistachio",
     "veg": null
   },
   {
     "id": "gelato-classic-fior-di-latte",
     "name": "Fior di Latte gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-fior-di-latte",
     "veg": null
   },
   {
     "id": "gelato-classic-hazelnut",
     "name": "Hazelnut gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-hazelnut",
     "veg": null
   },
   {
@@ -330,56 +505,63 @@ export const CATALOG = [
     "id": "gelato-classic-vanilla-bean",
     "name": "Vanilla Bean gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-vanilla-bean",
     "veg": null
   },
   {
     "id": "gelato-classic-sapota-chikoo",
     "name": "Sapota (Chikoo) gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-chikoo",
     "veg": null
   },
   {
     "id": "gelato-classic-strawberry",
     "name": "Strawberry gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-strawberry",
     "veg": null
   },
   {
     "id": "gelato-classic-jackfruit",
     "name": "Jackfruit gelato",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-jackfruit",
+    "veg": null
+  },
+  {
+    "id": "gelato-classic-dark-chocolate-sugar-free",
+    "name": "Dark Chocolate (sugar-free) gelato",
+    "category": "gelato",
+    "img": "gelato-dark-chocolate",
     "veg": null
   },
   {
     "id": "gelato-sorbet-mango",
     "name": "Mango sorbet",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-sorbet-mango",
     "veg": null
   },
   {
     "id": "gelato-sorbet-peach",
     "name": "Peach sorbet",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-sorbet-peach",
     "veg": null
   },
   {
     "id": "gelato-sorbet-strawberry-mint",
     "name": "Strawberry Mint sorbet",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-sorbet-strawberry-mint",
     "veg": null
   },
   {
     "id": "gelato-sorbet-pineapple",
     "name": "Pineapple sorbet",
     "category": "gelato",
-    "img": null,
+    "img": "gelato-sorbet-pineapple",
     "veg": null
   },
   {
@@ -397,10 +579,52 @@ export const CATALOG = [
     "veg": null
   },
   {
+    "id": "gelato-sorbet-sorbetto-al-cioccolato",
+    "name": "Sorbetto al Cioccolato",
+    "category": "gelato",
+    "img": "gelato-sorbet-cioccolato",
+    "veg": null
+  },
+  {
     "id": "gelato-sorbet-mango-lime-coconut-sundae",
     "name": "Mango, Lime & Coconut Sundae sorbet",
     "category": "gelato",
     "img": null,
+    "veg": null
+  },
+  {
+    "id": "gelato-bar-hazelnut-pralin",
+    "name": "Hazelnut Praliné gelato bar",
+    "category": "gelato",
+    "img": "bar-hazelnut",
+    "veg": null
+  },
+  {
+    "id": "gelato-bar-malai-saffron-pista",
+    "name": "Malai Saffron Pista gelato bar",
+    "category": "gelato",
+    "img": "bar-malai",
+    "veg": null
+  },
+  {
+    "id": "gelato-bar-vanilla",
+    "name": "Vanilla gelato bar",
+    "category": "gelato",
+    "img": "bar-vanilla",
+    "veg": null
+  },
+  {
+    "id": "gelato-bar-dark-chocolate-caramel",
+    "name": "Dark Chocolate × Caramel gelato bar",
+    "category": "gelato",
+    "img": "bar-dark-caramel",
+    "veg": null
+  },
+  {
+    "id": "gelato-bar-toasted-white-chocolate-raspberry",
+    "name": "Toasted White Chocolate × Raspberry gelato bar",
+    "category": "gelato",
+    "img": "bar-white-raspberry",
     "veg": null
   },
   {
@@ -450,6 +674,20 @@ export const CATALOG = [
     "name": "Praline Feuilletine Truffle",
     "category": "chocolates",
     "img": "truffle-praline",
+    "veg": null
+  },
+  {
+    "id": "sando-chicken",
+    "name": "Mangalorean Chicken Focaccia Sando",
+    "category": "focaccia",
+    "img": "sando-chicken",
+    "veg": false
+  },
+  {
+    "id": "sando-mushroom",
+    "name": "Truffle-Mushroom Philly Focaccia Sando",
+    "category": "focaccia",
+    "img": "sando-mushroom",
     "veg": null
   },
   {

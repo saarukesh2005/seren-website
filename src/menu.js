@@ -26,7 +26,7 @@ window.SEREN_MENU = {
   ],
 
   cookies: [
-    { id: "cookie-biscoff", name: "Biscoff", desc: "Brown-butter dough, Biscoff spread centre, cinnamon.", img: "cookie-biscoff", hover: "cookie-biscoff-x" },
+    { id: "cookie-biscoff", name: "Biscoff", desc: "Brown-butter dough, Biscoff spread centre, cinnamon.", img: "cookie-biscoff" },
     { id: "cookie-seasalt", name: "Sea Salt Chocochip", desc: "Chopped and whole dark chocolate, flaky salt on top.", img: "cookie-seasalt" },
     { id: "cookie-brownie", name: "Brownie", desc: "70% dark chocolate, crackled top, fudgy middle.", img: "cookie-brownie" },
     { id: "cookie-redvelvet", name: "Red Velvet Cream Cheese", desc: "Cocoa red velvet stuffed with cream cheese.", img: "cookie-redvelvet" },
@@ -45,14 +45,16 @@ window.SEREN_MENU = {
     { id: "fruit-mango", name: "Mango", desc: "Mango cream-cheese mousse around a mango-lime insert.", img: "fruit-mango", layers: ["Mango shell", "Mango mousse", "Mango insert"] },
     { id: "fruit-blueberry", name: "Blueberry", desc: "Blueberry mousse with a whole-berry insert.", img: "fruit-blueberry", layers: ["Blue shell", "Blueberry mousse", "Blueberry insert"] },
     { id: "fruit-almond", name: "Almond", desc: "Almond mousse, almond praline and a caramel core.", img: "fruit-almond", layers: ["Almond shell", "Almond mousse", "Praline", "Caramel core"] },
+    { id: "fruit-raspberry", name: "Raspberry Noir", desc: "Dark chocolate and cream cheese mousse with a hidden raspberry gel, coated in red velvet.", img: "fruit-raspberry", layers: ["Red velvet coat", "Chocolate & cream cheese mousse", "Raspberry gel"] },
+    { id: "fruit-peanut", name: "Peanut", desc: "Silky peanut praline mousse with a rich, nutty centre.", img: "fruit-peanut", layers: ["Peanut shell", "Peanut praline mousse", "Nutty centre"] },
   ],
 
   entremets: [
-    { id: "ent-hazelnut", name: "Hazelnut Symphony", kicker: "Hazelnut chocolate entremet",
+    { id: "ent-hazelnut", name: "Hazelnut Symphony", kicker: "Hazelnut chocolate entremet", img: "ent-hazelnut",
       layers: [["Chocolate mirror glaze", "#3a1c16"], ["Hazelnut mousse", "#b88a5e"], ["Milk chocolate crémeux", "#7a4a2c"], ["Hazelnut praline crunch", "#c69c62"], ["Vanilla sponge", "#e9cf98"]] },
     { id: "ent-strawberry", name: "Strawberry Entremet", kicker: "Bright and airy",
       layers: [["Strawberry mirror glaze", "#b3203a"], ["Strawberry mousse", "#f2a7b4"], ["Strawberry crémeux", "#d9566c"], ["Strawberry gel", "#9e1b30"], ["Vanilla sponge", "#e9cf98"]] },
-    { id: "ent-whitebiscoff", name: "White Chocolate × Biscoff", kicker: "Toasted white chocolate",
+    { id: "ent-whitebiscoff", name: "White Chocolate × Biscoff", kicker: "Toasted white chocolate", img: "ent-whitebiscoff",
       layers: [["Dark chocolate glaze", "#2b1712"], ["Chocolate mousse", "#8a5a3c"], ["Biscuit ganache", "#c48a4f"], ["Chocolate sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
     { id: "ent-hazelbiscoff", name: "Hazelnut × Biscoff", kicker: "Nutty, spiced, crunchy",
       layers: [["Dark chocolate glaze", "#2b1712"], ["Hazelnut chocolate mousse", "#a0744d"], ["Biscoff ganache", "#c9894a"], ["Cocoa sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
@@ -61,6 +63,21 @@ window.SEREN_MENU = {
   pastry: [
     { id: "choux-almond", name: "Almond Praline Choux", desc: "Charcoal craquelin, almond praline heart, vanilla cream.", img: "choux-almond", hover: "choux-almond-x" },
     { id: "choux-matcha", name: "Matcha Choux", desc: "Matcha craquelin, matcha cream, white chocolate ganache.", img: "choux-matcha", hover: "choux-matcha-x" },
+    { id: "croissant-butter", name: "Butter Croissant", desc: "Flaky, buttery layers, baked golden.", img: "croissant-butter" },
+    { id: "croissant-almond", name: "Almond Croissant", desc: "Topped with flaked almonds and a dusting of sugar.", img: "croissant-almond" },
+    { id: "croissant-chocolat", name: "Pain au Chocolat", desc: "Crisp laminated dough wrapped around dark chocolate.", img: "croissant-chocolat" },
+    { id: "croissant-suisse", name: "Chocolate Pain Suisse", desc: "Dark chocolate laminated pastry, filled and folded.", img: "croissant-suisse" },
+    { id: "fleurs-vanilla", name: "Vanilla Les Fleurs", desc: "A signature tart, piped petal by petal in vanilla.", img: "fleurs-vanilla" },
+    { id: "fleurs-pistachio", name: "Pistachio Les Fleurs", desc: "A signature tart, piped petal by petal in pistachio.", img: "fleurs-pistachio" },
+    { id: "fleurs-chocolate", name: "Chocolate Hazelnut Les Fleurs", desc: "A signature tart, piped petal by petal in chocolate hazelnut.", img: "fleurs-chocolate" },
+    { id: "ent-tiramisu", name: "Tiramisu Petit Gâteau", desc: "Our tiramisu, served as a petit gâteau.", img: "ent-tiramisu" },
+    { id: "ent-blossom", name: "Strawberry Blossom", desc: "A strawberry petit gâteau. Seasonal.", img: "ent-blossom" },
+    { id: "madeleine-doree", name: "Madeleine Dorée", desc: "A golden shell-shaped cake with a soft centre.", img: "madeleine-doree" },
+    { id: "madeleine-pistachio", name: "Pistachio Madeleine", desc: "A shell-shaped cake with a pistachio centre.", img: "madeleine-pistachio" },
+    { id: "madeleine-chocolate", name: "Dark Chocolate Madeleine", desc: "A dark chocolate shell cake with a chocolate centre.", img: "madeleine-chocolate" },
+    { id: "toast-classic", name: "Classic French Toast", desc: "Brioche soaked in crème anglaise, caramelised, with warm strawberry compote and strawberry gelato.", img: "toast-classic" },
+    { id: "toast-hazelnut", name: "Hazelnut French Toast", desc: "Deeply caramelised brioche with silky hazelnut praline and roasted hazelnut gelato.", img: "toast-hazelnut" },
+    { id: "toast-strawberry", name: "Strawberry & Mascarpone French Toast", desc: "Caramelised brioche with warm strawberry compote, strawberry gelato and mascarpone.", img: "toast-strawberry" },
     { id: "choux-classic", name: "Choux au Craquelin", desc: "Crisp sugared crust over a light choux puff.", img: "choux-classic" },
     { id: "tart-hazelnut", name: "Hazelnut Tart", desc: "Hazelnut chocolate filling in a crisp tart shell.", img: "tart-hazelnut" },
     { id: "tart-citron", name: "Citron Tart", desc: "Lemon curd, almond frangipane, meringue, citron glaze.", img: "tart-citron" },
@@ -69,20 +86,30 @@ window.SEREN_MENU = {
 
   gelato: {
     signature: [
-      ["Salted Caramel & Charcoal", "#2a2422", "#c98a3e"], ["Mango & Cream Cheese", "#f2b33d", "#fff2d6"],
-      ["Filter Coffee", "#7b5236", "#e8d2b6"], ["Caramelised Pineapple", "#f0c24b", "#c97b2a"],
-      ["Lotus Biscoff", "#c88a4e", "#f3e1c6"], ["Caramelised Banana", "#efd27a", "#a96a2e"],
-      ["Honey Caramelised Peach", "#f4a675", "#e8b24a"],
+      ["Salted Caramel & Charcoal", "#2a2422", "#c98a3e", "gelato-salted-caramel"], ["Mango & Cream Cheese", "#f2b33d", "#fff2d6", "gelato-mango-cream-cheese"],
+      ["Filter Coffee", "#7b5236", "#e8d2b6", "gelato-filter-coffee"], ["Caramelised Pineapple", "#f0c24b", "#c97b2a", "gelato-pineapple"],
+      ["Lotus Biscoff", "#c88a4e", "#f3e1c6", "gelato-lotus-biscoff"], ["Caramelised Banana", "#efd27a", "#a96a2e"],
+      ["Honey Caramelised Peach", "#f4a675", "#e8b24a", "gelato-peach"],
+      ["Banoffee Pecan", "#d9b26f", "#8a5a2c", "gelato-banoffee-pecan"], ["Toasted White Chocolate", "#e3bf95", "#fff2dc", "gelato-toasted-white"],
+      ["Strawberry Cheesecake", "#f0a9a8", "#c43a4a", "gelato-strawberry-cheesecake"], ["Malai Saffron Pista", "#ecdc9a", "#7f9a4a", "gelato-malai-saffron"],
+      ["Amarena", "#b03a5a", "#4a1226", "gelato-amarena"], ["Almond Praline", "#c08a55", "#7a4a26", "gelato-almond-praline"],
+      ["Lychee Raspberry", "#f3dfe2", "#a3203f", "gelato-lychee-raspberry"], ["Fig & Candied Almond", "#d9b79c", "#5a3226", "gelato-fig-almond"],
     ],
     classic: [
-      ["Coconut", "#f6f1e7", "#d9cbb3"], ["Pistachio", "#a9c46c", "#e9efd0"], ["Fior di Latte", "#fbf7ee", "#eae0cc"],
-      ["Hazelnut", "#b88a5e", "#e9d3b7"], ["Chocolate", "#4b2a1e", "#8d5a3d"], ["Vanilla Bean", "#f5e7c4", "#3b2a1e"],
-      ["Sapota (Chikoo)", "#a8774f", "#e2c4a1"], ["Strawberry", "#f08aa0", "#c4264a"], ["Jackfruit", "#f2c94c", "#e59a2c"],
+      ["Coconut", "#f6f1e7", "#d9cbb3", "gelato-coconut"], ["Pistachio", "#a9c46c", "#e9efd0", "gelato-pistachio"], ["Fior di Latte", "#fbf7ee", "#eae0cc", "gelato-fior-di-latte"],
+      ["Hazelnut", "#b88a5e", "#e9d3b7", "gelato-hazelnut"], ["Chocolate", "#4b2a1e", "#8d5a3d"], ["Vanilla Bean", "#f5e7c4", "#3b2a1e", "gelato-vanilla-bean"],
+      ["Sapota (Chikoo)", "#a8774f", "#e2c4a1", "gelato-chikoo"], ["Strawberry", "#f08aa0", "#c4264a", "gelato-strawberry"], ["Jackfruit", "#f2c94c", "#e59a2c", "gelato-jackfruit"],
+      ["Dark Chocolate (sugar-free)", "#33201b", "#5d3a2c", "gelato-dark-chocolate"],
     ],
     sorbet: [
-      ["Mango", "#f7a928", "#ffd36b"], ["Peach", "#f7b089", "#f4885c"], ["Strawberry Mint", "#e8475f", "#7cc48a"],
-      ["Pineapple", "#f5d547", "#a7c957"], ["Coco Colada", "#fdf6e3", "#f5d547"], ["Raw Mango & Chilli", "#c7d64f", "#d6402b"],
+      ["Mango", "#f7a928", "#ffd36b", "gelato-sorbet-mango"], ["Peach", "#f7b089", "#f4885c", "gelato-sorbet-peach"], ["Strawberry Mint", "#e8475f", "#7cc48a", "gelato-sorbet-strawberry-mint"],
+      ["Pineapple", "#f5d547", "#a7c957", "gelato-sorbet-pineapple"], ["Coco Colada", "#fdf6e3", "#f5d547"], ["Raw Mango & Chilli", "#c7d64f", "#d6402b"],
+      ["Sorbetto al Cioccolato", "#33201b", "#5d3a2c", "gelato-sorbet-cioccolato"],
       ["Mango, Lime & Coconut Sundae", "#f7a928", "#b6d77a"],
+    ],
+    bar: [
+      ["Hazelnut Praliné", "#7a4630", "#d9a566", "bar-hazelnut"], ["Malai Saffron Pista", "#ecdfae", "#7f9a4a", "bar-malai"], ["Vanilla", "#8a5038", "#f5e7c4", "bar-vanilla"],
+      ["Dark Chocolate × Caramel", "#3b211a", "#c98a3e", "bar-dark-caramel"], ["Toasted White Chocolate × Raspberry", "#d9a566", "#a3203f", "bar-white-raspberry"],
     ],
   },
 
@@ -101,6 +128,8 @@ window.SEREN_MENU = {
   },
 
   focaccia: [
+    { id: "sando-chicken", name: "Mangalorean Chicken Focaccia Sando", desc: "Mangalorean-spiced chicken, creamy sauce and fresh greens in soft golden focaccia.", img: "sando-chicken", veg: false, sando: true },
+    { id: "sando-mushroom", name: "Truffle-Mushroom Philly Focaccia Sando", desc: "Shaved mushrooms, capsicum and onions with our cheese dip and pickled jalapeños.", img: "sando-mushroom", sando: true },
     { id: "slab-garlic", name: "Roasted Garlic Chicken & Jalapeño", desc: "Garlic-butter chicken, triple cheese, jalapeños, Tabasco honey.", img: "slab-garlic", veg: false },
     { id: "slab-pepper", name: "Black Pepper Chicken & Charred Onion", desc: "Cracked pepper chicken, charred onion, garlic cream, curry leaf oil.", img: "slab-pepper", veg: false },
     { id: "slab-paneer", name: "Spicy Peri Peri Paneer", desc: "Charred paneer, onion jam, mint labneh, smoked paprika oil.", img: "slab-paneer", veg: true },
@@ -109,14 +138,14 @@ window.SEREN_MENU = {
 
   kitchen: [
     { group: "Soups", items: [
-      { name: "Roasted Chicken & Burnt Garlic Velouté", veg: false },
+      { name: "Roasted Chicken & Burnt Garlic Velouté", veg: false, thumb: "chicken-soup" },
       { name: "Roasted Tomato & Charred Pepper", veg: true },
     ]},
     { group: "To begin", items: [
       { name: "Mushroom Arancini, Garlic Aioli", veg: true, img: "arancini" },
       { name: "Smoked Cheddar & Potato Croquettes, Sweet Chilli Jam", veg: true, img: "croquettes" },
       { name: "The Charred: Chicken & Smoked Cheese, Cold Honey-Lemon", veg: false, img: "charred-pizza" },
-      { name: "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream", veg: true },
+      { name: "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream", veg: true, thumb: "charred-paneer" },
       { name: "Chargrilled Chicken Brochette, Honey-Mustard", veg: false, img: "brochette" },
       { name: "French Onion Mousse & Potato Crisps", veg: true, img: "onion-mousse" },
       { name: "Burrata & Hot Honey, Charred Sourdough", veg: true, img: "burrata" },

@@ -15,8 +15,9 @@
 .td-g{break-inside:avoid;margin-bottom:34px}
 .td-g h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;margin:0 0 6px;color:var(--plum)}
 .td-g ul{list-style:none;margin:0;padding:0}
-.td-g li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-.td-n{display:flex;gap:9px;align-items:flex-start}
+.td-g li{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.td-pic{flex:0 0 60px;width:60px;height:60px;border-radius:12px;object-fit:cover;background:var(--card)}
+.td-n{display:flex;gap:9px;align-items:flex-start;flex:1;min-width:0}
 .td-n b{font-weight:600;margin-right:8px}
 .td-n small{margin-right:8px;color:var(--muted-dark);font-size:13px}
 .td-n em{display:inline-block;font:600 12px/1.5 var(--body);padding:1px 9px;border-radius:999px;white-space:nowrap}
@@ -42,3 +43,19 @@ html[lang="ta"] .td-days button{font-size:13px}
 @media (max-width:600px){.td-days{gap:4px}.td-days button{min-width:42px;padding:8px 4px;font-size:13px}html[lang="ta"] .td-days{gap:3px}html[lang="ta"] .td-days button{min-width:0;padding:8px 3px;font-size:11.5px}}
 .kitchen-note{margin:26px 0 0;font-size:15px}
 .kitchen-note a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kmenu li{align-items:center}
+.kmenu li .mark{margin-top:0}
+.kt{flex:0 0 52px;width:52px;height:52px;border-radius:10px;object-fit:cover}
+
+/* ---------- portfolio pictures ---------- */
+.fruit-view img{object-fit:cover}
+.ent-pic img{display:block;width:min(100%,380px);aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-bottom:26px}
+.scoop .ball img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover;z-index:1}
+.scoop .ball i{z-index:2}
+.scoop .drop.bar{width:150px;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#fff}
+.scoop .drop.bar img{width:100%;height:100%;object-fit:contain}
+.scoop{align-content:start}
+.scoops .scoop .addw{align-self:end}
+.bomb .paper .ph{aspect-ratio:8/7}
+.bomb .paper .ph img{object-position:50% 100%}
+@media (hover:none){.pcard .ph .peek{display:none}}

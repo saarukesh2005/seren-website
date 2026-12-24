@@ -6,6 +6,8 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
+  const img = (name) => `img/${name}.webp`;
+  const CAT = new Map(window.SEREN_CATALOG.map((c) => [c.id, c]));
   const STAGE = { new: "New today", last: "Last day this week" };
   let today = D.dayIndex();
   let shown = today;
@@ -23,7 +25,11 @@
   function row(it) {
     const { price, soldOut } = live(it);
     const tag = soldOut ? "Sold out today" : shown === today ? STAGE[it.stage] : "";
-    return `<li class="${soldOut ? "out" : ""}">
+    const card = it.id && CAT.get(it.id);
+    const pic = it.pic || (card && card.img);
+    // gelato close-ups are small already; everything else has a small copy named t-<picture>
+    const src = pic && (pic.startsWith("gelato-") ? pic : `t-${pic}`);
+    return `<li class="${soldOut ? "out" : ""}">${src ? `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">` : ""}
       <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
       <span class="td-p">${esc(rupees(price))}</span></li>`;
   }

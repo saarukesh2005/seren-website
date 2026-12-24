@@ -11,19 +11,20 @@
     menu.bomboloni.forEach((b) => add("bomboloni", b.id, b.name, b.img));
     menu.cookies.forEach((c) => add("cookies", c.id, `${c.name} cookie`, c.img));
     menu.fruit.forEach((f) => add("fruit", f.id, `${f.name} illusory fruit`, f.img));
-    menu.entremets.forEach((e) => add("entremets", e.id, e.name, null));
+    menu.entremets.forEach((e) => add("entremets", e.id, e.name, e.img));
     menu.pastry.forEach((p) => add("pastry", p.id, p.name, p.img));
-    ["signature", "classic", "sorbet"].forEach((kind) =>
-      menu.gelato[kind].forEach(([name]) => add("gelato", `gelato-${kind}-${slug(name)}`, kind === "sorbet" ? `${name} sorbet` : `${name} gelato`, null)));
+    const GELATO = { signature: "gelato", classic: "gelato", sorbet: "sorbet", bar: "gelato bar" };
+    Object.entries(GELATO).forEach(([kind, word]) =>
+      menu.gelato[kind].forEach(([name, , , img]) => add("gelato", `gelato-${kind}-${slug(name)}`, /^sorbetto/i.test(name) ? name : `${name} ${word}`, img)));
     menu.chocolates.bonbons.forEach((b) => add("chocolates", b.id, `${b.name} bonbon`, b.img));
     menu.chocolates.truffles.forEach((t) => add("chocolates", t.id, t.name, t.img));
-    menu.focaccia.forEach((s) => add("focaccia", s.id, `${s.name} slab`, s.img, s.veg));
+    menu.focaccia.forEach((s) => add("focaccia", s.id, s.sando ? s.name : `${s.name} slab`, s.img, s.veg));
     return out;
   }
 
   const CATEGORIES = {
     bomboloni: "Bomboloni", cookies: "Cookies", fruit: "Illusory fruit", entremets: "Entremets",
-    pastry: "Choux & tarts", gelato: "Gelato & sorbet", chocolates: "Chocolates", focaccia: "Focaccia slabs",
+    pastry: "Pastry", gelato: "Gelato & sorbet", chocolates: "Chocolates", focaccia: "Focaccia slabs",
   };
 
   root.SEREN_CATEGORIES = CATEGORIES;
