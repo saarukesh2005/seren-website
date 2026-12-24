@@ -41,11 +41,22 @@
     tl.from(".h-room", { opacity: 0, duration: 0.9, ease: "power2.out" }, 0.2)
       .from(letters, { yPercent: 45, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.3)
       .from(".h-table", { y: 160, opacity: 0, duration: 1 }, 0.45)
+      .fromTo("#hMark .m-s", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.inOut", clearProps: "clipPath" }, 0.6)
+      .from("#hMark .m-arc", { rotate: -150, opacity: 0, svgOrigin: "160 180", duration: 1.2, ease: "power3.out" }, 0.9)
+      .from("#hMark .m-dot", { y: -110, opacity: 0, duration: 0.8, ease: "bounce.out" }, 1.1)
       .from(".h-copy > *, .h-pick button", { y: 18, opacity: 0, duration: 0.8, stagger: 0.05, clearProps: "transform,opacity" }, 0.9);
 
     const left = Number(document.querySelector(".hero-word").dataset.left || 2); // SE|REN in English, செ|ரென் in Tamil
+    // The logo's flight: it grows in the middle of the room, turning once, then lands at the top of the welcome card.
+    const mark = document.getElementById("hMark"), card = hero.querySelector(".room-card"), seat = hero.querySelector(".rc-mark");
+    // the opening and the scrolling each move their own layer of the arc and the dot, so they never fight
+    const layer = (sel) => { const el = mark.querySelector(sel), g = document.createElementNS("http://www.w3.org/2000/svg", "g"); el.replaceWith(g); g.append(el); return g; };
+    const arc = layer(".m-arc"), dot = layer(".m-dot");
+    const box = () => ({ x: hero.clientWidth / 2, y: mark.parentNode.offsetTop + parseFloat(getComputedStyle(mark).top) + mark.clientHeight / 2 });
+    const landX = () => card.offsetLeft + seat.offsetLeft + seat.offsetWidth / 2 - box().x;
+    const landY = () => card.offsetTop + seat.offsetTop + seat.offsetHeight / 2 - box().y;
     const nearNav = (st) => { nav.classList.toggle("solid", st.progress > 0.5); hero.dataset.p = st.progress.toFixed(2); };
-    const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: hero, start: "top top", end: "+=140%", pin: true, scrub: 0.5, onUpdate: nearNav, onLeaveBack: nearNav } });
+    const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: hero, start: "top top", end: "+=140%", pin: true, scrub: 0.5, invalidateOnRefresh: true, onUpdate: nearNav, onLeaveBack: nearNav } });
     walk.to(hero, { "--k": 1, duration: 0.6, ease: "power1.in" }, 0)
       .to(".h-neon", { scale: 1.6, opacity: 0, duration: 0.32, transformOrigin: "50% 70%" }, 0)
       .to(".h-room .sharp", { opacity: 1, duration: 0.4 }, 0.16)
@@ -56,7 +67,13 @@
       .to(".h-dish", { scale: 1.5, yPercent: 60, transformOrigin: "50% 100%", duration: 0.4, ease: "power1.in" }, 0.04)
       .to(".h-dish", { autoAlpha: 0, duration: 0.12 }, 0.32)
       .fromTo(".room-card", { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: "power2.out" }, 0.56)
-      .to({}, { duration: 0.16 });
+      .to(mark, { scale: 2.6, y: () => hero.clientHeight * 0.42 - box().y, duration: 0.42, ease: "power2.inOut" }, 0.02)
+      .to(arc, { rotate: 360, svgOrigin: "160 180", duration: 0.82, ease: "power1.inOut" }, 0.02)
+      .to(dot, { keyframes: { y: [0, -46, 0, -20, 0] }, duration: 0.5, ease: "sine.inOut" }, 0.3)
+      .to(mark, { scale: () => seat.offsetHeight / mark.clientHeight, x: landX, y: landY, duration: 0.34, ease: "power2.inOut" }, 0.5)
+      .set(mark, { autoAlpha: 0 }, 0.86)
+      .set(seat, { visibility: "visible" }, 0.86)
+      .to({}, { duration: 0.14 }, 0.86);
 
     // the wall, the word and the dessert sit at different depths under the pointer
     if (window.matchMedia("(pointer: fine)").matches) {
