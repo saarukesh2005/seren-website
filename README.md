@@ -35,7 +35,7 @@ The shop's NFC tags and QR codes should open `<site address>/menu.html`.
 - Items, days, prices and the theme of each day are in `src/daily.js`. Change them there, run `node tools/dailytest.mjs`, rebuild and push.
 - **Phone menu:** `menu.html` (`src/menu.html`, `menu-page.js`, `menu-page.css`) is what the shop's QR codes and NFC tags open. It has today's items and a full list, and reads the same `src/daily.js`, so there is nothing extra to update.
 - Pictures are made by `tools/pictures.py` from the SEREN project files (`website/picture-sources`): desserts cut out of the portfolio, gelato flavours in the SEREN cup, and 19 drawings for items the portfolio has no picture of. `src/img/t-<name>.webp` is the small copy used in lists.
-- The gelato cup size ("350 ml cup") is written in `src/daily.js` (each gelato's `note`) and `src/index.html` (`#cupNote`).
+- Gelato says "cup" without a size until SEREN confirms it. The wording is in `src/daily.js` (each gelato's `note`) and `src/index.html` (`#cupNote`).
 - Products with no price in `src/daily.js` stay off the page while `SEREN_CONFIG.hideUnpriced` is `true` and online ordering is off.
 
 ## SEREN Counter (Windows billing program)
