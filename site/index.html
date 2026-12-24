@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0EvuKXEjRw67mhSS4+d6CnVblkcUGAuzjZFWvddaz64=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AsKrlecgwys9Zce22Dbx/wQuZi/LFbC4dCO3cNV5KHs=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -64,11 +64,8 @@ a{color:inherit}
 @keyframes bump{40%{transform:scale(1.18) rotate(-4deg)}}
 @media (max-width:860px){.links{display:none}}
 
-/* ---------- hero (its look is in brand.css) ---------- */
-.floater{position:absolute;z-index:4;width:clamp(70px,10vw,150px);will-change:transform}
-.floater .fl-p,.floater img{display:block;width:100%;will-change:transform}
-.floater img{filter:drop-shadow(0 18px 24px rgba(36,51,59,.35))}
-.hero .cta{position:absolute;z-index:5;bottom:clamp(28px,6vh,64px);left:0;right:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-inline:16px}
+
+/* ---------- buttons ---------- */
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;background:transparent;transition:background .3s var(--ease),color .3s var(--ease)}
 .pill:hover{filter:brightness(1.05)}
 .pill.fill{background:var(--ink);color:var(--butter);border-color:var(--ink)}
@@ -625,20 +622,75 @@ html[lang="ta"] :is(.hand,.intro .w.gold,.fruit .head h2 em){font-style:normal}
 .pill.fill{background:var(--plum);color:var(--white);border-color:var(--plum)}
 :focus-visible{outline-color:var(--plum)}
 
-/* ---------- hero: two cream doors with the portfolio cover's thin frame ---------- */
-.hero{position:relative;min-height:min(100svh,920px);display:grid;place-items:center;overflow:hidden;background:var(--caramel)}
-.hero .half{--in:clamp(10px,1.6vw,24px);position:absolute;top:var(--in);bottom:var(--in);width:calc(50% - var(--in));background:var(--cream)}
-.hero .half.l{left:var(--in)} .hero .half.r{right:var(--in)}
-.hero .half::after{content:"";position:absolute;inset:68px 0 10px;border:1px solid color-mix(in srgb,var(--slate) 55%,transparent)}
-.hero .half.l::after{left:10px;border-right:0} .hero .half.r::after{right:10px;border-left:0}
-.hero-logo{position:relative;z-index:2;display:grid;justify-items:center;color:var(--slate);padding:clamp(74px,10vh,100px) 16px clamp(96px,14vh,130px)}
-.hero-mark{height:clamp(170px,34svh,330px);width:auto;overflow:visible}
-.hero-word{display:flex;margin:clamp(16px,3.4svh,34px) 0 0;font-family:var(--display);font-weight:400;font-size:clamp(66px,min(12vw,17svh),160px);line-height:1;user-select:none}
-.hero-word span{display:inline-block;will-change:transform}
-.hero .tag{margin:clamp(14px,2.6svh,26px) 0 0;font-size:clamp(12px,1.3vw,18px);letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;color:var(--plum)}
-html[lang="ta"] .hero .tag{letter-spacing:.06em;margin-right:0}
-.floater{width:clamp(56px,8vw,120px)}
-@media (max-width:600px){.hero-mark{height:min(27svh,58vw)}.room-pic{height:64svh}.hero .floater:nth-of-type(n){width:58px}.hero .cta{bottom:44px}.hero .cta .pill{padding:11px 18px;font-size:14px}}
+/* ---------- hero: a cream wall with a lit arch, today's dessert on the café table in front of it ---------- */
+@property --wall{syntax:"<color>";inherits:true;initial-value:#EFEDE7}
+.hero{--aw:clamp(290px,min(33vw,60svh),600px);--top:15svh;--floor:24svh;--dish:min(calc(var(--aw)*.84),46svh);
+  --k:0;position:relative;background:var(--cream);overflow:hidden}
+.h-stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#ffffff70,#fff0 40%),var(--wall);transition:--wall 1.1s ease}
+/* the skirting and floor under the wall */
+.h-stage::before{content:"";position:absolute;inset:auto 0 0;height:var(--floor);background:linear-gradient(#0000001f,#0000 14%),color-mix(in srgb,var(--wall) 82%,#a98f73)}
+.hero-word{position:absolute;z-index:3;pointer-events:none;inset:calc(var(--top) + 1svh) 0 auto;display:flex;justify-content:space-between;width:min(92vw,1500px);margin:0 auto;font-family:var(--display);font-weight:400;font-size:min(23vw,44svh);line-height:1;color:color-mix(in srgb,var(--slate) 62%,var(--plum));user-select:none}
+.hero-word span{display:inline-block;will-change:transform;pointer-events:auto}
+.hero-word .wl{height:.74em}
+.h-room{position:absolute;inset:0;z-index:2;--i:calc(1 - var(--k));clip-path:inset(calc(var(--top)*var(--i)) calc((100% - var(--aw))/2*var(--i)) calc(var(--floor)*var(--i)) round calc(var(--aw)/2*var(--i)) calc(var(--aw)/2*var(--i)) 0 0)}
+.h-room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:59% 50%;transform:scale(calc(1.12 - .12*var(--k)))}
+.h-room .sharp{opacity:0}
+/* three neon lines, like the wall lamps of the shop */
+.h-neon{position:absolute;z-index:3;left:50%;top:var(--top);bottom:var(--floor);width:var(--aw);translate:-50%;pointer-events:none}
+.h-neon i{position:absolute;inset:calc(var(--n)*-1) calc(var(--n)*-1) 0;border:2.5px solid #fff8e6;border-bottom:0;border-radius:999px 999px 0 0;box-shadow:0 0 6px 1px #ffe9b8,0 0 26px 6px rgba(255,214,140,.55),inset 0 0 14px 2px rgba(255,220,150,.45)}
+.h-neon i:nth-child(1){--n:0px}.h-neon i:nth-child(2){--n:15px}.h-neon i:nth-child(3){--n:30px}
+.h-table{position:absolute;z-index:4;left:50%;bottom:0;width:calc(var(--aw)*1.16);height:calc(var(--floor)*.86);translate:-50%}
+.h-table b{position:absolute;z-index:1;inset:0 0 auto;height:calc(var(--aw)*.17);border-radius:50%;background:radial-gradient(ellipse at 38% 30%,#fff 0 30%,#f3f0ec 62%,#dfdad4);box-shadow:0 calc(var(--aw)*.028) 0 #d3cbc2,0 calc(var(--aw)*.045) 26px rgba(60,40,24,.35)}
+.h-table u{position:absolute;left:32%;right:32%;top:calc(var(--aw)*.1);bottom:-20px;background:linear-gradient(90deg,#a5825b,#dcbc92 30%,#cfab7f 62%,#8f6c47);clip-path:polygon(17% 0,83% 0,100% 100%,0 100%)}
+.h-dish{position:absolute;z-index:5;left:50%;bottom:calc(var(--floor)*.86 - var(--aw)*.125);width:var(--dish);height:var(--dish);translate:-50%;padding:0;border:0;background:none;cursor:pointer}
+.h-dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;will-change:transform}
+.h-dish .shade{position:absolute;left:14%;right:14%;bottom:-2.5%;height:9%;border-radius:50%;background:rgba(60,38,22,.42);filter:blur(9px)}
+.h-dish.own .shade{display:none}.h-dish.own img{top:4%}
+.h-copy{position:absolute;z-index:6;left:max(var(--gutter-l),(100vw - 1320px)/2 + 16px);bottom:clamp(28px,6svh,64px);width:min(30vw,390px);color:var(--ink)}
+.h-tag{margin:0 0 clamp(14px,3svh,30px);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--plum)}
+.h-now{min-height:7.6em}
+.h-now small{display:block;font:700 12px/1.5 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--plum)}
+.h-now b{display:block;font:500 clamp(25px,2.4vw,38px)/1.16 var(--name);color:var(--ink);margin:6px 0 8px;text-wrap:balance}
+.h-now span{font-size:16px;line-height:1.5}
+.h-now span strong{color:var(--plum);font-variant-numeric:lining-nums}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero .cta .pill:not(.fill){background:color-mix(in srgb,var(--white) 60%,transparent)}
+.h-pick{position:absolute;z-index:6;right:max(var(--gutter-r),(100vw - 1320px)/2 + 16px);bottom:clamp(28px,6svh,64px);display:grid;justify-items:end;gap:2px}
+.h-pick button{border:0;background:none;color:var(--ink);font:400 16px/1.3 var(--name);padding:7px 0;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:right}
+.h-pick button::after{content:"";width:14px;height:1px;background:currentColor;opacity:.45;transition:width .4s var(--ease)}
+.h-pick button[aria-pressed="true"]{color:var(--plum);font-weight:600}
+.h-pick button[aria-pressed="true"]::after{width:42px;height:2px;opacity:1}
+.h-pick button:hover::after{width:30px}
+.h-pick .h-pause{font-family:var(--body);margin-top:8px}
+@media (min-width:861px){.h-pick .h-pause{font-size:13px}}
+.h-pick .h-pause::after{display:none}
+html[lang="ta"] .h-now i{font-style:normal}
+html[lang="ta"] .h-tag,html[lang="ta"] .h-now small{letter-spacing:.03em}
+/* the welcome card, shaped like the wall arches of the shop */
+.room-card{position:relative;z-index:7;margin:56px auto;width:min(440px,100% - 32px);padding:64px 40px 48px;text-align:center;background:var(--cream);border-radius:999px 999px 0 0;box-shadow:0 0 0 9px color-mix(in srgb,var(--cream) 62%,transparent),0 0 0 10px #fff6e4,0 0 26px 12px rgba(255,226,178,.55)}
+/* without the animation the room follows the opening screen */
+.hero:not(.walk)::after{content:"";position:absolute;z-index:6;inset:max(100svh,560px) 0 0;background:url(img/room.webp) 59% 50%/cover}
+.hero:not(.walk) .room-card{margin-bottom:0}
+.hero.walk .room-card{position:absolute;margin:0;left:50%;bottom:0;translate:-50%;visibility:hidden}
+.room-card .mark-s{height:62px;width:auto;color:var(--slate);margin-bottom:18px}
+.room-card h2{font-family:var(--display);font-weight:400;font-size:clamp(27px,2.7vw,36px);line-height:1.22;margin:0 0 14px;color:var(--plum);text-wrap:balance}
+.room-card p{margin:0;line-height:1.7}
+.room-card .room-note{margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
+html[lang="ta"] .room-card .room-note{letter-spacing:.02em}
+@media (max-width:860px){
+  .hero{--aw:min(74vw,46svh);--top:13svh;--floor:37svh;--dish:min(calc(var(--aw)*.86),36svh)}
+  .hero-word{font-size:min(24vw,19svh);inset:calc(var(--top) + 3svh) 0 auto;width:94vw}
+  .h-table{height:calc(var(--floor)*.93)}.h-dish{bottom:calc(var(--floor)*.93 - var(--aw)*.125)}
+  .h-neon i:nth-child(2){--n:10px}.h-neon i:nth-child(3){--n:20px}
+  .h-copy{left:0;right:0;bottom:0;width:auto;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(#0000,color-mix(in srgb,var(--cream) 94%,transparent) 22%)}
+  .h-tag{display:none}.h-now{min-height:6em}.h-now b{font-size:24px;margin:4px 0}.h-now span{font-size:15px}
+  .hero .cta{justify-content:center;margin-top:12px}.hero .cta .pill{padding:11px 18px;font-size:14px}
+  .h-pick{right:auto;left:0;width:100%;bottom:calc(var(--floor)*.60);display:flex;justify-content:center;align-items:center;gap:0;pointer-events:none}
+  .h-pick button{pointer-events:auto;font-size:0;gap:0;padding:11px 5px}
+  .h-pick button::after{width:9px;height:9px;border-radius:9px}.h-pick button[aria-pressed="true"]::after{width:24px;height:9px}
+  .h-pick .h-pause{margin:0;padding:8px}.h-pick .h-pause::after{display:block;content:"❚❚";font-size:10px;width:auto;height:auto;background:none;opacity:.8}.h-pick .h-pause.off::after{content:"►"}
+}
+@media (max-width:860px) and (max-height:700px){.h-now small{display:none}.h-now{min-height:4.4em}}
 
 /* ---------- moving line ---------- */
 .marquee{background:var(--caramel);color:var(--ink);border:0;padding-block:15px}
@@ -657,22 +709,12 @@ html[lang="ta"] .hero .tag{letter-spacing:.06em;margin-right:0}
 .td-g li:last-child{border-bottom:0}
 .td-p{font-weight:700;color:var(--plum);font-size:16px}
 
-/* ---------- the house, and the room ---------- */
+/* ---------- the house ---------- */
 .intro{background:var(--plum);color:var(--cream)}
 .intro .eyebrow{color:var(--mist);margin-bottom:26px}
 .intro p.big{font-size:clamp(32px,5vw,70px);line-height:1.14;max-width:20ch}
 .intro .w.gold{font-family:var(--name);font-style:italic;font-weight:400;font-size:.92em}
 .intro .meta{color:var(--mist)}
-.room{position:relative;background:var(--cream);display:grid}
-.room-pic{overflow:hidden;height:clamp(420px,86svh,860px)}
-.room-pic img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-/* the wall arches of the shop, one inside the other */
-.room-card{position:relative;justify-self:center;margin:calc(clamp(180px,30vw,330px)*-1) 16px 0;width:min(440px,100% - 32px);padding:64px 40px 48px;text-align:center;background:var(--cream);border-radius:999px 999px 0 0;box-shadow:0 0 0 9px color-mix(in srgb,var(--cream) 62%,transparent),0 0 0 10px #fff6e4,0 0 26px 12px rgba(255,226,178,.55)}
-.room-card .mark-s{height:62px;width:auto;color:var(--slate);margin-bottom:18px}
-.room-card h2{font-family:var(--display);font-weight:400;font-size:clamp(27px,2.7vw,36px);line-height:1.22;margin:0 0 14px;color:var(--plum);text-wrap:balance}
-.room-card p{margin:0;line-height:1.7}
-.room-card .room-note{margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
-html[lang="ta"] .room-card .room-note{letter-spacing:.02em}
 
 /* ---------- white cards ---------- */
 .paper h3,.pcard h3,.slab-card h3,.truffle h3{font-size:20px;line-height:1.3}
@@ -773,6 +815,39 @@ footer .base{border-top:1px solid color-mix(in srgb,var(--slate) 50%,transparent
 .op-mine a,.op-mine .linkish{color:var(--butter)}
 .mp-foot{background:none}
 
+/* ---------- even rows, and shorter pages on phones ---------- */
+@media (min-width:861px){
+  .intro .wrap{display:grid;grid-template-columns:1fr auto;column-gap:clamp(40px,8vw,140px);align-items:end}
+  .intro .eyebrow{grid-column:1/-1}
+  .intro .meta{display:grid;gap:0;margin:0 0 10px;min-width:260px}
+  .intro .meta div{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:13px 0;border-top:1px solid color-mix(in srgb,var(--mist) 32%,transparent)}
+  .cookie-grid{max-width:1080px;margin-inline:auto}
+  .cookie-grid .cookie{flex-basis:calc(33.33% - 30px)}
+  .cookie .disc{width:min(100%,290px)}
+  .slabs{grid-template-columns:repeat(3,1fr)}
+  .scoops .scoop{flex-basis:210px}
+  .scoop h3{font-size:18px}
+  .bomb .rail{padding-right:max(var(--gutter-r),6vw)}
+  /* two short lists share the first column of the kitchen menu */
+  .kmenu:has(>:last-child:nth-child(4)){grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr}
+  .kmenu:has(>:last-child:nth-child(4))>:nth-child(2){grid-area:1/2/3}
+  .kmenu:has(>:last-child:nth-child(4))>:nth-child(3){grid-area:1/3/3}
+  .kmenu>:last-child:nth-child(4){grid-area:2/1}
+}
+@media (max-width:600px){
+  .cookie-grid{gap:30px 14px}
+  .cookie-grid .cookie{flex:0 1 calc(50% - 7px);align-content:start}
+  .cookie h3{font-size:17px}.cookie p{font-size:13px}
+  .science>span:nth-child(even){display:none}
+  #bonbons>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:50%}
+  .pastry .pcard{display:grid;grid-template-columns:40% 1fr;column-gap:14px;align-items:center;padding:10px;grid-template-rows:auto auto}
+  .pcard .ph{grid-row:1/3;aspect-ratio:1}
+  .pcard .row{flex-direction:column;align-items:flex-start;gap:6px;padding:0;align-self:end}
+  .pcard .row .addw{justify-items:start}
+  .pcard h3{font-size:18px}
+  .pcard p{padding:0;font-size:13px;line-height:1.45;align-self:start}
+}
+
 /* ---------- English / தமிழ் switch ---------- */
 .lang-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;
   color:inherit;border-radius:999px;padding:4px 12px 4px 4px;font:600 13px/1 var(--body);cursor:pointer;pointer-events:auto;white-space:nowrap;
@@ -835,7 +910,7 @@ html[lang="ta"] .steps{font-size:10px;line-height:1.35}
 html[lang="ta"] .extras h2{font-size:clamp(40px,8vw,110px)}
 /* the Tamil wordmark next to (or under) the logo's symbol */
 .wordmark-ta{font-family:"Noto Serif Tamil","Noto Sans Tamil",serif}
-.hero-word.wordmark-ta{font-size:clamp(52px,9vw,128px);line-height:1.2;letter-spacing:.02em}
+.hero-word.wordmark-ta{font-size:min(17vw,34svh);line-height:1.15;justify-content:space-around}
 .logo.wordmark-ta{font-size:20px;line-height:1.3}
 footer .big.wordmark-ta{font-size:clamp(44px,8vw,110px);line-height:1.25}
 
@@ -871,21 +946,30 @@ footer .big.wordmark-ta{font-size:clamp(44px,8vw,110px);line-height:1.25}
 </nav>
 
 <main id="top">
-  <!-- HERO: the logo on two cream doors that slide shut, and part again as you scroll -->
+  <!-- HERO: the shop's lit arch. A dessert from today's menu stands on the café table (src/hero.js picks them);
+       scrolling walks you through the arch into the room, and the welcome card appears there. -->
   <section class="hero" id="hero" aria-label="SEREN">
-    <div class="half l"></div><div class="half r"></div>
-    <div class="hero-logo">
-      <svg class="hero-mark" viewBox="0 0 345 352" aria-hidden="true"><g class="m-arc"><path fill="#97a8af" d="M106.7 16.1C97.9 17.7 89.2 19.5 80.7 22.3C79.9 22.6 78.8 23.8 77.7 22.5C78.5 22 79.2 21.4 80.1 21C102.9 11 126.7 6.1 151.6 5.9C196.7 5.5 236.2 20.4 270.9 48.6C276.5 53.1 281.4 58.5 286.6 63.5C290.8 68.8 295.5 73.7 299.5 79.1C301.2 81.3 302.9 83.4 304.3 85.8C304.8 86.6 305.7 87.4 304.7 88.4C299.7 88.4 295.8 85.6 292.6 82.5C285.6 75.8 278.5 69.3 270.8 63.6C260.8 56.4 251.2 48.4 239.8 43C234.3 40.4 229.6 36.2 223.9 33.9C207.3 27.1 191.1 19.4 173.8 14.5C170.2 13.5 166.5 12.7 163.9 9.5C162.9 8.2 161.2 8.4 159.7 8.4C145.2 7.8 130.8 8.7 116.6 12.2C115.7 12.4 114.7 12.4 114.1 13C112.1 15.3 109.4 15.6 106.7 16.1"/><path fill="#bababa" d="M106.7 16.1C124.1 5.3 143.4 5.9 162.4 7.8C168.2 8.4 174.7 12.8 181 15.2C198.6 21.8 216.3 28.3 232.8 37.4C246.2 44.7 258.8 53 271.1 62C281.7 69.6 289.8 80.2 301.5 86.5C302.6 87.1 303.8 87.5 304.9 88C308.2 89.6 308.8 93.2 310.8 95.9C311.2 97.2 311.4 98.5 311.5 99.9C311.7 101.1 311.6 102.4 310.3 103.1C309 103.8 307.7 103.4 306.6 102.4C305.4 101.3 304.2 100.3 303.9 98.6C303.5 96.6 302.4 95.2 300.3 94.9C296.4 92.7 293.6 89.3 290.8 86C286.1 80.5 281 75.4 275.3 70.9C271.5 67.9 268.6 63.5 263.5 62C257.9 56.6 251.1 52.6 244.6 48.3C235.8 42.5 226.9 36.8 216.9 33.1C203.8 27 190.3 22.1 176.1 19.2C175.1 19 174.1 18.8 173.3 18.2C151.2 12.9 129 13.5 106.7 16.1"/><path fill="#e2d4c7" d="M173.3 18.2C188.7 20.6 203.2 26.2 217.5 32.3C230.1 38 241.7 45.4 253 53.4C263.2 60.7 272.7 68.8 281.5 77.8C297.9 94.7 310.5 114.1 320.1 135.6C324.8 146.2 329 156.9 332.4 168.1C333.1 170.1 333.4 172.5 336.6 170.6C337.3 170.2 338 170.9 338.2 171.8C340.3 191.5 339.4 211.1 335.6 230.6C335.2 232.4 336.1 234.8 333.7 236C327.6 226.2 331.7 215.6 331.5 205.4C331 183.9 327.6 163.1 319.5 143.1C312 124.8 302.9 107.4 290.3 92.1C274.9 73.6 257 57.9 236.4 45.1C217.4 33.3 197.2 24.5 175.4 19.6C174.6 19.4 174 18.7 173.3 18.2"/><path fill="#97a8af" d="M333.7 236C337.6 221.9 338.7 207.5 338.6 193C338.6 185.7 337.7 178.3 337.3 171C335.4 169.3 335.2 166.8 334.7 164.6C334.2 161.4 333.7 158.2 333.3 155C333.5 153.5 333.6 151.9 334.9 150.7C339.9 168.1 340.6 185.9 339.6 203.8C338.3 226.5 333.4 248.5 324.3 269.4C324 270 323.6 270.7 323 271.2C327.2 259.6 331.5 248.1 333.7 236"/><path fill="#97a8af" d="M334.9 150.7C334.7 152 334.6 153.3 334.5 154.5C333.2 154 332.9 152.7 332.5 151.5C330.8 145.9 328.9 140.2 327.5 134.4C327.3 133.9 327.1 133.3 326.9 132.8C324.1 124 319.7 115.8 315.4 107.7C313.4 103.9 311.4 100 310.1 95.9C308.3 93.3 306.6 90.6 304.9 88C300.3 80 294.1 73.2 288.1 66.3C287.4 65.5 285.6 65.2 286.6 63.5C310.5 88.2 326.3 117.5 334.9 150.7"/><path fill="#bababa" d="M328.4 133.4C330.5 140.4 332.5 147.5 334.5 154.5C335.4 160 336.3 165.5 337.3 171C332.3 177.5 332.1 171.5 331.2 168.6C321.3 136.7 307.1 107 284.4 82.3C266.4 62.7 245.5 46.6 221.5 34.8C220.1 34.1 218.8 33.1 217.5 32.3C229.4 36.3 239.6 43.6 249.9 50.5C254.7 53.8 259.2 57.5 263.8 61C273.5 67.6 281.4 76.1 289.6 84.3C299.3 94 305.6 106.2 314.3 116.6C317.4 120.2 318.8 125.1 321.8 129C323.6 131.3 325.2 133.5 328.4 133.4"/><path fill="#bababa" d="M328.4 133.4C321.3 136.4 320.3 129.4 318.4 126.2C303.8 101.4 286 79.5 263.8 61C274.3 66.4 281.8 75.4 290 83.4C293.5 86.7 296.7 90.3 300.1 93.8C304 95.9 304.7 100.4 307.2 103.5C311.8 109.4 316.2 115.4 320.7 121.3C323.4 125 325 129.2 327.9 132.6C328.1 132.9 328.3 133.1 328.4 133.4"/><path fill="#bababa" d="M327.9 132.6C323.2 131.2 322.2 126 320.1 122.9C313.5 113.2 304.8 104.8 300.1 93.8C302.1 93.9 303.9 94.6 304.5 96.6C305.3 99.4 306.5 102.9 309.6 102.2C311.9 101.6 309.3 98 310.1 95.9C317.6 107.4 323.7 119.5 327.9 132.6"/></g><g class="m-dot"><path fill="#bababa" d="M128.8 56.6C134.4 55.2 139.8 55.1 145 58C145.9 59.2 146 60.4 145.4 61.7C142.6 66.8 141.5 72.6 138.8 77.8C134.9 85.3 136.6 91.9 143.2 97.3C145.1 98.8 147.2 100.3 146.8 103.2C135.1 110.8 117.7 106.5 111.6 94.5C112.6 92.4 113.7 94.1 114.4 94.6C116.5 96.4 117.9 95.4 118.4 93.4C121.4 82.5 126.6 72.2 127.3 60.8C127.4 59.2 127.4 57.6 128.8 56.6"/><path fill="#97a8af" d="M146.8 103.2C143.6 98 136.7 95.7 135.6 88.6C135 84.6 135.6 81.1 137.2 77.5C140 71.1 142.4 64.5 145 58C163.8 64.8 166.1 92.6 146.8 103.2"/><path fill="#e2d4c7" d="M128.8 56.6C129.4 70.1 123.2 82 119.6 94.5C117.8 100.9 114.3 96 111.6 94.5C102.6 81.6 112.8 58.9 128.8 56.6"/></g><g class="m-s"><path fill="#97a8af" d="M233.6 263.2C239.7 287 231.5 306.1 212.9 320.6C194.4 335 173.8 341.6 150.4 333.6C149.2 331.9 147.3 331.1 145.6 330.1C141.6 327.9 139.2 324.6 138.7 320C138 312.7 136.5 305.6 134.9 298.5C134.7 297.4 134.4 296.3 134.3 295.1C134.2 293.5 134.1 291.8 135.6 290.9C137.5 289.7 138.3 291.6 139.5 292.5C142.9 294.9 145.8 297.8 149.4 299.9C152.5 301.8 154.6 304.3 156.2 307.8C160.4 317.3 174.7 325.6 184.9 324.8C188.3 324.5 191.6 323.5 194.1 320.8C196.3 318.4 198.8 316.7 202.1 316.2C204.1 315.4 206.4 315 208.2 313.4C220.1 307.1 226.6 296.4 231.1 284.2C233.9 278.6 232.7 272.7 232.1 266.8C232 265.4 231.2 263.6 233.6 263.2"/><path fill="#97a8af" d="M92.8 225.5C81.1 224.3 70.4 220.2 61.2 212.6C61 209.3 63.8 208.7 65.9 208C71.3 206 76 203.1 80.3 199.3C82.7 197.2 82.4 195.8 80.1 194.3C77.5 192.7 74.8 191 72.1 189.6C65.9 186.4 61.3 181.8 57.3 176.4C56.1 174.8 54.5 173.3 56.2 171.2C57.9 170.9 58.9 172 59.8 173.1C71.2 186.8 87 192.9 103.4 197.8C106 198.6 108.7 199 110.6 201.3C112 202.8 113 204.5 112.9 206.6C112.7 209.8 114.7 211.2 117.2 212.1C121 213.5 125 213.7 129 213.2C136.5 212.2 144 212.3 151.5 212.9C154.4 213.2 157.1 212.6 159.9 212.2C162.1 212.8 165.1 212 166.1 215.2C164.5 217.5 162 217.7 159.6 217.7C141.7 217.9 124.1 220.3 106.7 224.1C102.2 225.1 97.6 226.8 92.8 225.5"/><path fill="#97a8af" d="M202.8 317.2C197.9 317.7 196.1 322.6 192.3 324.4C180.1 330.4 158.1 319.9 153.8 307C151.1 299.1 142.2 297.1 136.8 291.6C135.8 290.6 135.5 292.9 135.7 293.9C137.5 303.6 139.2 313.4 141 323.2C142.1 328.5 149.4 328.2 150.4 333.6C143.4 331.5 137.1 327.9 131.6 323.1C129 319.3 125.4 316.5 122.6 312.8C119.5 308.7 118.2 304.5 120.5 299.7C123.7 292.8 122 287 117.1 281.6C114.4 278.7 111.6 275.8 109.3 272.5C108.6 271.5 107.5 270.2 108.7 269.1C109.8 268 110.9 269.3 111.8 269.8C117.1 273.2 122 277 126.8 281.1C127.8 282 128.7 283.2 130.2 283.6C140.6 292.3 150.8 301.1 163.3 306.8C165 307.9 166.6 309.2 168.6 309.5C175.4 310.9 182 312.9 188.4 315.7C191.1 316.9 194 316.3 196.8 316.1C198.9 315.9 201.1 315.2 202.8 317.2"/><path fill="#97a8af" d="M130.2 283.6C124.2 279.4 118.2 275.1 112.2 270.9C111.4 270.3 110.3 270.1 109.3 269.8C109.8 270.5 110.3 271.3 110.9 272.1C114 275.8 117.2 279.5 120.3 283.2C123.9 287.4 125.5 292.5 122.8 297.4C117.4 307.1 124.7 312.4 129.3 318.7C130.4 320.1 131.8 321.1 131.6 323.1C119.9 314.7 111.9 302.7 102 292.5C99.7 290.2 97.4 287.9 95.1 285.5C95.3 285 95.5 284.5 95.9 284C102.2 276.5 101.8 274.1 93.9 268.5C89.6 265.4 84.4 264.8 79.5 263.6C73.2 262.1 66.8 262 60.4 262.3C58.7 262.4 56.5 262.3 58.3 265.1C59.4 266.9 58.1 267 56.9 267C53.8 267.2 50.7 266.7 47.6 267.3C47.3 267.3 46.9 267.3 46.6 267.3C45.5 266.5 43.1 268 42.8 265.6C42.6 263.8 43.9 262.8 46.4 261.8C37.8 266.1 29.7 269.4 23.1 275.3C17.2 280.5 13.7 286.9 11.7 294.4C10.7 298.4 10.1 302.2 11.4 306.2C11.9 307.5 11.4 309.1 9.7 309.7C5 298.4 7.9 288.2 15.2 279.4C35.3 255 76.2 249.1 106.6 266C115.2 270.8 123.1 276.7 130.2 283.6"/><path fill="#97a8af" d="M109.3 201.4C98.6 198.1 87.9 194.8 77.8 189.6C69.2 185.1 62.2 178.8 56.2 171.3C53.8 170.8 53.5 168.9 53 167C48 155.4 49.2 144.2 54.8 133.1C56.4 129.9 58.6 129.4 62.5 131.1C54.4 157.5 61.3 174.5 85.7 187.6C103.6 197.3 123.4 201.2 142.8 206.5C142 209.9 139 208.1 137.2 209C127.7 207.1 117.9 206.4 109.3 201.4"/><path fill="#bababa" d="M54.3 167.3C54.9 168.6 55.6 170 56.2 171.3C59.7 180.5 67.7 185 75.3 189.9C78.5 192 84.7 192.6 83.9 197C83 201.5 77.4 203.9 73.3 206.5C69.5 208.9 64.4 208.9 61.2 212.6C55.2 208.1 50.6 202.4 47.6 195.4C49.5 191.4 53.3 189.1 55.9 185.7C58.3 182.7 58.9 180.2 56.1 177.1C54.1 174.9 53 172 51.8 169.3C51.1 167.7 50.3 166.1 51.7 164.5C53.7 164.3 53.5 166.3 54.3 167.3"/><path fill="#b4b4b4" d="M47.6 267.3C49.2 267 51 267 52.5 266.4C53.2 266.1 57 268.9 54.8 264.5C53.8 262.7 55.5 260.9 57.3 260.9C72.1 260.5 87.1 259.9 99.2 270.7C104.5 275.4 102.3 282.7 95.1 285.5C81.6 273.4 66.5 265.2 47.6 267.3"/><path fill="#e2d4c7" d="M51.8 164.7C53.1 167.7 54.4 170.6 55.5 173.7C56.6 176.8 61.8 178.6 59.8 182.3C57 187.6 53.3 192.5 47.6 195.4C44 190.3 42.8 184.2 42.8 178.4C42.6 166.8 44.3 155.4 49.3 144.8C49.7 145.1 50.2 145.6 50.2 146.1C49.5 152.4 50.8 158.5 51.8 164.7"/><path fill="#b5b5b5" d="M92.8 225.5C103.5 224.3 113.6 220.8 124.2 219C138.1 216.6 152.2 217.2 166 215C167.4 213.5 169 214.3 170.4 214.7C178.4 217 186.3 219.8 193.7 223.7C195 224.4 197.1 224.8 196.8 227.2C196.2 228.4 195.2 228.1 194.2 227.7C172.2 217.6 149.6 219.9 126.8 223.9C115.6 225.9 104.3 227.5 92.8 225.5"/><path fill="#97a8af" d="M9.7 309.7C10.8 306.9 9.2 304.1 9.2 301.6C9.3 294.5 11.4 287.3 15.5 281.4C23.7 269.8 35.8 263.8 49.2 260.2C49.8 260.1 50.5 260.3 51.2 260.4C50.5 260.8 49.9 261.4 49.2 261.6C47 262.3 44.7 262.9 43.9 265.3C43.8 265.6 45.7 266.6 46.6 267.3C32.2 269.8 20.7 276.6 14.4 290.3C9.2 301.7 11.7 314.2 20.7 323C35.5 337.6 54.6 342.9 74.1 347.1C75.4 347.4 76.6 347.7 77.9 348C78.2 348.1 78.5 348.4 80.7 349.8C54.1 344.2 30 338.7 13.6 317.3C11.9 315 11 312.2 9.7 309.7"/><path fill="#97a8af" d="M196.8 227.2C187.6 220.4 176.7 217.9 166 215C164 214.5 162 213.9 159.9 213.4C153.5 213.4 147.3 212.3 141.1 210.6C139.3 210.1 137 210.1 136.7 207.5C138.7 207.1 140.7 206.8 142.8 206.5C171.6 212.5 199.7 220.1 221.2 242.1C227 248.1 231.6 254.9 233.6 263.2C232.5 269.8 235.7 276.4 233.3 283C233 284.1 233.3 285.2 231.8 285.4C230.4 283.6 231.2 281.6 231.3 279.7C231.5 275.6 231.7 271.4 231.2 267.3C227.6 247.2 212.3 237.1 196.8 227.2"/><path fill="#97a8af" d="M51.8 164.7C48.7 158.3 49.6 151.5 49.3 144.8C57.3 119.4 77.2 101.6 91.1 79.9C82 97.2 70.2 113 62.5 131.1C54.4 132.7 49 145.2 51.4 156.6C52.2 160.2 53.3 163.7 54.3 167.3C53.5 166.4 52.7 165.5 51.8 164.7"/><path fill="#e2d4c7" d="M231.2 267.3C233.4 273.3 231.2 279.4 231.8 285.4C227.9 298.1 221 308.5 208.9 314.7C206.9 315.5 204.9 316.1 202.9 316.5C201.2 316.9 199.4 317.3 198.3 315.6C197.1 313.7 198.1 312.1 199.5 310.7C200 310.2 200.6 309.9 201 309.3C215.7 304 227.7 296 230.7 279.3C231.3 275.4 231 271.3 231.2 267.3"/><path fill="#b4b4b4" d="M201 309.3C195.8 322.5 206.2 313 208.9 314.7C206.8 315.5 204.8 316.3 202.8 317.2C190.1 321 179.8 312.7 168.3 310.5C166.3 310.1 164.3 309 163.3 306.8C175.7 311 188.2 312 201 309.3"/><path fill="#97a8af" d="M136.7 207.5C144.4 209.4 152.2 211.4 159.9 213.4C146.8 213.9 133.6 214.9 120.4 214.7C115.4 214.7 109.6 212.9 111.2 205.1C111.4 204 110 202.6 109.3 201.4C118.4 203.4 127.6 205.4 136.7 207.5"/></g></svg>
+    <div class="h-stage">
       <h1 class="hero-word" aria-label="SEREN"><span><svg class="wl" viewBox="0 0 747 790" aria-hidden="true"><use href="#wl-s"/></svg></span><span><svg class="wl" viewBox="0 0 755 790" aria-hidden="true"><use href="#wl-e"/></svg></span><span><svg class="wl" viewBox="0 0 870 790" aria-hidden="true"><use href="#wl-r"/></svg></span><span><svg class="wl" viewBox="0 0 755 790" aria-hidden="true"><use href="#wl-e"/></svg></span><span><svg class="wl" viewBox="0 0 775 790" aria-hidden="true"><use href="#wl-n"/></svg></span></h1>
-      <p class="tag">Elevated desserts</p>
+      <div class="h-room" aria-hidden="true"><img class="soft" src="img/room-soft.webp" alt=""><img class="sharp" src="img/room.webp" srcset="img/room.webp 1600w, img/room-2x.webp 2880w" sizes="max(100vw,181vh)" alt="" decoding="async"></div>
+      <div class="h-neon" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="h-table" aria-hidden="true"><b></b><u></u></div>
+      <button class="h-dish" id="hDish" type="button" aria-label="Next dessert"><span class="shade"></span></button>
+      <div class="h-copy">
+        <p class="h-tag">Elevated desserts</p>
+        <div class="h-now" id="hNow"></div>
+        <div class="cta">
+          <a class="pill fill" href="#today">Today's menu</a>
+          <a class="pill" href="#visit">Visit or order</a>
+        </div>
+      </div>
+      <div class="h-pick" id="hPick"></div>
     </div>
-    <div class="floater" data-depth="0.6" style="left:12%;top:20%"><span class="fl-p"><img src="img/bonbon-caramel.webp" alt=""></span></div>
-    <div class="floater" data-depth="1.1" style="right:13%;top:17%;width:clamp(48px,6.5vw,100px)"><span class="fl-p"><img src="img/bonbon-coconut.webp" alt=""></span></div>
-    <div class="floater" data-depth="0.9" style="right:15%;bottom:20%"><span class="fl-p"><img src="img/bonbon-hazelnut.webp" alt=""></span></div>
-    <div class="floater" data-depth="1.4" style="left:16%;bottom:16%;width:clamp(44px,6vw,92px)"><span class="fl-p"><img src="img/bonbon-coffee.webp" alt=""></span></div>
-    <div class="cta">
-      <a class="pill fill" href="#today">Today's menu</a>
-      <a class="pill" href="#visit">Visit or order</a>
+    <div class="room-card">
+      <svg class="mark-s" viewBox="0 0 345 352" aria-hidden="true"><use href="#mark"/></svg>
+      <h2 id="roomTitle">Not just a place to eat. A place to slow down.</h2>
+      <p>In a city that never stops, we built a room where time loosens, so you can simply be present.</p>
+      <p class="room-note">Our room, as designed</p>
     </div>
   </section>
 
@@ -913,17 +997,6 @@ footer .big.wordmark-ta{font-size:clamp(44px,8vw,110px);line-height:1.25}
         <div><strong data-count-of="bomboloni" data-count="7">7</strong>Bomboloni</div><div><strong data-count-of="cookies" data-count="7">7</strong>Cookies</div><div><strong data-count-of="fruit" data-count="9">9</strong>Illusory fruits</div>
         <div><strong data-count-of="gelato" data-count="23">23</strong>Gelato &amp; sorbets</div><div><strong data-count-of="chocolates" data-count="7">7</strong>Chocolates</div>
       </div>
-    </div>
-  </section>
-
-  <!-- THE ROOM: the shop's design and the promise from the portfolio -->
-  <section class="room" id="room" aria-labelledby="roomTitle">
-    <div class="room-pic"><img src="img/room.webp" alt="The SEREN room: cream walls, soft lamps, a long blue bench and small round tables" loading="lazy" width="1400" height="773"></div>
-    <div class="room-card">
-      <svg class="mark-s" viewBox="0 0 345 352" aria-hidden="true"><use href="#mark"/></svg>
-      <h2 id="roomTitle">Not just a place to eat. A place to slow down.</h2>
-      <p>In a city that never stops, we built a room where time loosens, so you can simply be present.</p>
-      <p class="room-note">Our room, as designed</p>
     </div>
   </section>
 
@@ -1048,7 +1121,7 @@ footer .big.wordmark-ta{font-size:clamp(44px,8vw,110px);line-height:1.25}
 
   <!-- VISIT -->
   <section class="slab visit" id="visit" aria-labelledby="visitTitle">
-    <div class="visit-pic"><img src="img/boxes.webp" alt="SEREN boxes and bags in powder blue with white dessert drawings" loading="lazy" width="1400" height="788"></div>
+    <div class="visit-pic"><img src="img/boxes.webp" srcset="img/boxes.webp 1600w, img/boxes-2x.webp 2880w" sizes="100vw" alt="SEREN boxes and bags in powder blue with white dessert drawings" loading="lazy" width="1400" height="788"></div>
     <div class="wrap">
       <span class="hand">In store &amp; online</span>
       <h2 class="display" id="visitTitle">Come hungry</h2>
@@ -1273,6 +1346,16 @@ window.SEREN_MENU = {
     "Elevated desserts": "உயர்தர இனிப்புகள்",
     "Not just a place to eat. A place to slow down.": "சாப்பிடும் இடம் மட்டுமல்ல. நிதானமாக இருக்கும் இடம்.",
     "In a city that never stops, we built a room where time loosens, so you can simply be present.": "ஓயாத இந்த நகரத்தில், நேரம் மெதுவாக நகரும் ஓர் இடத்தை உருவாக்கினோம். இங்கே நீங்கள் நிம்மதியாக இருக்கலாம்.",
+    "Next dessert": "அடுத்த இனிப்பு",
+    "Pause": "நிறுத்து",
+    "Play": "இயக்கு",
+    "It looks like fruit. It isn't.": "பழம் போலத் தெரியும். ஆனால் பழம் அல்ல.",
+    "Churned this morning": "இன்று காலை கடைந்தது",
+    "Filled the moment you order": "ஆர்டர் செய்ததும் நிரப்பப்படும்",
+    "A crisp shell, piped full": "மொறுமொறு ஓடு, உள்ளே நிறைய க்ரீம்",
+    "Layered by hand": "கையால் அடுக்கியது",
+    "Gooey in the middle": "நடுவில் மென்மையாக",
+    "Baked this morning": "இன்று காலை சுட்டது",
     "Our room, as designed": "எங்கள் கடையின் வடிவமைப்பு",
     "The SEREN room: cream walls, soft lamps, a long blue bench and small round tables": "செரென் கடை: வெளிர் சுவர்கள், மென்மையான விளக்குகள், நீல நிற இருக்கை, சிறிய வட்ட மேசைகள்",
     "SEREN boxes and bags in powder blue with white dessert drawings": "வெள்ளை இனிப்பு ஓவியங்களுடன் நீல நிற செரென் பெட்டிகளும் பைகளும்",
@@ -3166,6 +3249,92 @@ window.SEREN_PALETTES = [
   if (location.hash === "#today") $("#today").scrollIntoView();
 })();
 
+/* The desserts on the opening screen: a few from today's menu, one at a time on the café table.
+   Works without the animation library (then they simply swap). */
+(function () {
+  "use strict";
+  const D = window.SEREN_DAILY;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const img = (name) => `img/${name}.webp`;
+  const CAT = new Map(window.SEREN_CATALOG.map((c) => [c.id, c]));
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = $("#hero"), dish = $("#hDish"), now = $("#hNow"), pick = $("#hPick"), stage = $(".h-stage");
+  // which kinds to show, in this order: [start of the product id, a line about it]
+  const KINDS = [
+    ["fruit", "It looks like fruit. It isn't."], ["gelato", "Churned this morning"], ["bomb", "Filled the moment you order"],
+    ["choux", "A crisp shell, piped full"], ["ent", "Layered by hand"], ["cookie", "Gooey in the middle"], ["croissant", "Baked this morning"],
+  ];
+  const PALE = /fior|coconut|vanilla/; // white on a cream wall: only when nothing else is on
+  const OWN_SHADOW = /^(choux|ent|croissant|gelato)/; // their picture already stands on a shadow (tools/pictures.py)
+  const EVERY = 5000;
+  let list = [], at = 0, timer = 0, paused = reduce, held = false;
+
+  function choose() {
+    const items = D.menuFor(D.dayIndex()).flatMap((g) => g.items).map((it) => ({ ...it, img: (CAT.get(it.id) || {}).img })).filter((it) => it.img);
+    const seen = new Set();
+    list = KINDS.map(([kind, line]) => {
+      const some = items.filter((x) => x.id.startsWith(kind));
+      const it = some.find((x) => !PALE.test(x.id)) || some[0];
+      return it && { ...it, line };
+    }).filter((it) => it && !seen.has(it.img) && seen.add(it.img)).slice(0, 6);
+  }
+
+  // The wall takes a hint of the dessert's own colour.
+  function tint(im) {
+    try {
+      const c = document.createElement("canvas"); c.width = c.height = 12;
+      const x = c.getContext("2d"); x.drawImage(im, 0, 0, 12, 12);
+      const d = x.getImageData(0, 0, 12, 12).data; let r = 0, g = 0, b = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) { const a = d[i + 3]; r += d[i] * a; g += d[i + 1] * a; b += d[i + 2] * a; n += a; }
+      if (n) stage.style.setProperty("--wall", `color-mix(in srgb, rgb(${Math.round(r / n)} ${Math.round(g / n)} ${Math.round(b / n)}) 24%, #EFEDE7)`);
+    } catch (e) { /* the wall stays cream */ }
+  }
+
+  function show(i, dir = 1) {
+    if (!list.length) return;
+    at = (i + list.length) % list.length;
+    const it = list[at], old = dish.querySelectorAll("img"), im = new Image();
+    im.alt = ""; im.src = img(it.img); im.decoding = "async";
+    dish.classList.toggle("own", OWN_SHADOW.test(it.id));
+    const g = !reduce && window.gsap;
+    dish.insertBefore(im, dish.querySelector(".shade").nextSibling);
+    im.addEventListener("load", () => tint(im), { once: true });
+    if (g) {
+      old.forEach((o) => g.to(o, { x: -dir * window.innerWidth * 0.32, rotate: -dir * 16, scale: 0.7, opacity: 0, duration: 0.55, ease: "power2.in", overwrite: true, onComplete: () => o.remove() }));
+      g.fromTo(im, { y: -window.innerHeight * 0.4, rotate: dir * 8, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 0.6, ease: "power2.in", delay: old.length ? 0.25 : 0 });
+      g.fromTo(im, { scaleY: 1, scaleX: 1 }, { keyframes: { scaleY: [1, 0.88, 1.05, 1], scaleX: [1, 1.07, 0.98, 1] }, transformOrigin: "50% 100%", duration: 0.5, ease: "sine.out", delay: old.length ? 0.85 : 0.6 });
+    } else old.forEach((o) => o.remove());
+    now.innerHTML = `<small>On today's menu</small><b>${esc(it.name)}</b><span><strong>₹${it.price.toLocaleString("en-IN")}</strong> · <i>${esc(it.line)}</i></span>`;
+    if (g) g.from(now.children, { y: 14, opacity: 0, duration: 0.6, stagger: 0.06, ease: "expo.out", delay: 0.25 });
+    pick.querySelectorAll("[data-i]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === at)));
+    const next = new Image(); next.src = img(list[(at + 1) % list.length].img); // ready for the next change
+    again();
+  }
+  function again() {
+    clearTimeout(timer);
+    if (!paused) timer = setTimeout(() => { if (held || document.hidden || Number(hero.dataset.p || 0) > 0.02) again(); else show(at + 1); }, EVERY);
+  }
+
+  function build() {
+    choose();
+    pick.innerHTML = list.map((it, i) => `<button type="button" data-i="${i}" aria-pressed="false">${esc(it.name)}</button>`).join("") +
+      (reduce ? "" : `<button type="button" class="h-pause${paused ? " off" : ""}">${paused ? "Play" : "Pause"}</button>`);
+    show(0);
+  }
+  pick.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.i) { const i = Number(b.dataset.i); if (i !== at) show(i, i > at ? 1 : -1); return; }
+    paused = !paused; b.textContent = paused ? "Play" : "Pause"; b.classList.toggle("off", paused); again();
+  });
+  dish.addEventListener("click", () => show(at + 1));
+  hero.addEventListener("focusin", (e) => { held = e.target.matches(":focus-visible"); });
+  hero.addEventListener("focusout", () => { held = false; });
+  let day = D.dayIndex();
+  document.addEventListener("seren:today", () => { if (D.dayIndex() !== day) { day = D.dayIndex(); build(); } });
+  build();
+})();
+
 /* SEREN section animations. Content is fully visible without this file; it only adds movement. */
 (function () {
   "use strict";
@@ -3198,43 +3367,40 @@ window.SEREN_PALETTES = [
     document.addEventListener("seren:drawer", (e) => (e.detail.open ? lenis.stop() : lenis.start()));
   }
 
-  /* ---------- hero ---------- */
+  /* ---------- hero: the arch lights up, then scrolling walks through it into the room ---------- */
   function heroIntro() {
-    const letters = gsap.utils.toArray(".hero-word span");
+    const letters = gsap.utils.toArray(".hero-word > *");
+    const neon = gsap.utils.toArray(".h-neon i");
+    hero.classList.add("walk");
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    // the doors close, the S unrolls, the arc sweeps round it, the dot drops in, the letters rise
-    tl.from(".hero .half.l", { xPercent: -105, duration: 1.1 })
-      .from(".hero .half.r", { xPercent: 105, duration: 1.1 }, "<")
-      .fromTo(".hero-mark .m-s", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power2.inOut", clearProps: "clipPath" }, "-=0.5")
-      .from(".hero-mark .m-arc", { rotate: -120, opacity: 0, svgOrigin: "160 180", duration: 1.3, ease: "power3.out" }, "-=0.75")
-      .from(".hero-mark .m-dot", { y: -140, opacity: 0, duration: 0.9, ease: "bounce.out" }, "-=0.85")
-      .from(letters, { yPercent: 60, opacity: 0, duration: 1.1, stagger: 0.08 }, "-=0.75")
-      .from(".hero .tag, .hero .cta", { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.08 }, "-=0.8")
-      .from(".hero .floater img", { scale: 0, duration: 0.9, stagger: 0.08, ease: "back.out(2)" }, "-=1");
+    // the sign flickers on, line by line, the letters rise behind it and the table is set
+    neon.forEach((line, i) => tl.fromTo(line, { opacity: 0 }, { keyframes: { opacity: [0, 0.8, 0.15, 1] }, duration: 0.55, ease: "none" }, 0.1 + i * 0.16));
+    tl.from(".h-room", { opacity: 0, duration: 0.9, ease: "power2.out" }, 0.2)
+      .from(letters, { yPercent: 45, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.3)
+      .from(".h-table", { y: 160, opacity: 0, duration: 1 }, 0.45)
+      .from(".h-copy > *, .h-pick button", { y: 18, opacity: 0, duration: 0.8, stagger: 0.05, clearProps: "transform,opacity" }, 0.9);
 
-    // Scroll away: the doors part and the word opens with them.
-    // Each floater has three layers so the three motions never fight:
-    // .floater = scroll, .fl-p = pointer, img = idle bob + intro.
-    const out = gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
     const left = Number(document.querySelector(".hero-word").dataset.left || 2); // SE|REN in English, செ|ரென் in Tamil
-    out.to(letters.slice(0, left), { xPercent: -14, ease: "none" }, 0)
-      .to(letters.slice(left), { xPercent: 14, ease: "none" }, 0)
-      .fromTo(".hero .half.l", { xPercent: 0 }, { xPercent: -30, ease: "none", immediateRender: false }, 0)
-      .fromTo(".hero .half.r", { xPercent: 0 }, { xPercent: 30, ease: "none", immediateRender: false }, 0)
-      .to(".hero .floater", { y: (i) => -120 - i * 60, rotate: (i) => (i % 2 ? 30 : -30), ease: "none" }, 0);
+    const nearNav = (st) => { nav.classList.toggle("solid", st.progress > 0.5); hero.dataset.p = st.progress.toFixed(2); };
+    const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: hero, start: "top top", end: "+=140%", pin: true, scrub: 0.5, onUpdate: nearNav, onLeaveBack: nearNav } });
+    walk.to(hero, { "--k": 1, duration: 0.6, ease: "power1.in" }, 0)
+      .to(".h-neon", { scale: 1.6, opacity: 0, duration: 0.32, transformOrigin: "50% 70%" }, 0)
+      .to(".h-room .sharp", { opacity: 1, duration: 0.4 }, 0.16)
+      .fromTo(letters.slice(0, left), { xPercent: 0, opacity: 1 }, { xPercent: -70, opacity: 0, duration: 0.36, immediateRender: false }, 0)
+      .fromTo(letters.slice(left), { xPercent: 0, opacity: 1 }, { xPercent: 70, opacity: 0, duration: 0.36, immediateRender: false }, 0)
+      .to(".h-copy, .h-pick", { autoAlpha: 0, y: 30, duration: 0.16 }, 0)
+      .to(".h-table", { yPercent: 130, duration: 0.45, ease: "power1.in" }, 0.04)
+      .to(".h-dish", { scale: 1.5, yPercent: 60, transformOrigin: "50% 100%", duration: 0.4, ease: "power1.in" }, 0.04)
+      .to(".h-dish", { autoAlpha: 0, duration: 0.12 }, 0.32)
+      .fromTo(".room-card", { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: "power2.out" }, 0.56)
+      .to({}, { duration: 0.16 });
 
-    const floaters = gsap.utils.toArray(".hero .floater").map((el) => {
-      const inner = el.querySelector(".fl-p");
-      return { d: Number(el.dataset.depth || 1), x: gsap.quickTo(inner, "x", { duration: 0.9, ease: "power3" }), y: gsap.quickTo(inner, "y", { duration: 0.9, ease: "power3" }) };
-    });
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-      floaters.forEach((f) => { f.x(nx * 60 * f.d); f.y(ny * 50 * f.d); });
-    });
-    gsap.utils.toArray(".hero .floater img").forEach((im, i) =>
-      gsap.to(im, { rotate: i % 2 ? 10 : -10, y: -10, yoyo: true, repeat: -1, duration: 2.4 + i * 0.3, ease: "sine.inOut", delay: 1.6 + i * 0.2 }));
-
+    // the wall, the word and the dessert sit at different depths under the pointer
+    if (window.matchMedia("(pointer: fine)").matches) {
+      const to = (el, amount) => ({ amount, x: gsap.quickTo(el, "x", { duration: 0.9, ease: "power3" }) });
+      const layers = [to(".hero-word", -22), to(".h-table", 16), to(".h-dish", 26)];
+      hero.addEventListener("pointermove", (e) => { const nx = e.clientX / window.innerWidth - 0.5; layers.forEach((l) => l.x(nx * l.amount)); });
+    }
     wobble(letters);
   }
 
@@ -3464,14 +3630,11 @@ window.SEREN_PALETTES = [
     wobble(letters);
   }
 
-  /* ---------- the room: the camera drifts back, the card settles ---------- */
-  function room() {
-    gsap.fromTo(".room-pic img", { scale: 1.18, yPercent: -4 }, { scale: 1.02, yPercent: 4, ease: "none", scrollTrigger: { trigger: "#room", start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.from(".room-card", { y: 60, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#room", start: "top 45%" } });
+  function visit() {
     gsap.from(".visit-pic img", { scale: 1.15, ease: "none", scrollTrigger: { trigger: ".visit-pic", start: "top bottom", end: "bottom 40%", scrub: true } });
   }
 
-  heroIntro(); room(); headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); footer();
+  heroIntro(); headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); visit(); footer();
 
   // Re-measure trigger points once images have loaded and changed the page height.
   let refreshTimer;

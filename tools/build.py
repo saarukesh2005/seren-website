@@ -10,7 +10,7 @@ def read(p):
 PAGES = {
     # page: (template, stylesheets, scripts)
     "index.html": ("index.html", ["styles.css", "today.css", "effects.css", "checkout.css", "brand.css", "i18n.css"],
-                   ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "render.js", "today.js", "motion.js", "interactions.js", "vendor-qrcode.js", "pay.js", "checkout.js", "products.js", "table.js"]),
+                   ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "render.js", "today.js", "hero.js", "motion.js", "interactions.js", "vendor-qrcode.js", "pay.js", "checkout.js", "products.js", "table.js"]),
     # the phone menu, for the shop's QR codes and NFC tags (address: …/menu)
     "menu.html": ("menu.html", ["styles.css", "today.css", "brand.css", "i18n.css", "menu-page.css"],
                   ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "today.js", "menu-page.js"]),

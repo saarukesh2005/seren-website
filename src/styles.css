@@ -45,11 +45,8 @@ a{color:inherit}
 @keyframes bump{40%{transform:scale(1.18) rotate(-4deg)}}
 @media (max-width:860px){.links{display:none}}
 
-/* ---------- hero (its look is in brand.css) ---------- */
-.floater{position:absolute;z-index:4;width:clamp(70px,10vw,150px);will-change:transform}
-.floater .fl-p,.floater img{display:block;width:100%;will-change:transform}
-.floater img{filter:drop-shadow(0 18px 24px rgba(36,51,59,.35))}
-.hero .cta{position:absolute;z-index:5;bottom:clamp(28px,6vh,64px);left:0;right:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-inline:16px}
+
+/* ---------- buttons ---------- */
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;background:transparent;transition:background .3s var(--ease),color .3s var(--ease)}
 .pill:hover{filter:brightness(1.05)}
 .pill.fill{background:var(--ink);color:var(--butter);border-color:var(--ink)}

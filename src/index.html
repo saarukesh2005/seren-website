@@ -23,21 +23,30 @@
 </nav>
 
 <main id="top">
-  <!-- HERO: the logo on two cream doors that slide shut, and part again as you scroll -->
+  <!-- HERO: the shop's lit arch. A dessert from today's menu stands on the café table (src/hero.js picks them);
+       scrolling walks you through the arch into the room, and the welcome card appears there. -->
   <section class="hero" id="hero" aria-label="SEREN">
-    <div class="half l"></div><div class="half r"></div>
-    <div class="hero-logo">
-      <svg class="hero-mark" viewBox="0 0 345 352" aria-hidden="true"><!--MARK-COLOUR--></svg>
+    <div class="h-stage">
       <h1 class="hero-word" aria-label="SEREN"><!--WORDMARK--></h1>
-      <p class="tag">Elevated desserts</p>
+      <div class="h-room" aria-hidden="true"><img class="soft" src="img/room-soft.webp" alt=""><img class="sharp" src="img/room.webp" srcset="img/room.webp 1600w, img/room-2x.webp 2880w" sizes="max(100vw,181vh)" alt="" decoding="async"></div>
+      <div class="h-neon" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="h-table" aria-hidden="true"><b></b><u></u></div>
+      <button class="h-dish" id="hDish" type="button" aria-label="Next dessert"><span class="shade"></span></button>
+      <div class="h-copy">
+        <p class="h-tag">Elevated desserts</p>
+        <div class="h-now" id="hNow"></div>
+        <div class="cta">
+          <a class="pill fill" href="#today">Today's menu</a>
+          <a class="pill" href="#visit">Visit or order</a>
+        </div>
+      </div>
+      <div class="h-pick" id="hPick"></div>
     </div>
-    <div class="floater" data-depth="0.6" style="left:12%;top:20%"><span class="fl-p"><img src="img/bonbon-caramel.webp" alt=""></span></div>
-    <div class="floater" data-depth="1.1" style="right:13%;top:17%;width:clamp(48px,6.5vw,100px)"><span class="fl-p"><img src="img/bonbon-coconut.webp" alt=""></span></div>
-    <div class="floater" data-depth="0.9" style="right:15%;bottom:20%"><span class="fl-p"><img src="img/bonbon-hazelnut.webp" alt=""></span></div>
-    <div class="floater" data-depth="1.4" style="left:16%;bottom:16%;width:clamp(44px,6vw,92px)"><span class="fl-p"><img src="img/bonbon-coffee.webp" alt=""></span></div>
-    <div class="cta">
-      <a class="pill fill" href="#today">Today's menu</a>
-      <a class="pill" href="#visit">Visit or order</a>
+    <div class="room-card">
+      <!--MARK-->
+      <h2 id="roomTitle">Not just a place to eat. A place to slow down.</h2>
+      <p>In a city that never stops, we built a room where time loosens, so you can simply be present.</p>
+      <p class="room-note">Our room, as designed</p>
     </div>
   </section>
 
@@ -65,17 +74,6 @@
         <div><strong data-count-of="bomboloni" data-count="7">7</strong>Bomboloni</div><div><strong data-count-of="cookies" data-count="7">7</strong>Cookies</div><div><strong data-count-of="fruit" data-count="9">9</strong>Illusory fruits</div>
         <div><strong data-count-of="gelato" data-count="23">23</strong>Gelato &amp; sorbets</div><div><strong data-count-of="chocolates" data-count="7">7</strong>Chocolates</div>
       </div>
-    </div>
-  </section>
-
-  <!-- THE ROOM: the shop's design and the promise from the portfolio -->
-  <section class="room" id="room" aria-labelledby="roomTitle">
-    <div class="room-pic"><img src="img/room.webp" alt="The SEREN room: cream walls, soft lamps, a long blue bench and small round tables" loading="lazy" width="1400" height="773"></div>
-    <div class="room-card">
-      <!--MARK-->
-      <h2 id="roomTitle">Not just a place to eat. A place to slow down.</h2>
-      <p>In a city that never stops, we built a room where time loosens, so you can simply be present.</p>
-      <p class="room-note">Our room, as designed</p>
     </div>
   </section>
 
@@ -200,7 +198,7 @@
 
   <!-- VISIT -->
   <section class="slab visit" id="visit" aria-labelledby="visitTitle">
-    <div class="visit-pic"><img src="img/boxes.webp" alt="SEREN boxes and bags in powder blue with white dessert drawings" loading="lazy" width="1400" height="788"></div>
+    <div class="visit-pic"><img src="img/boxes.webp" srcset="img/boxes.webp 1600w, img/boxes-2x.webp 2880w" sizes="100vw" alt="SEREN boxes and bags in powder blue with white dessert drawings" loading="lazy" width="1400" height="788"></div>
     <div class="wrap">
       <span class="hand">In store &amp; online</span>
       <h2 class="display" id="visitTitle">Come hungry</h2>

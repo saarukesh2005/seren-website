@@ -30,43 +30,40 @@
     document.addEventListener("seren:drawer", (e) => (e.detail.open ? lenis.stop() : lenis.start()));
   }
 
-  /* ---------- hero ---------- */
+  /* ---------- hero: the arch lights up, then scrolling walks through it into the room ---------- */
   function heroIntro() {
-    const letters = gsap.utils.toArray(".hero-word span");
+    const letters = gsap.utils.toArray(".hero-word > *");
+    const neon = gsap.utils.toArray(".h-neon i");
+    hero.classList.add("walk");
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    // the doors close, the S unrolls, the arc sweeps round it, the dot drops in, the letters rise
-    tl.from(".hero .half.l", { xPercent: -105, duration: 1.1 })
-      .from(".hero .half.r", { xPercent: 105, duration: 1.1 }, "<")
-      .fromTo(".hero-mark .m-s", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power2.inOut", clearProps: "clipPath" }, "-=0.5")
-      .from(".hero-mark .m-arc", { rotate: -120, opacity: 0, svgOrigin: "160 180", duration: 1.3, ease: "power3.out" }, "-=0.75")
-      .from(".hero-mark .m-dot", { y: -140, opacity: 0, duration: 0.9, ease: "bounce.out" }, "-=0.85")
-      .from(letters, { yPercent: 60, opacity: 0, duration: 1.1, stagger: 0.08 }, "-=0.75")
-      .from(".hero .tag, .hero .cta", { autoAlpha: 0, y: 16, duration: 0.8, stagger: 0.08 }, "-=0.8")
-      .from(".hero .floater img", { scale: 0, duration: 0.9, stagger: 0.08, ease: "back.out(2)" }, "-=1");
+    // the sign flickers on, line by line, the letters rise behind it and the table is set
+    neon.forEach((line, i) => tl.fromTo(line, { opacity: 0 }, { keyframes: { opacity: [0, 0.8, 0.15, 1] }, duration: 0.55, ease: "none" }, 0.1 + i * 0.16));
+    tl.from(".h-room", { opacity: 0, duration: 0.9, ease: "power2.out" }, 0.2)
+      .from(letters, { yPercent: 45, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.3)
+      .from(".h-table", { y: 160, opacity: 0, duration: 1 }, 0.45)
+      .from(".h-copy > *, .h-pick button", { y: 18, opacity: 0, duration: 0.8, stagger: 0.05, clearProps: "transform,opacity" }, 0.9);
 
-    // Scroll away: the doors part and the word opens with them.
-    // Each floater has three layers so the three motions never fight:
-    // .floater = scroll, .fl-p = pointer, img = idle bob + intro.
-    const out = gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
     const left = Number(document.querySelector(".hero-word").dataset.left || 2); // SE|REN in English, செ|ரென் in Tamil
-    out.to(letters.slice(0, left), { xPercent: -14, ease: "none" }, 0)
-      .to(letters.slice(left), { xPercent: 14, ease: "none" }, 0)
-      .fromTo(".hero .half.l", { xPercent: 0 }, { xPercent: -30, ease: "none", immediateRender: false }, 0)
-      .fromTo(".hero .half.r", { xPercent: 0 }, { xPercent: 30, ease: "none", immediateRender: false }, 0)
-      .to(".hero .floater", { y: (i) => -120 - i * 60, rotate: (i) => (i % 2 ? 30 : -30), ease: "none" }, 0);
+    const nearNav = (st) => { nav.classList.toggle("solid", st.progress > 0.5); hero.dataset.p = st.progress.toFixed(2); };
+    const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: hero, start: "top top", end: "+=140%", pin: true, scrub: 0.5, onUpdate: nearNav, onLeaveBack: nearNav } });
+    walk.to(hero, { "--k": 1, duration: 0.6, ease: "power1.in" }, 0)
+      .to(".h-neon", { scale: 1.6, opacity: 0, duration: 0.32, transformOrigin: "50% 70%" }, 0)
+      .to(".h-room .sharp", { opacity: 1, duration: 0.4 }, 0.16)
+      .fromTo(letters.slice(0, left), { xPercent: 0, opacity: 1 }, { xPercent: -70, opacity: 0, duration: 0.36, immediateRender: false }, 0)
+      .fromTo(letters.slice(left), { xPercent: 0, opacity: 1 }, { xPercent: 70, opacity: 0, duration: 0.36, immediateRender: false }, 0)
+      .to(".h-copy, .h-pick", { autoAlpha: 0, y: 30, duration: 0.16 }, 0)
+      .to(".h-table", { yPercent: 130, duration: 0.45, ease: "power1.in" }, 0.04)
+      .to(".h-dish", { scale: 1.5, yPercent: 60, transformOrigin: "50% 100%", duration: 0.4, ease: "power1.in" }, 0.04)
+      .to(".h-dish", { autoAlpha: 0, duration: 0.12 }, 0.32)
+      .fromTo(".room-card", { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: "power2.out" }, 0.56)
+      .to({}, { duration: 0.16 });
 
-    const floaters = gsap.utils.toArray(".hero .floater").map((el) => {
-      const inner = el.querySelector(".fl-p");
-      return { d: Number(el.dataset.depth || 1), x: gsap.quickTo(inner, "x", { duration: 0.9, ease: "power3" }), y: gsap.quickTo(inner, "y", { duration: 0.9, ease: "power3" }) };
-    });
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-      floaters.forEach((f) => { f.x(nx * 60 * f.d); f.y(ny * 50 * f.d); });
-    });
-    gsap.utils.toArray(".hero .floater img").forEach((im, i) =>
-      gsap.to(im, { rotate: i % 2 ? 10 : -10, y: -10, yoyo: true, repeat: -1, duration: 2.4 + i * 0.3, ease: "sine.inOut", delay: 1.6 + i * 0.2 }));
-
+    // the wall, the word and the dessert sit at different depths under the pointer
+    if (window.matchMedia("(pointer: fine)").matches) {
+      const to = (el, amount) => ({ amount, x: gsap.quickTo(el, "x", { duration: 0.9, ease: "power3" }) });
+      const layers = [to(".hero-word", -22), to(".h-table", 16), to(".h-dish", 26)];
+      hero.addEventListener("pointermove", (e) => { const nx = e.clientX / window.innerWidth - 0.5; layers.forEach((l) => l.x(nx * l.amount)); });
+    }
     wobble(letters);
   }
 
@@ -296,14 +293,11 @@
     wobble(letters);
   }
 
-  /* ---------- the room: the camera drifts back, the card settles ---------- */
-  function room() {
-    gsap.fromTo(".room-pic img", { scale: 1.18, yPercent: -4 }, { scale: 1.02, yPercent: 4, ease: "none", scrollTrigger: { trigger: "#room", start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.from(".room-card", { y: 60, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#room", start: "top 45%" } });
+  function visit() {
     gsap.from(".visit-pic img", { scale: 1.15, ease: "none", scrollTrigger: { trigger: ".visit-pic", start: "top bottom", end: "bottom 40%", scrub: true } });
   }
 
-  heroIntro(); room(); headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); footer();
+  heroIntro(); headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); visit(); footer();
 
   // Re-measure trigger points once images have loaded and changed the page height.
   let refreshTimer;

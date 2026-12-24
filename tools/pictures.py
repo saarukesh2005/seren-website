@@ -1,7 +1,7 @@
 """Turn the cut-out product pictures into the website's pictures (src/img).
 
 Usage: python3 tools/pictures.py <picture-sources folder>
-Needs Pillow. The folder (SEREN project files, website/picture-sources) holds:
+Needs Pillow. The folder (SEREN project files, website/picture-sources) holds, already enlarged 4x (how/up.py):
   cutouts/  <name>.png  desserts cut out of the portfolio, transparent around the food
   cups/     <name>.png  gelato flavours in the portfolio's SEREN cup, transparent
   scenes/   room.png, boxes.png  the shop and the packaging, from the portfolio
@@ -13,7 +13,8 @@ import glob, os, sys
 from PIL import Image, ImageDraw, ImageFilter
 
 OUT = "src/img"
-THUMB = 200
+THUMB = 280  # shown at up to 100 px, so sharp on phones and Macs with 3x screens
+BIG = 1000
 FLAT = ("fruit", "cookie", "bonbon", "bomb", "bar")  # their shadow is drawn by the page, because they move
 
 
@@ -63,15 +64,20 @@ def named(folder):
 def main(root):
     for name, im in named(f"{root}/cutouts"):
         if not name.startswith("pizza"):  # pizzas are only shown small
-            save(fit(im if name.startswith(FLAT) else stand(im), 800, 800), name)
+            save(fit(im if name.startswith(FLAT) else stand(im), BIG, BIG), name)
         thumb(im, name)
     for name, im in named(f"{root}/cups"):
-        save(fit(im, 360, 430), f"gelato-{name}")
+        save(fit(im, 560, 740), f"gelato-{name}")
         thumb(im.crop(im.getbbox()), f"gelato-{name}")
     for name, im in named(f"{root}/drawn"):
         save(fit(im.convert("RGBA"), THUMB, THUMB).convert("RGB"), f"t-{name}")
     for name, im in named(f"{root}/scenes"):
-        save(im.convert("RGB").resize((1400, round(1400 * im.height / im.width)), Image.LANCZOS), name)
+        im = im.convert("RGB")
+        wide = lambda w: im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
+        save(wide(1600), name)
+        save(wide(2880), f"{name}-2x")  # for large and high-density screens
+        if name == "room":  # out of focus, behind the arch on the opening screen
+            save(wide(1000).filter(ImageFilter.GaussianBlur(7)), "room-soft")
     for f, im in named(f"{root}/kitchen"):
         x0, y0, x1, y1 = im.getchannel("A").point(lambda a: 255 if a > 128 else 0).getbbox()
         side = min(round(max(x1 - x0, y1 - y0) * 1.08), min(im.size))
