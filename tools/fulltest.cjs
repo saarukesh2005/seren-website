@@ -53,17 +53,19 @@ async function desktop(b) {
   await p.keyboard.press("Escape");
   await wait(500);
 
-  // palette switcher changes the colours
-  await p.evaluate(() => document.querySelector(".pal-btn").click());
-  await wait(400);
-  await p.evaluate(() => document.querySelector('[data-pal="Matcha Noir"]').click());
-  await wait(300);
-  const plum = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--plum").trim());
-  check("palette switcher applies the chosen colours", plum.toLowerCase() === "#1f2b22", plum);
-  await p.evaluate(() => window.serenLenis.scrollTo(0, { immediate: true, force: true }));
-  await wait(1200);
-  await p.screenshot({ path: `${out}/t-palette.jpg`, type: "jpeg", quality: 60 });
-  await p.evaluate(() => document.querySelector('[data-pal="SEREN Original"]').click());
+  // the palette switcher is a preview tool: when it is on it must work, when it is off customers must not see it
+  if (await p.evaluate(() => window.SEREN_CONFIG.showPalettePicker)) {
+    await p.evaluate(() => document.querySelector(".pal-btn").click());
+    await wait(400);
+    await p.evaluate(() => document.querySelector('[data-pal="Matcha Noir"]').click());
+    await wait(300);
+    const plum = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--plum").trim());
+    check("palette switcher applies the chosen colours", plum.toLowerCase() === "#1f2b22", plum);
+    await p.evaluate(() => window.serenLenis.scrollTo(0, { immediate: true, force: true }));
+    await wait(1200);
+    await p.screenshot({ path: `${out}/t-palette.jpg`, type: "jpeg", quality: 60 });
+    await p.evaluate(() => document.querySelector('[data-pal="SEREN Original"]').click());
+  } else check("palette switcher is off for customers", await p.evaluate(() => !document.querySelector(".pal-btn")));
 
   // headings never break mid-word
   const split = await p.evaluate(() => [...document.querySelectorAll(".head h2 .wd")].some((w) => w.getClientRects().length > 1));

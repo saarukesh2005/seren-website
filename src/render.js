@@ -1,8 +1,9 @@
 /* Builds every product section from SEREN_MENU and runs the order box. */
 (function () {
   "use strict";
-  const MENU = window.SEREN_MENU;
   const CFG = window.SEREN_CONFIG;
+  const DAILY = window.SEREN_DAILY;
+  const MENU = CFG.hideUnpriced && !CFG.api ? onPriceList(window.SEREN_MENU) : window.SEREN_MENU;
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const img = (name) => (name ? `img/${name}.webp` : "");
@@ -10,6 +11,22 @@
   const MAX_QTY = 99;
   const CAT = new Map((window.SEREN_CATALOG || []).map((c) => [c.id, c]));
   const money = (paise) => `₹${(paise / 100).toLocaleString("en-IN", { minimumFractionDigits: paise % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+
+  // The menu without the products SEREN has no current price for. The catalog itself keeps them, so ids stay stable.
+  function onPriceList(menu) {
+    const priced = (list) => list.filter((p) => DAILY.priceOf(p.id) !== null);
+    const flavours = (kind) => menu.gelato[kind].filter(([name]) => DAILY.priceOf(window.serenGelatoId(kind, name)) !== null);
+    return {
+      ...menu,
+      bomboloni: priced(menu.bomboloni), cookies: priced(menu.cookies), fruit: priced(menu.fruit),
+      entremets: priced(menu.entremets), pastry: priced(menu.pastry), focaccia: priced(menu.focaccia),
+      gelato: { signature: flavours("signature"), classic: flavours("classic"), sorbet: flavours("sorbet") },
+      chocolates: { truffles: priced(menu.chocolates.truffles), bonbons: priced(menu.chocolates.bonbons) },
+      kitchen: menu.kitchen
+        .map((g) => ({ ...g, items: g.items.filter((it) => DAILY.kitchenPrice(it.name) !== null) }))
+        .filter((g) => g.items.length),
+    };
+  }
 
   /* ---------- order box state (immutable updates) ---------- */
   // A bag line is one product with one set of choices: the same cake with "Large" and with "Small" are two lines.
@@ -112,8 +129,30 @@
   const addBtn = (id) => {
     const item = CAT.get(id);
     if (!item) throw new Error(`Product ${id} is missing from the catalog`);
-    return `<button class="add" type="button" data-add='${esc(JSON.stringify({ id: item.id, name: item.name, img: item.img, photo: item.photo || null }))}'>+ Add to box</button>`;
+    return `<span class="addw">${availTag(id)}<button class="add" type="button" data-add='${esc(JSON.stringify({ id: item.id, name: item.name, img: item.img, photo: item.photo || null }))}'>+ Add to box</button></span>`;
   };
+
+  // "On today's menu" / "Back on Thursday" above the Add button, from the weekly plan in daily.js.
+  // Items the price list doesn't have, and chocolates and slabs (not part of the daily plan), get no label.
+  const NO_DAY_LABEL = new Set(["chocolates", "focaccia"]);
+  function availText(id) {
+    const w = DAILY.when(id, DAILY.dayIndex());
+    if (w) return w.today ? "On today's menu" : `Back on ${DAILY.DAY_NAMES[w.next]}`;
+    return DAILY.priceOf(id) !== null && !NO_DAY_LABEL.has(CAT.get(id).category) ? "Resting this week" : "";
+  }
+  function availTag(id) {
+    const text = availText(id);
+    return text ? `<span class="avail${text === "On today's menu" ? " on" : ""}" data-avail="${esc(id)}">${esc(text)}</span>` : "";
+  }
+  function refreshDays() {
+    document.querySelectorAll("[data-avail]").forEach((el) => {
+      const text = availText(el.dataset.avail);
+      el.textContent = text;
+      el.classList.toggle("on", text === "On today's menu");
+    });
+  }
+  // The printed menu price in paise, only while the order system (which has its own prices) isn't answering.
+  const listPrice = (id) => { const r = window.SEREN_SHOP ? null : DAILY.priceOf(id); return r === null ? null : r * 100; };
 
   /* ---------- sections ---------- */
   function marquee() {
@@ -220,7 +259,7 @@
       <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph"><img src="${img(s.img)}" alt="${esc(s.name)} focaccia slab" loading="lazy"></div>
       <div class="body"><h3>${mark(s.veg)}${esc(s.name)}</h3><p>${esc(s.desc)}</p>${addBtn(s.id)}</div></article>`).join("");
     $("#kmenu").innerHTML = MENU.kitchen.map((g) => `
-      <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${mark(it.veg)}<span>${esc(it.name)}</span></li>`).join("")}</ul></div>`).join("");
+      <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${mark(it.veg)}<span>${esc(it.name)}</span>${DAILY.kitchenPrice(it.name) === null ? "" : `<b class="kp">${esc(money(DAILY.kitchenPrice(it.name) * 100))}</b>`}</li>`).join("")}</ul></div>`).join("");
     peekImages();
   }
 
@@ -236,6 +275,18 @@
       const y = Math.min(Math.max(e.clientY, h / 2 + 8), window.innerHeight - h / 2 - 8);
       peek.style.left = `${x}px`; peek.style.top = `${y}px`;
     }, { passive: true });
+  }
+
+  // "6 Bomboloni, 6 Cookies..." in the intro always matches what the page shows
+  function counts() {
+    const n = {
+      bomboloni: MENU.bomboloni.length, cookies: MENU.cookies.length, fruit: MENU.fruit.length,
+      gelato: Object.values(MENU.gelato).flat().length, chocolates: MENU.chocolates.bonbons.length + MENU.chocolates.truffles.length,
+    };
+    document.querySelectorAll("[data-count-of]").forEach((el) => {
+      el.dataset.count = String(n[el.dataset.countOf]);
+      el.textContent = el.dataset.count;
+    });
   }
 
   function visit() {
@@ -292,7 +343,7 @@
         const label = esc(b.closest("[data-pid]")?.querySelector("h3")?.textContent || "");
         st.innerHTML = `<button type="button" data-q="${esc(key)}" data-d="-1" aria-label="One fewer ${label}">−</button><b aria-live="polite">${esc(Number(step.qty) | 0)}</b><button type="button" data-q="${esc(key)}" data-d="1" aria-label="One more ${label}" ${step.qty >= MAX_QTY ? "disabled" : ""}>+</button>`;
       } else if (st) st.remove();
-      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : "+ Add to box";
+      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : listPrice(id) !== null ? `+ Add · ${money(listPrice(id))}` : "+ Add to box";
     });
     document.dispatchEvent(new CustomEvent("seren:box"));
   }
@@ -339,7 +390,7 @@
   }
   function linePrice(i) {
     const p = window.SEREN_SHOP && window.SEREN_SHOP.prices[i.id];
-    if (!p) return "";
+    if (!p) return listPrice(i.id) === null ? "" : `<small>${esc(money(listPrice(i.id) * i.qty))}</small>`;
     const unit = unitPrice(i);
     return `<small>${p.available && unit !== null ? `${esc(money(unit * i.qty))}${p.unit ? ` · ${esc(p.unit)}` : ""}` : "Not available right now"}</small>`;
   }
@@ -524,8 +575,8 @@
   showFssai();
 
   // the online-ordering scripts (checkout.js, products.js) use these
-  window.SEREN_BOX = { items: () => Object.values(box), clear: () => saveBox({}), rerender: renderBox, addBtn, updateItem, photoUrl, unitPrice, lineText, groupsOf };
+  window.SEREN_BOX = { items: () => Object.values(box), clear: () => saveBox({}), rerender: renderBox, refreshDays, addBtn, updateItem, photoUrl, unitPrice, lineText, groupsOf };
 
-  drips(); marquee(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato("signature"); chocolates(); kitchen(); visit();
+  drips(); marquee(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato("signature"); chocolates(); kitchen(); counts(); visit();
   wire(); renderBox();
 })();

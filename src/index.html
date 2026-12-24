@@ -18,7 +18,7 @@
   <div class="wrap">
     <a class="logo" href="#top" aria-label="SEREN home"><span>S</span><span>E</span><span>R</span><span>E</span><span>N</span></a>
     <div class="links">
-      <a href="#bomboloni">Bomboloni</a><a href="#cookies">Cookies</a><a href="#illusory-fruit">Illusory fruit</a>
+      <a href="#today">Today</a><a href="#bomboloni">Bomboloni</a><a href="#cookies">Cookies</a><a href="#illusory-fruit">Illusory fruit</a>
       <a href="#entremets">Entremets</a><a href="#gelato">Gelato</a><a href="#chocolates">Chocolates</a><a href="#kitchen">Kitchen</a>
     </div>
     <button class="box-btn" id="boxBtn" type="button" aria-haspopup="dialog">Your box <b id="boxCount">0</b></button>
@@ -41,12 +41,25 @@
     <div class="floater" data-depth="0.9" style="right:20%;bottom:20%"><span class="fl-p"><img src="img/bonbon-hazelnut.webp" alt=""></span></div>
     <div class="floater" data-depth="1.4" style="left:26%;bottom:16%;width:clamp(50px,7vw,104px)"><span class="fl-p"><img src="img/bonbon-coffee.webp" alt=""></span></div>
     <div class="cta">
-      <a class="pill fill" href="#bomboloni">See the menu</a>
+      <a class="pill fill" href="#today">Today's menu</a>
       <a class="pill light" href="#visit">Visit or order</a>
     </div>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+  <!-- TODAY: the menu that changes every day (src/daily.js). The shop's NFC tags and QR codes open #today -->
+  <section class="slab today" id="today" aria-labelledby="todayTitle">
+    <div class="wrap">
+      <div class="today-head">
+        <div><span class="hand" id="todayTheme"></span><h2 class="display" id="todayTitle" aria-live="polite">Today's menu</h2></div>
+        <p id="todayPick"></p>
+      </div>
+      <div class="td-days" id="todayDays" role="group" aria-label="Choose a day"></div>
+      <div class="td-list" id="todayList"></div>
+      <p class="td-foot">Prices include GST. Made in small batches, so an item can finish before closing.</p>
+    </div>
+  </section>
 
   <!-- INTRO -->
   <section class="slab intro" aria-labelledby="introTitle">
@@ -54,8 +67,8 @@
       <span class="eyebrow" style="color:var(--caramel)">The house of SEREN</span>
       <p class="big" id="introTitle" data-words>Filled to order. Layered by hand. Fruit that <span class="gold">isn't</span> fruit. Gelato churned every <span class="gold">morning.</span></p>
       <div class="meta">
-        <div><strong data-count="7">7</strong>Bomboloni</div><div><strong data-count="7">7</strong>Cookies</div><div><strong data-count="9">9</strong>Illusory fruits</div>
-        <div><strong data-count="23">23</strong>Gelato &amp; sorbets</div><div><strong data-count="7">7</strong>Chocolates</div>
+        <div><strong data-count-of="bomboloni" data-count="7">7</strong>Bomboloni</div><div><strong data-count-of="cookies" data-count="7">7</strong>Cookies</div><div><strong data-count-of="fruit" data-count="9">9</strong>Illusory fruits</div>
+        <div><strong data-count-of="gelato" data-count="23">23</strong>Gelato &amp; sorbets</div><div><strong data-count-of="chocolates" data-count="7">7</strong>Chocolates</div>
       </div>
     </div>
   </section>
@@ -65,7 +78,7 @@
     <div class="pin" id="bombPin">
       <div class="wrap head">
         <div><span class="hand" style="color:var(--caramel)">Italian doughnuts, piped full</span><h2 class="display" id="bombTitle">Bomboloni</h2></div>
-        <p>Brioche dough proofed slowly, fried golden, rolled in sugar and filled the moment you order. Seven fillings, one rule: it should run.</p>
+        <p>Brioche dough proofed slowly, fried golden, rolled in sugar and filled the moment you order. One rule: it should run.</p>
       </div>
       <div class="rail" id="bombRail"></div>
     </div>
@@ -122,8 +135,8 @@
   <section class="slab pastry" id="pastry" aria-labelledby="pastryTitle">
     <div class="wrap">
       <div class="head">
-        <div><span class="hand" style="color:var(--caramel-deep)">Choux, tarts &amp; tiramisù</span><h2 class="display" id="pastryTitle">The pastry case</h2></div>
-        <p>Craquelin-topped choux, tarts with crisp shells and a tiramisù that's mostly mascarpone. Hover the choux to cut one open.</p>
+        <div><span class="hand" style="color:var(--caramel-deep)">Choux au craquelin</span><h2 class="display" id="pastryTitle">The pastry case</h2></div>
+        <p>Light choux puffs under a crisp craquelin top, filled with praline or matcha cream. Hover to cut one open.</p>
       </div>
       <div class="pastry-grid" id="pastryGrid"></div>
     </div>
@@ -173,6 +186,7 @@
       </div>
       <div class="slabs" id="slabs"></div>
       <div class="kmenu" id="kmenu"></div>
+      <p class="kitchen-note">Not every dish is on every day. <a href="#today">See today's menu</a></p>
     </div>
   </section>
 

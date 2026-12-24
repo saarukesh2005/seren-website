@@ -27,6 +27,14 @@ git add -A && git commit -m "chore: update menu" && git push
 
 GitHub Pages redeploys automatically after each push.
 
+## Today's menu (changes every day)
+
+The "Today's menu" section shows the items for India's current day and moves on by itself at midnight. No daily work is needed.
+The shop's NFC tags and QR codes should open `<site address>/#today`.
+
+- Items, days, prices and the theme of each day are in `src/daily.js`. Change them there, run `node tools/dailytest.mjs`, rebuild and push.
+- Products with no price in `src/daily.js` stay off the page while `SEREN_CONFIG.hideUnpriced` is `true` and online ordering is off.
+
 ## SEREN Counter (Windows billing program)
 
 `desktop/` is the shop-counter program (Electron). GitHub builds `SEREN-Counter-Setup-<version>.exe` on every change and puts it
