@@ -104,8 +104,8 @@ html[lang="ta"] .gm-do .pill{font-size:13.5px}
 .ch-p{position:absolute;left:0;top:0;width:12.5%;height:12.5%;z-index:var(--y);transition:transform .28s cubic-bezier(.3,.8,.3,1)}
 .ch-flip .ch-p{z-index:calc(7 - var(--y))}
 .ch-p b{position:absolute;inset:0}
-.ch-p b::before{content:"";position:absolute;left:4%;right:0;top:50%;height:42%;border-radius:50%;background:radial-gradient(closest-side,rgba(36,40,50,.5),transparent)}
-.ch-p img{position:absolute;left:-13%;width:126%;bottom:-2%;height:auto;transition:transform .2s}
+.ch-p b::before{content:"";position:absolute;left:4%;right:0;top:50%;height:42%;border-radius:50%;translate:3% 0;background:radial-gradient(closest-side,rgba(36,40,50,.5),transparent)}
+.ch-p img{position:absolute;left:-14%;width:128%;max-width:none;bottom:-2%;height:auto;transition:transform .2s}
 .ch-p.up{z-index:9}
 .ch-p.up img{animation:ch-hop .28s}
 @keyframes ch-hop{40%{transform:translateY(-14%)}}
