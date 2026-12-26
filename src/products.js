@@ -21,7 +21,12 @@
       if (h) h.lastChild.textContent = p.name; // keeps the veg / non-veg mark in front
       if (d && p.description) d.textContent = p.description;
       const pic = card.querySelector("img:not(.alt)");
-      if (pic && p.photo) pic.src = BOX.photoUrl(p.photo);
+      if (pic && p.photo) {
+        pic.removeAttribute("srcset");
+        pic.src = BOX.photoUrl(p.photo);
+        card.querySelectorAll("img.alt, .look-in").forEach((x) => x.remove()); // the drawing of the inside belongs to the old picture
+        card.querySelectorAll(".opens").forEach((x) => x.classList.remove("opens", "cut"));
+      }
     }
     if (tab) {
       const title = tab.querySelector("b") || tab.firstChild;

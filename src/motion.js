@@ -203,7 +203,7 @@
       const trigger = { trigger: c, start: "top 92%" };
       const from = i % 2 ? 1 : -1;
       gsap.from(c.querySelector(".disc"), { x: from * 260, opacity: 0, duration: 1.5, ease: "power3.out", delay: (i % 4) * 0.09, scrollTrigger: trigger });
-      gsap.from(c.querySelector(".disc img"), { rotate: from * 300, duration: 1.7, ease: "power3.out", delay: (i % 4) * 0.09, scrollTrigger: trigger });
+      gsap.from(c.querySelector(".disc img:not(.alt)"), { rotate: from * 300, duration: 1.7, ease: "power3.out", delay: (i % 4) * 0.09, scrollTrigger: trigger });
       gsap.from(c.querySelectorAll("h3, p, .addw"), { y: 24, opacity: 0, stagger: 0.07, duration: 0.7, ease: "expo.out", delay: 0.35 + (i % 4) * 0.09, scrollTrigger: trigger });
     });
   }

@@ -58,4 +58,3 @@ html[lang="ta"] .td-days button{font-size:13px}
 .scoop .drop.bar{width:170px;height:170px}
 .scoop .drop.bar img{width:100%;height:100%;object-fit:contain}
 @media (max-width:600px){.scoops{gap:30px 14px}.scoops .scoop{flex-basis:calc(50% - 14px)}}
-@media (hover:none){.pcard .ph .peek{display:none}}

@@ -52,14 +52,14 @@ window.SEREN_MENU = {
     { id: "ent-hazelnut", name: "Hazelnut Symphony", kicker: "Hazelnut chocolate entremet", img: "ent-hazelnut",
       layers: [["Chocolate mirror glaze", "#3a1c16"], ["Hazelnut mousse", "#b88a5e"], ["Milk chocolate crémeux", "#7a4a2c"], ["Hazelnut praline crunch", "#c69c62"], ["Vanilla sponge", "#e9cf98"]] },
     { id: "ent-whitebiscoff", name: "Toasted White Chocolate", kicker: "White chocolate and spiced Biscoff", img: "ent-whitebiscoff",
-      layers: [["Dark chocolate glaze", "#2b1712"], ["Chocolate mousse", "#8a5a3c"], ["Biscuit ganache", "#c48a4f"], ["Chocolate sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
+      layers: [["White chocolate glaze", "#efe2c8"], ["White chocolate mousse", "#f8eed9"], ["Biscoff ganache", "#bd7634"], ["Biscoff crunch", "#a5652e"], ["Vanilla sponge", "#e9cf98"]] },
     { id: "ent-honore", name: "Honoré", kicker: "Handcrafted over 48 hours", img: "ent-honore",
       layers: [["Hand-piped petals", "#f1e9d8"], ["Silky mousse", "#b58672"], ["Soft centre", "#d3a05c"], ["Nutty crunch", "#7d5430"]] },
   ],
 
   pastry: [
-    { id: "choux-almond", name: "Almond Praline Choux", desc: "Charcoal craquelin, almond praline heart, vanilla cream.", img: "choux-almond", hover: "choux-almond-x" },
-    { id: "choux-matcha", name: "Matcha Choux", desc: "Matcha craquelin, matcha cream, white chocolate ganache.", img: "choux-matcha", hover: "choux-matcha-x" },
+    { id: "choux-almond", name: "Almond Praline Choux", desc: "Charcoal craquelin, almond praline heart, vanilla cream.", img: "choux-almond" },
+    { id: "choux-matcha", name: "Matcha Choux", desc: "Matcha craquelin, matcha cream, white chocolate ganache.", img: "choux-matcha" },
     { id: "croissant-butter", name: "Butter Croissant", desc: "Flaky, buttery layers, baked golden.", img: "croissant-butter" },
     { id: "croissant-almond", name: "Almond Croissant", desc: "Topped with flaked almonds and a dusting of sugar.", img: "croissant-almond" },
     { id: "croissant-chocolat", name: "Pain au Chocolat", desc: "Crisp laminated dough wrapped around dark chocolate.", img: "croissant-chocolat" },
@@ -169,3 +169,7 @@ window.SEREN_MENU = {
     ]},
   ],
 };
+
+/* The desserts that can be looked into: picture -> its cut-open picture (img/<name>.webp), used by inside.js.
+   Only cross-sections from SEREN's own PDFs belong here: the owner does not want drawn ones (27 Dec). */
+window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-almond-x", "choux-matcha": "choux-matcha-x" };

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vmx715vqcdhmgqBDaMTHMMVxe9jS5oXD90uSPmeHmvc=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BTPdCFpDuA8dNbEums/t6/g4As/7+T84hlEOFShjS4g=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -185,9 +185,7 @@ a{color:inherit}
 .pcard:nth-child(-n+2) .ph{aspect-ratio:16/11}
 .pcard .ph{background:radial-gradient(ellipse at 50% 42%,#fffaf0,var(--card) 78%)}
 .pcard .ph img{position:absolute;inset:6% 7%;width:86%;height:88%;object-fit:contain;transition:scale .9s var(--ease),opacity .5s}
-.pcard .ph img.alt{opacity:0}
-.pcard:hover .ph img.alt{opacity:1}.pcard:hover .ph img:not(:only-of-type):not(.alt){opacity:0}.pcard:hover .ph img{scale:1.06}
-.pcard .ph .peek{position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--butter);font-family:var(--hand);font-size:20px;padding:2px 12px;border-radius:999px}
+.pcard:hover .ph img{scale:1.06}
 .pcard .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pcard h3{font-family:var(--name);font-weight:600;font-size:30px;margin:0;line-height:1}
 .pcard p{margin:0;font-size:15px;color:var(--muted-dark)}
@@ -387,7 +385,6 @@ html[lang="ta"] .td-days button{font-size:13px}
 .scoop .drop.bar{width:170px;height:170px}
 .scoop .drop.bar img{width:100%;height:100%;object-fit:contain}
 @media (max-width:600px){.scoops{gap:30px 14px}.scoops .scoop{flex-basis:calc(50% - 14px)}}
-@media (hover:none){.pcard .ph .peek{display:none}}
 
 /* SEREN — extra motion pieces: cursor, scroll progress, drips, fruit slice, fly-to-box, colour switcher. */
 
@@ -745,7 +742,6 @@ html[lang="ta"] .room-card .room-note{letter-spacing:.02em}
 .pastry .pcard{background:var(--white);border-radius:14px;padding:14px 14px 20px}
 .pcard .ph{border-radius:10px;background:var(--card)}
 .pcard .row,.pcard p{padding-inline:6px}
-.pcard .ph .peek{font:400 13px/1.6 var(--body);background:var(--plum);color:var(--white)}
 .slab-card{background:var(--white);border-radius:14px;box-shadow:none}
 .slab-card .ph{background:var(--card)}
 .slab-card h3{align-items:baseline}
@@ -1139,6 +1135,44 @@ html[lang="ta"] .menu-page .td-pic{flex-basis:64px;width:64px;height:64px}
 .also .addw>:not(.add,.step){display:none}
 @media (max-height:820px){.drawer:has(#boxList li:nth-child(2)) #boxAlso{display:none}}
 
+/* "See inside": the whole dessert and its cross-section share one place (inside.js) */
+.opens{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opens img{transition:opacity .45s}
+.opens img.alt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+.opens.cut>img.alt{opacity:1!important}
+.opens.cut>img:not(.alt){opacity:0!important}
+.look-in{position:absolute;z-index:2;left:50%;bottom:0;translate:-50% 0;white-space:nowrap;border:0;border-radius:999px;padding:7px 14px;font:600 13px/1.4 var(--body);background:rgba(36,51,59,.86);color:#fff;cursor:pointer}
+.look-in::before{content:"";position:absolute;inset:-8px -4px}
+.look-in:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cookie .opens img.alt{object-position:50% 88%}
+.cookie .opens .look-in,.bonbon .opens .look-in{bottom:-6px}
+.pcard .opens .look-in{bottom:12px}
+.pcard .opens img.alt{inset:6% 7%;width:86%;height:88%}
+.fruit-view .opens img.alt{inset:15%;width:70%;height:70%}
+.fruit-view .opens .look-in{bottom:3%}
+.truffle .opens img.alt{aspect-ratio:auto}
+.ent-pic.opens{width:min(100%,400px);margin:0 auto 14px}
+.ent-pic.opens img{margin-bottom:0}
+.ent-pic.opens img.alt{max-height:none}
+.ent-pic.opens .look-in{bottom:-4px}
+@media (max-width:760px){.look-in{font-size:12px;padding:6px 11px}.pcard .opens .look-in{bottom:4px;font-size:11px;padding:3px 9px}}
+
+.td-look{all:unset;flex:none;position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.td-look .td-pic{display:block}
+.td-look:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:14px}
+/* a small sign on the corner: a dessert, half of it cut open */
+.td-look i{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,#fff 50%);box-shadow:0 0 0 2px var(--cream);box-sizing:border-box}
+
+.look{border:0;padding:0;background:none;width:min(440px,calc(100vw - 32px));max-width:none;color:var(--ink)}
+.look::backdrop{background:rgba(24,34,40,.62)}
+.look-card{position:relative;background:var(--cream);border-radius:22px;padding:22px 22px 24px;text-align:center}
+.look-pic{height:min(340px,48svh);margin-bottom:18px}
+.look-pic img{width:100%;height:100%;object-fit:contain}
+.look h2{font-family:var(--name);font-weight:600;font-size:24px;line-height:1.25;margin:0 0 6px}
+.look p{margin:0;font-size:15px;line-height:1.5;color:var(--muted-dark)}
+.look-close{position:absolute;z-index:3;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;font:400 28px/1 var(--body);color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.opens img{transition:none}}
+
 </style>
 
 </head>
@@ -1453,14 +1487,14 @@ window.SEREN_MENU = {
     { id: "ent-hazelnut", name: "Hazelnut Symphony", kicker: "Hazelnut chocolate entremet", img: "ent-hazelnut",
       layers: [["Chocolate mirror glaze", "#3a1c16"], ["Hazelnut mousse", "#b88a5e"], ["Milk chocolate crémeux", "#7a4a2c"], ["Hazelnut praline crunch", "#c69c62"], ["Vanilla sponge", "#e9cf98"]] },
     { id: "ent-whitebiscoff", name: "Toasted White Chocolate", kicker: "White chocolate and spiced Biscoff", img: "ent-whitebiscoff",
-      layers: [["Dark chocolate glaze", "#2b1712"], ["Chocolate mousse", "#8a5a3c"], ["Biscuit ganache", "#c48a4f"], ["Chocolate sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
+      layers: [["White chocolate glaze", "#efe2c8"], ["White chocolate mousse", "#f8eed9"], ["Biscoff ganache", "#bd7634"], ["Biscoff crunch", "#a5652e"], ["Vanilla sponge", "#e9cf98"]] },
     { id: "ent-honore", name: "Honoré", kicker: "Handcrafted over 48 hours", img: "ent-honore",
       layers: [["Hand-piped petals", "#f1e9d8"], ["Silky mousse", "#b58672"], ["Soft centre", "#d3a05c"], ["Nutty crunch", "#7d5430"]] },
   ],
 
   pastry: [
-    { id: "choux-almond", name: "Almond Praline Choux", desc: "Charcoal craquelin, almond praline heart, vanilla cream.", img: "choux-almond", hover: "choux-almond-x" },
-    { id: "choux-matcha", name: "Matcha Choux", desc: "Matcha craquelin, matcha cream, white chocolate ganache.", img: "choux-matcha", hover: "choux-matcha-x" },
+    { id: "choux-almond", name: "Almond Praline Choux", desc: "Charcoal craquelin, almond praline heart, vanilla cream.", img: "choux-almond" },
+    { id: "choux-matcha", name: "Matcha Choux", desc: "Matcha craquelin, matcha cream, white chocolate ganache.", img: "choux-matcha" },
     { id: "croissant-butter", name: "Butter Croissant", desc: "Flaky, buttery layers, baked golden.", img: "croissant-butter" },
     { id: "croissant-almond", name: "Almond Croissant", desc: "Topped with flaked almonds and a dusting of sugar.", img: "croissant-almond" },
     { id: "croissant-chocolat", name: "Pain au Chocolat", desc: "Crisp laminated dough wrapped around dark chocolate.", img: "croissant-chocolat" },
@@ -1571,6 +1605,10 @@ window.SEREN_MENU = {
   ],
 };
 
+/* The desserts that can be looked into: picture -> its cut-open picture (img/<name>.webp), used by inside.js.
+   Only cross-sections from SEREN's own PDFs belong here: the owner does not want drawn ones (27 Dec). */
+window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-almond-x", "choux-matcha": "choux-matcha-x" };
+
 /* Tamil text for the customer website. Keys are the English text exactly as it appears; values are the Tamil.
    To change a translation, edit the Tamil on the right. Product names follow the menu in src/menu.js. */
 (function () {
@@ -1670,7 +1708,8 @@ window.SEREN_MENU = {
     "Build a box of anything on this page, then send it to us to order for pickup or delivery. Or just walk in: the case is full from opening.": "இந்தப் பக்கத்தில் உள்ள எதையும் பெட்டியில் சேர்த்து, பிக்கப் அல்லது டெலிவரிக்கு எங்களுக்கு அனுப்புங்கள். அல்லது நேரே வாருங்கள்: கடை திறந்ததிலிருந்தே அலமாரி நிறைந்திருக்கும்.",
     "Open your box": "உங்கள் பெட்டியைத் திறக்கவும்",
     "Bomboloni · Cookies · Entremets · Gelato · Chocolates · Kitchen": "பொம்பொலோனி · குக்கீஸ் · ஆன்ட்ரமே · ஜெலாட்டோ · சாக்லேட்டுகள் · சமையலறை",
-    "hover to cut open": "வெட்டிப் பார்க்க மேலே வையுங்கள்",
+    "See inside": "உள்ளே பாருங்கள்",
+    "See it whole": "முழுதாகப் பாருங்கள்",
     "Instagram": "இன்ஸ்டாகிராம்",
     "Address": "முகவரி",
     "Hours": "நேரம்",
@@ -2088,6 +2127,10 @@ window.SEREN_MENU = {
     "Strawberry mirror glaze": "ஸ்ட்ராபெர்ரி கண்ணாடி மெருகு",
     "Strawberry crémeux": "ஸ்ட்ராபெர்ரி க்ரெமு",
     "Strawberry gel": "ஸ்ட்ராபெர்ரி ஜெல்",
+    "White chocolate glaze": "வெள்ளை சாக்லேட் மெருகு",
+    "White chocolate mousse": "வெள்ளை சாக்லேட் மூஸ்",
+    "Biscoff ganache": "பிஸ்காஃப் கனாஷ்",
+    "Biscoff crunch": "பிஸ்காஃப் மொறுமொறுப்பு",
     "Dark chocolate glaze": "டார்க் சாக்லேட் மெருகு",
     "Chocolate mousse": "சாக்லேட் மூஸ்",
     "Biscuit ganache": "பிஸ்கட் கனாஷ்",
@@ -2464,7 +2507,8 @@ window.SEREN_MENU = {
     [/^This order was refunded \(credit note (.+)\)\.$/, (m) => `இந்த ஆர்டருக்குப் பணம் திருப்பித் தரப்பட்டது (கிரெடிட் நோட் ${m[1]}).`],
     [/^UPI QR code for (₹[\d,.]+)$/, (m) => `${m[1]}-க்கான UPI QR குறியீடு`],
     [/^(\d) stars?$/, (m) => `${m[1]} நட்சத்திரம்`],
-    [/^(.+) bombolone cut open$/, (m) => `வெட்டிய ${words[m[1]] || m[1]} பொம்பொலோனே`],
+    [/^(.+) bombolone$/, (m) => `${words[m[1]] || m[1]} பொம்பொலோனே`],
+    [/^See inside (.+)$/, (m, name) => `${name(m[1])}: உள்ளே பாருங்கள்`],
     [/^(.+) illusory fruit dessert$/, (m) => `${words[m[1]] || m[1]} மாயப் பழ இனிப்பு`],
     [/^(.+) focaccia slab$/, (m) => `${words[m[1]] || m[1]} ஃபொகாச்சா துண்டு`],
     [/^(.+) (cookie|bonbon)$/, (m) => `${words[m[1]] || m[1]} ${m[2] === "cookie" ? "குக்கீ" : "போன்போன்"}`],
@@ -2871,7 +2915,7 @@ window.SEREN_MENU = {
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* Written by tools/small_pictures.py: name: [width, height, width of the s- copy (0: none), has a t- thumbnail]. */
-window.SEREN_PICTURES = {"arancini":[1000,736,560,1],"bar-dark-caramel":[1000,855,560,1],"bar-hazelnut":[1000,808,560,1],"bar-malai":[1000,938,560,1],"bar-vanilla":[1000,968,560,1],"bar-white-raspberry":[1000,771,560,1],"bomb-cheesecake":[955,1000,535,1],"bomb-chocolate":[994,1000,557,1],"bomb-hazelnut":[1000,981,560,1],"bomb-strawberry":[877,1000,491,1],"bomb-tiramisu":[1000,979,560,1],"bomb-vanilla":[1000,997,560,1],"bonbon-almond":[1000,932,560,1],"bonbon-caramel":[1000,946,560,1],"bonbon-coconut":[1000,818,560,1],"bonbon-coffee":[1000,914,560,1],"bonbon-hazelnut":[1000,944,560,1],"cake-butter":[1000,685,560,1],"cake-hazelnut":[1000,692,560,1],"cake-marble":[1000,642,560,1],"ch-bB":[340,480,0,0],"ch-bK":[340,480,0,0],"ch-bN":[340,480,0,0],"ch-bP":[340,480,0,0],"ch-bQ":[340,480,0,0],"ch-bR":[340,480,0,0],"ch-wB":[340,480,0,0],"ch-wK":[340,480,0,0],"ch-wN":[340,480,0,0],"ch-wP":[340,480,0,0],"ch-wQ":[340,480,0,0],"ch-wR":[340,480,0,0],"choux-almond-x":[1000,914,560,1],"choux-almond":[938,1000,525,1],"choux-matcha-x":[1000,947,560,1],"choux-matcha":[965,1000,540,1],"cookie-biscoff":[992,1000,556,1],"cookie-brownie":[1000,786,560,1],"cookie-hazelnut":[1000,972,560,1],"cookie-matcha":[978,1000,548,1],"cookie-seasalt":[1000,951,560,1],"cookie-triple":[1000,968,560,1],"croissant-almond":[1000,629,560,1],"croissant-butter":[1000,619,560,1],"croissant-chocolat":[1000,827,560,1],"croissant-suisse":[1000,754,560,1],"ent-blossom":[1000,786,560,1],"ent-hazelnut":[1000,834,560,1],"ent-honore":[1000,721,560,1],"ent-tiramisu":[930,1000,521,1],"ent-whitebiscoff":[1000,639,560,1],"fleurs-chocolate":[1000,848,560,1],"fleurs-pistachio":[1000,867,560,1],"fleurs-vanilla":[1000,888,560,1],"fruit-almond":[787,1000,441,1],"fruit-banana":[1000,464,560,1],"fruit-blueberry":[904,1000,506,1],"fruit-cocoa":[1000,769,560,1],"fruit-coconut":[785,1000,440,1],"fruit-coffee":[1000,994,560,1],"fruit-mango":[1000,821,560,1],"fruit-peanut":[1000,590,560,1],"fruit-pear":[612,1000,343,1],"fruit-raspberry":[936,1000,524,1],"g-almond-praline":[360,292,0,0],"g-amarena":[360,292,0,0],"g-banoffee-pecan":[360,292,0,0],"g-chikoo":[360,292,0,0],"g-coconut":[360,292,0,0],"g-dark-chocolate":[360,292,0,0],"g-fig-almond":[360,292,0,0],"g-filter-coffee":[360,292,0,0],"g-fior-di-latte":[360,292,0,0],"g-hazelnut":[360,292,0,0],"g-jackfruit":[360,292,0,0],"g-lotus-biscoff":[360,292,0,0],"g-lychee-raspberry":[360,292,0,0],"g-malai-saffron":[360,292,0,0],"g-mango-cream-cheese":[360,292,0,0],"g-peach":[360,292,0,0],"g-pineapple":[360,292,0,0],"g-pistachio":[360,292,0,0],"g-salted-caramel":[360,292,0,0],"g-sorbet-cioccolato":[360,292,0,0],"g-sorbet-mango":[360,292,0,0],"g-sorbet-peach":[360,292,0,0],"g-sorbet-pineapple":[360,292,0,0],"g-sorbet-strawberry-mint":[360,292,0,0],"g-strawberry-cheesecake":[360,292,0,0],"g-strawberry":[360,292,0,0],"g-toasted-white":[360,292,0,0],"g-vanilla-bean":[360,292,0,0],"gelato-almond-praline":[560,734,0,1],"gelato-amarena":[560,734,0,1],"gelato-banoffee-pecan":[560,734,0,1],"gelato-chikoo":[560,734,0,1],"gelato-coconut":[560,734,0,1],"gelato-dark-chocolate":[560,734,0,1],"gelato-fig-almond":[560,734,0,1],"gelato-filter-coffee":[560,734,0,1],"gelato-fior-di-latte":[560,734,0,1],"gelato-hazelnut":[560,734,0,1],"gelato-jackfruit":[560,734,0,1],"gelato-lotus-biscoff":[560,734,0,1],"gelato-lychee-raspberry":[560,734,0,1],"gelato-malai-saffron":[560,734,0,1],"gelato-mango-cream-cheese":[560,734,0,1],"gelato-peach":[560,734,0,1],"gelato-pineapple":[560,734,0,1],"gelato-pistachio":[560,734,0,1],"gelato-salted-caramel":[560,734,0,1],"gelato-sorbet-cioccolato":[560,734,0,1],"gelato-sorbet-mango":[560,734,0,1],"gelato-sorbet-peach":[560,734,0,1],"gelato-sorbet-pineapple":[560,734,0,1],"gelato-sorbet-strawberry-mint":[560,734,0,1],"gelato-strawberry-cheesecake":[560,734,0,1],"gelato-strawberry":[560,734,0,1],"gelato-toasted-white":[560,734,0,1],"gelato-vanilla-bean":[560,734,0,1],"log-chocolat":[1000,894,560,1],"log-kaapi":[1000,879,560,1],"madeleine-chocolate":[1000,848,560,1],"madeleine-doree":[1000,866,560,1],"madeleine-pistachio":[1000,848,560,1],"onion-mousse":[1100,765,560,0],"sando-chicken":[1000,793,560,1],"sando-mushroom":[1000,792,560,1],"slab-garlic":[1000,784,560,1],"slab-paneer":[1000,789,560,1],"slab-pepper":[1000,787,560,1],"slab-veg":[1000,784,560,1],"toast-classic":[1000,723,560,1],"toast-hazelnut":[1000,747,560,1],"toast-strawberry":[1000,730,560,1],"trifle-caramel":[676,1000,379,1],"trifle-cookies":[686,1000,384,1],"trifle-hazelnut":[669,1000,375,1],"trifle-white":[668,1000,374,1],"truffle-classic":[943,1000,528,1],"truffle-praline":[950,1000,532,1]};
+window.SEREN_PICTURES = {"arancini":[1000,736,560,1],"bar-dark-caramel":[1000,855,560,1],"bar-hazelnut":[1000,808,560,1],"bar-malai":[1000,938,560,1],"bar-vanilla":[1000,968,560,1],"bar-white-raspberry":[1000,771,560,1],"bomb-cheesecake":[955,1000,535,1],"bomb-chocolate":[994,1000,557,1],"bomb-hazelnut":[1000,981,560,1],"bomb-strawberry":[877,1000,491,1],"bomb-tiramisu":[1000,979,560,1],"bomb-vanilla":[1000,997,560,1],"bonbon-almond":[1000,932,560,1],"bonbon-caramel":[1000,946,560,1],"bonbon-coconut":[1000,818,560,1],"bonbon-coffee":[1000,914,560,1],"bonbon-hazelnut":[1000,944,560,1],"cake-butter":[1000,685,560,1],"cake-hazelnut":[1000,692,560,1],"cake-marble":[1000,642,560,1],"ch-bB":[340,480,0,0],"ch-bK":[340,480,0,0],"ch-bN":[340,480,0,0],"ch-bP":[340,480,0,0],"ch-bQ":[340,480,0,0],"ch-bR":[340,480,0,0],"ch-wB":[340,480,0,0],"ch-wK":[340,480,0,0],"ch-wN":[340,480,0,0],"ch-wP":[340,480,0,0],"ch-wQ":[340,480,0,0],"ch-wR":[340,480,0,0],"choux-almond":[938,1000,525,1],"choux-almond-x":[1000,914,560,1],"choux-matcha":[965,1000,540,1],"choux-matcha-x":[1000,947,560,1],"cookie-biscoff":[992,1000,556,1],"cookie-brownie":[1000,786,560,1],"cookie-hazelnut":[1000,972,560,1],"cookie-matcha":[978,1000,548,1],"cookie-seasalt":[1000,951,560,1],"cookie-triple":[1000,968,560,1],"croissant-almond":[1000,629,560,1],"croissant-butter":[1000,619,560,1],"croissant-chocolat":[1000,827,560,1],"croissant-suisse":[1000,754,560,1],"ent-blossom":[1000,786,560,1],"ent-hazelnut":[1000,834,560,1],"ent-honore":[1000,721,560,1],"ent-honore-cut":[1000,830,560,0],"ent-tiramisu":[930,1000,521,1],"ent-whitebiscoff":[1000,639,560,1],"fleurs-chocolate":[1000,848,560,1],"fleurs-pistachio":[1000,867,560,1],"fleurs-vanilla":[1000,888,560,1],"fruit-almond":[787,1000,441,1],"fruit-banana":[1000,464,560,1],"fruit-blueberry":[904,1000,506,1],"fruit-cocoa":[1000,769,560,1],"fruit-coconut":[785,1000,440,1],"fruit-coffee":[1000,994,560,1],"fruit-mango":[1000,821,560,1],"fruit-peanut":[1000,590,560,1],"fruit-pear":[612,1000,343,1],"fruit-raspberry":[936,1000,524,1],"g-almond-praline":[360,292,0,0],"g-amarena":[360,292,0,0],"g-banoffee-pecan":[360,292,0,0],"g-chikoo":[360,292,0,0],"g-coconut":[360,292,0,0],"g-dark-chocolate":[360,292,0,0],"g-fig-almond":[360,292,0,0],"g-filter-coffee":[360,292,0,0],"g-fior-di-latte":[360,292,0,0],"g-hazelnut":[360,292,0,0],"g-jackfruit":[360,292,0,0],"g-lotus-biscoff":[360,292,0,0],"g-lychee-raspberry":[360,292,0,0],"g-malai-saffron":[360,292,0,0],"g-mango-cream-cheese":[360,292,0,0],"g-peach":[360,292,0,0],"g-pineapple":[360,292,0,0],"g-pistachio":[360,292,0,0],"g-salted-caramel":[360,292,0,0],"g-sorbet-cioccolato":[360,292,0,0],"g-sorbet-mango":[360,292,0,0],"g-sorbet-peach":[360,292,0,0],"g-sorbet-pineapple":[360,292,0,0],"g-sorbet-strawberry-mint":[360,292,0,0],"g-strawberry":[360,292,0,0],"g-strawberry-cheesecake":[360,292,0,0],"g-toasted-white":[360,292,0,0],"g-vanilla-bean":[360,292,0,0],"gelato-almond-praline":[560,734,0,1],"gelato-amarena":[560,734,0,1],"gelato-banoffee-pecan":[560,734,0,1],"gelato-chikoo":[560,734,0,1],"gelato-coconut":[560,734,0,1],"gelato-dark-chocolate":[560,734,0,1],"gelato-fig-almond":[560,734,0,1],"gelato-filter-coffee":[560,734,0,1],"gelato-fior-di-latte":[560,734,0,1],"gelato-hazelnut":[560,734,0,1],"gelato-jackfruit":[560,734,0,1],"gelato-lotus-biscoff":[560,734,0,1],"gelato-lychee-raspberry":[560,734,0,1],"gelato-malai-saffron":[560,734,0,1],"gelato-mango-cream-cheese":[560,734,0,1],"gelato-peach":[560,734,0,1],"gelato-pineapple":[560,734,0,1],"gelato-pistachio":[560,734,0,1],"gelato-salted-caramel":[560,734,0,1],"gelato-sorbet-cioccolato":[560,734,0,1],"gelato-sorbet-mango":[560,734,0,1],"gelato-sorbet-peach":[560,734,0,1],"gelato-sorbet-pineapple":[560,734,0,1],"gelato-sorbet-strawberry-mint":[560,734,0,1],"gelato-strawberry":[560,734,0,1],"gelato-strawberry-cheesecake":[560,734,0,1],"gelato-toasted-white":[560,734,0,1],"gelato-vanilla-bean":[560,734,0,1],"log-chocolat":[1000,894,560,1],"log-kaapi":[1000,879,560,1],"madeleine-chocolate":[1000,848,560,1],"madeleine-doree":[1000,866,560,1],"madeleine-pistachio":[1000,848,560,1],"onion-mousse":[1100,765,560,0],"sando-chicken":[1000,793,560,1],"sando-mushroom":[1000,792,560,1],"slab-garlic":[1000,784,560,1],"slab-paneer":[1000,789,560,1],"slab-pepper":[1000,787,560,1],"slab-veg":[1000,784,560,1],"toast-classic":[1000,723,560,1],"toast-hazelnut":[1000,747,560,1],"toast-strawberry":[1000,730,560,1],"trifle-caramel":[676,1000,379,1],"trifle-cookies":[686,1000,384,1],"trifle-hazelnut":[669,1000,375,1],"trifle-white":[668,1000,374,1],"truffle-classic":[943,1000,528,1],"truffle-praline":[950,1000,532,1]};
 
 /* SEREN colour palettes + the preview switcher.
    Roles: caramel = warm light section, plum = deep section, aubergine = dark accent/text,
@@ -2945,6 +2989,106 @@ window.SEREN_PALETTES = [
   document.body.append(btn, panel);
 })();
 
+/* "See inside": a dessert opens to its cross-section, where SEREN's PDFs have one (SEREN_CUTS in menu.js).
+   On the website the picture opens on the spot: point at it with a mouse, or press it (or its button) on a phone.
+   In the lists (Today's menu, the phone menu) a press on the small picture opens it large in a sheet.
+   The cut-open pictures are fetched only when somebody is about to look, so pages load and scroll as before. */
+window.SEREN_INSIDE = (function () {
+  "use strict";
+  const CUTS = window.SEREN_CUTS || {};
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PICTURES = window.SEREN_PICTURES || {};
+  const img = (name) => `img/${name}.webp`;
+  const LABEL = ["See inside", "See it whole"];
+
+  // the second picture and the button, to go right after the whole dessert's picture; its holder gets class="opens"
+  function layer(name, sizes) {
+    const cut = CUTS[name];
+    if (!cut) return "";
+    const [w, h, small] = PICTURES[cut] || [];
+    return `<img class="alt" data-src="${img(cut)}"${small ? ` data-srcset="img/s-${cut}.webp ${small}w, ${img(cut)} ${w}w" sizes="${sizes}"` : ""}${w ? ` width="${w}" height="${h}"` : ""} alt="" decoding="async"><button type="button" class="look-in" aria-pressed="false">${LABEL[0]}</button>`;
+  }
+
+  // the picture is there and decoded before the dessert opens, so it never flashes empty
+  function ready(box) {
+    const alt = box.querySelector("img.alt");
+    if (alt.dataset.src) {
+      if (alt.dataset.srcset) alt.srcset = alt.dataset.srcset;
+      alt.src = alt.dataset.src;
+      delete alt.dataset.src;
+    }
+    return alt.decode().then(() => true, () => alt.complete && alt.naturalWidth > 0);
+  }
+  function set(box, open) {
+    box.dataset.want = open ? "1" : "";
+    const show = () => {
+      if (!box.isConnected || (box.dataset.want === "1") !== open) return;
+      box.classList.toggle("cut", open);
+      const b = box.querySelector(".look-in");
+      b.setAttribute("aria-pressed", String(open));
+      b.textContent = LABEL[open ? 1 : 0];
+    };
+    if (open) ready(box).then((ok) => { if (ok) show(); }); else show();
+  }
+
+  /* ---------- on the spot ---------- */
+  const boxOf = (e) => e.target.closest && e.target.closest(".opens");
+  document.addEventListener("click", (e) => {
+    const box = boxOf(e);
+    if (box) {
+      if (performance.now() - (box.hovered || -1e4) < 700) return; // pointing at it has just opened it: the click means the same
+      clearTimeout(box.timer); box.touched = true; set(box, box.dataset.want !== "1");
+      return;
+    }
+    const t = e.target.closest(".td-look");
+    if (t) sheet(t.dataset);
+  });
+  document.addEventListener("pointerover", (e) => {
+    const box = e.pointerType === "mouse" && boxOf(e);
+    if (box && !box.contains(e.relatedTarget) && !box.dataset.stay) { box.hovered = performance.now(); set(box, true); }
+  });
+  document.addEventListener("pointerout", (e) => {
+    const box = e.pointerType === "mouse" && boxOf(e);
+    if (box && !box.contains(e.relatedTarget) && !box.dataset.stay) set(box, false);
+  });
+
+  // Illusory fruit and entremets: shown whole first, then they open by themselves once they are in view
+  function reveal(box, wait) {
+    if (!box || !box.querySelector("img.alt")) return;
+    box.dataset.stay = "1"; // these stay as they are when the mouse leaves
+    const seen = new IntersectionObserver((list) => {
+      if (!list.some((x) => x.isIntersecting)) return;
+      seen.disconnect();
+      ready(box);
+      box.timer = setTimeout(() => { if (!box.touched) set(box, true); }, reduce ? 0 : wait);
+    }, { threshold: 0.6 });
+    seen.observe(box);
+  }
+
+  /* ---------- the sheet, for the lists ---------- */
+  // a small picture that can be pressed when there is something to see
+  const thumb = (name, title, note, picture) => (CUTS[name]
+    ? `<button type="button" class="td-look" data-name="${esc(name)}" data-title="${esc(title)}" data-note="${esc(note)}" aria-label="See inside ${esc(title)}">${picture}<i aria-hidden="true"></i></button>` : picture);
+  let dialog;
+  function sheet({ name, title, note }) {
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.className = "look";
+      document.body.append(dialog);
+      dialog.addEventListener("click", (e) => { if (e.target === dialog || e.target.closest(".look-close")) dialog.close(); });
+    }
+    const small = (PICTURES[name] || [])[2];
+    dialog.innerHTML = `<div class="look-card"><button type="button" class="look-close" aria-label="Close">×</button>
+      <div class="opens look-pic"><img src="${img(small ? `s-${name}` : name)}" alt="${esc(title)}" decoding="async">${layer(name, "(max-width:480px) 80vw, 380px")}</div>
+      <h2>${esc(title)}</h2>${note ? `<p>${esc(note)}</p>` : ""}</div>`;
+    dialog.setAttribute("aria-label", title);
+    dialog.showModal();
+    reveal(dialog.querySelector(".opens"), 700);
+  }
+  return { layer, reveal, thumb, has: (name) => Boolean(CUTS[name]) };
+})();
+
 /* Builds every product section from SEREN_MENU and runs the order box. */
 (function () {
   "use strict";
@@ -2962,6 +3106,10 @@ window.SEREN_PALETTES = [
     const [w, h, small] = PICTURES[name] || [];
     return `<img src="${img(name)}"${small ? ` srcset="img/s-${name}.webp ${small}w, ${img(name)} ${w}w" sizes="${sizes}"` : ""}${w ? ` width="${w}" height="${h}"` : ""} alt="${esc(alt)}" decoding="async" ${attrs}>`;
   };
+  const INSIDE = window.SEREN_INSIDE;
+  // the same, with the dessert cut open behind it where there is such a picture
+  const open = (name, sizes, alt, attrs) => pic(name, sizes, alt, attrs) + INSIDE.layer(name, sizes);
+  const opens = (name) => (INSIDE.has(name) ? " opens" : "");
   const STORE_KEY = "seren-box-v1";
   const MAX_QTY = 99;
   const CAT = new Map([...(window.SEREN_CATALOG || []), ...DAILY.orderData().items].map((c) => [c.id, c])); // the product cards, then the daily items that have none
@@ -3128,7 +3276,7 @@ window.SEREN_PALETTES = [
   function bomboloni() {
     $("#bombRail").innerHTML = MENU.bomboloni.map((b, i) => `
       <article class="paper" data-pid="${esc(b.id)}" style="--r:${i % 2 ? 1.2 : -1.2}deg">
-        <div class="ph">${pic(b.img, "(max-width:760px) 48vw, 330px", `${b.en} bombolone cut open`)}</div>
+        <div class="ph${opens(b.img)}">${open(b.img, "(max-width:760px) 48vw, 330px", `${b.en} bombolone`)}</div>
         <span class="it">${esc(b.en)}</span>
         <h3>${esc(b.name)}</h3>
         <p>${esc(b.desc)}</p>
@@ -3139,7 +3287,7 @@ window.SEREN_PALETTES = [
   function cookies() {
     $("#cookieGrid").innerHTML = MENU.cookies.map((c) => `
       <article class="cookie" data-pid="${esc(c.id)}">
-        <div class="disc">${pic(c.img, "(max-width:760px) 45vw, 290px", `${c.name} cookie`)}${c.hover ? pic(c.hover, "(max-width:760px) 45vw, 290px", "", 'class="alt" loading="lazy"') : ""}</div>
+        <div class="disc${opens(c.img)}">${open(c.img, "(max-width:760px) 45vw, 290px", `${c.name} cookie`)}</div>
         <h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>
         ${addBtn(c.id)}
       </article>`).join("");
@@ -3158,8 +3306,9 @@ window.SEREN_PALETTES = [
   function showFruit(i, first) {
     const f = MENU.fruit[i];
     document.querySelectorAll("#fruitList button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
-    const visual = f.img ? pic(f.img, "(max-width:860px) 150px, 250px", `${f.name} illusory fruit dessert`, "") : `<div class="blob">${esc(f.name)}</div>`;
-    $("#fruitView").innerHTML = `<div class="ring"></div><div class="dish"><span class="plate"></span><span class="shade"></span>${visual}</div><ul class="layers">${f.layers.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
+    const visual = f.img ? open(f.img, "(max-width:860px) 150px, 250px", `${f.name} illusory fruit dessert`, "") : `<div class="blob">${esc(f.name)}</div>`;
+    $("#fruitView").innerHTML = `<div class="ring"></div><div class="dish${opens(f.img)}"><span class="plate"></span><span class="shade"></span>${visual}</div><ul class="layers">${f.layers.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
+    INSIDE.reveal($("#fruitView .dish"), 2300);
     $("#fruitDetail").innerHTML = `<span class="hand" style="font-size:26px">${esc(f.name)}, cut open</span>${addBtn(f.id)}`;
     renderBox(); // fresh buttons need their price / "in box" labels
     if (!first) document.dispatchEvent(new CustomEvent("seren:fruit", { detail: { id: f.id } }));
@@ -3179,7 +3328,10 @@ window.SEREN_PALETTES = [
     const e = MENU.entremets[i];
     document.querySelectorAll("#entTabs button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
     $("#cakeStack").innerHTML = e.layers.map(([label, color]) => `<div class="layer" style="background-color:${esc(color)}"><span>${esc(label)}</span></div>`).join("");
-    $("#entPic").innerHTML = e.img ? pic(e.img, "(max-width:760px) 48vw, 400px", e.name, "") : "";
+    $("#entPic").className = `ent-pic${opens(e.img)}`;
+    $("#entPic").innerHTML = e.img ? open(e.img, "(max-width:760px) 48vw, 400px", e.name, "") : "";
+    delete $("#entPic").dataset.want; $("#entPic").touched = false; clearTimeout($("#entPic").timer);
+    INSIDE.reveal($("#entPic"), 2300);
     $("#entAdd").innerHTML = addBtn(e.id);
     renderBox(); // fresh buttons need their price / "in box" labels
     if (!first) document.dispatchEvent(new CustomEvent("seren:cake"));
@@ -3188,7 +3340,7 @@ window.SEREN_PALETTES = [
   function pastry() {
     $("#pastryGrid").innerHTML = MENU.pastry.map((p) => `
       <article class="pcard" data-pid="${esc(p.id)}">
-        <div class="ph">${pic(p.img, "(max-width:760px) 45vw, 400px", p.name)}${p.hover ? `${pic(p.hover, "(max-width:760px) 45vw, 400px", "", 'class="alt" loading="lazy"')}<span class="peek">hover to cut open</span>` : ""}</div>
+        <div class="ph${opens(p.img)}">${open(p.img, "(max-width:760px) 45vw, 400px", p.name)}</div>
         <div class="row"><h3>${esc(p.name)}</h3>${addBtn(p.id)}</div>
         <p>${esc(p.desc)}</p>
       </article>`).join("");
@@ -3212,10 +3364,10 @@ window.SEREN_PALETTES = [
 
   function chocolates() {
     $("#bonbons").innerHTML = MENU.chocolates.bonbons.map((b) => `
-      <article class="bonbon" data-pid="${esc(b.id)}"><span class="bob">${pic(b.img, "(max-width:760px) 45vw, 190px", `${b.name} bonbon`)}</span><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p>
+      <article class="bonbon" data-pid="${esc(b.id)}"><span class="bob${opens(b.img)}">${open(b.img, "(max-width:760px) 45vw, 190px", `${b.name} bonbon`)}</span><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p>
       ${addBtn(b.id)}</article>`).join("");
     $("#truffles").innerHTML = MENU.chocolates.truffles.map((t) => `
-      <article class="truffle" data-pid="${esc(t.id)}">${pic(t.img, "(max-width:760px) 45vw, 300px", t.name)}
+      <article class="truffle" data-pid="${esc(t.id)}"><div class="${opens(t.img).trim()}">${open(t.img, "(max-width:760px) 45vw, 300px", t.name)}</div>
       <div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${addBtn(t.id)}</div></article>`).join("");
   }
 
@@ -3580,7 +3732,7 @@ window.SEREN_PALETTES = [
     const card = it.id && CAT.get(it.id);
     const pic = it.pic || (card && card.img);
     const src = pic && `t-${pic}`; // the small copy
-    return `<li class="${soldOut ? "out" : ""}">${src ? `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">` : ""}
+    return `<li class="${soldOut ? "out" : ""}">${src ? window.SEREN_INSIDE.thumb(pic, it.name, it.note, `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">`) : ""}
       <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
       <span class="td-p">${esc(rupees(price))}${shown === today && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.oid) : ""}</span></li>`;
   }
@@ -3802,7 +3954,7 @@ window.SEREN_PHONE = (function () {
   const near = new IntersectionObserver((seen) => seen.forEach((e) => { // pictures are fetched well before the finger gets there
     if (!e.isIntersecting) return;
     near.unobserve(e.target);
-    (e.target.matches("img") ? [e.target] : all("img", e.target)).forEach((im) => { im.loading = "eager"; });
+    (e.target.matches("img") ? [e.target] : all("img:not(.alt)", e.target)).forEach((im) => { im.loading = "eager"; });
   }), { rootMargin: "2400px 0px" });
 
   function cups() {
@@ -4106,7 +4258,7 @@ window.SEREN_PHONE = (function () {
       const trigger = { trigger: c, start: "top 92%" };
       const from = i % 2 ? 1 : -1;
       gsap.from(c.querySelector(".disc"), { x: from * 260, opacity: 0, duration: 1.5, ease: "power3.out", delay: (i % 4) * 0.09, scrollTrigger: trigger });
-      gsap.from(c.querySelector(".disc img"), { rotate: from * 300, duration: 1.7, ease: "power3.out", delay: (i % 4) * 0.09, scrollTrigger: trigger });
+      gsap.from(c.querySelector(".disc img:not(.alt)"), { rotate: from * 300, duration: 1.7, ease: "power3.out", delay: (i % 4) * 0.09, scrollTrigger: trigger });
       gsap.from(c.querySelectorAll("h3, p, .addw"), { y: 24, opacity: 0, stagger: 0.07, duration: 0.7, ease: "expo.out", delay: 0.35 + (i % 4) * 0.09, scrollTrigger: trigger });
     });
   }
@@ -5276,7 +5428,12 @@ window.SerenPay = (function () {
       if (h) h.lastChild.textContent = p.name; // keeps the veg / non-veg mark in front
       if (d && p.description) d.textContent = p.description;
       const pic = card.querySelector("img:not(.alt)");
-      if (pic && p.photo) pic.src = BOX.photoUrl(p.photo);
+      if (pic && p.photo) {
+        pic.removeAttribute("srcset");
+        pic.src = BOX.photoUrl(p.photo);
+        card.querySelectorAll("img.alt, .look-in").forEach((x) => x.remove()); // the drawing of the inside belongs to the old picture
+        card.querySelectorAll(".opens").forEach((x) => x.classList.remove("opens", "cut"));
+      }
     }
     if (tab) {
       const title = tab.querySelector("b") || tab.firstChild;

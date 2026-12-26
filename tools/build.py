@@ -11,11 +11,11 @@ GAMES = ["melt", "chess-engine", "chess", "pairs", "match", "roll", "pour", "rus
 
 PAGES = {
     # page: (template, stylesheets, scripts)
-    "index.html": ("index.html", ["styles.css", "today.css", "effects.css", "checkout.css", "brand.css", "i18n.css", "phone.css", "menu-order.css"],
-                   ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "pictures.js", "palettes.js", "render.js", "today.js", "hero.js", "phone.js", "motion.js", "interactions.js", "vendor-qrcode.js", "pay.js", "menu-order.js", "checkout.js", "products.js", "table.js"]),
+    "index.html": ("index.html", ["styles.css", "today.css", "effects.css", "checkout.css", "brand.css", "i18n.css", "phone.css", "menu-order.css", "inside.css"],
+                   ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "pictures.js", "palettes.js", "inside.js", "render.js", "today.js", "hero.js", "phone.js", "motion.js", "interactions.js", "vendor-qrcode.js", "pay.js", "menu-order.js", "checkout.js", "products.js", "table.js"]),
     # the phone menu, for the shop's QR codes and NFC tags (address: …/menu)
-    "menu.html": ("menu.html", ["styles.css", "today.css", "brand.css", "i18n.css", "menu-page.css", "menu-order.css"],
-                  ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "vendor-qrcode.js", "pay.js", "today.js", "menu-page.js", "menu-order.js"]),
+    "menu.html": ("menu.html", ["styles.css", "today.css", "brand.css", "i18n.css", "menu-page.css", "menu-order.css", "inside.css"],
+                  ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "pictures.js", "palettes.js", "inside.js", "vendor-qrcode.js", "pay.js", "today.js", "menu-page.js", "menu-order.js"]),
     # the games: a page of its own, so that the website and the menu load nothing of it
     "games.html": ("games/page.html", ["styles.css", "brand.css", "i18n.css", "games/games.css"],
                    ["menu.js", "i18n-ta.js", "games/ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "games/kit.js"] + [f"games/{g}.js" for g in GAMES] + ["games/open.js"]),

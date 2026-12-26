@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oqMVbmTJ3eqSStpFz7pOQ9T43cZQwgelbaoWuwd+Kc8=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zc3ro11vfAQJxI5zB4WjGTPoGVelQjEk7+Big0+Q1vY=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -183,9 +183,7 @@ a{color:inherit}
 .pcard:nth-child(-n+2) .ph{aspect-ratio:16/11}
 .pcard .ph{background:radial-gradient(ellipse at 50% 42%,#fffaf0,var(--card) 78%)}
 .pcard .ph img{position:absolute;inset:6% 7%;width:86%;height:88%;object-fit:contain;transition:scale .9s var(--ease),opacity .5s}
-.pcard .ph img.alt{opacity:0}
-.pcard:hover .ph img.alt{opacity:1}.pcard:hover .ph img:not(:only-of-type):not(.alt){opacity:0}.pcard:hover .ph img{scale:1.06}
-.pcard .ph .peek{position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--butter);font-family:var(--hand);font-size:20px;padding:2px 12px;border-radius:999px}
+.pcard:hover .ph img{scale:1.06}
 .pcard .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pcard h3{font-family:var(--name);font-weight:600;font-size:30px;margin:0;line-height:1}
 .pcard p{margin:0;font-size:15px;color:var(--muted-dark)}
@@ -477,7 +475,6 @@ html[lang="ta"] .room-card .room-note{letter-spacing:.02em}
 .pastry .pcard{background:var(--white);border-radius:14px;padding:14px 14px 20px}
 .pcard .ph{border-radius:10px;background:var(--card)}
 .pcard .row,.pcard p{padding-inline:6px}
-.pcard .ph .peek{font:400 13px/1.6 var(--body);background:var(--plum);color:var(--white)}
 .slab-card{background:var(--white);border-radius:14px;box-shadow:none}
 .slab-card .ph{background:var(--card)}
 .slab-card h3{align-items:baseline}
@@ -959,14 +956,14 @@ window.SEREN_MENU = {
     { id: "ent-hazelnut", name: "Hazelnut Symphony", kicker: "Hazelnut chocolate entremet", img: "ent-hazelnut",
       layers: [["Chocolate mirror glaze", "#3a1c16"], ["Hazelnut mousse", "#b88a5e"], ["Milk chocolate crémeux", "#7a4a2c"], ["Hazelnut praline crunch", "#c69c62"], ["Vanilla sponge", "#e9cf98"]] },
     { id: "ent-whitebiscoff", name: "Toasted White Chocolate", kicker: "White chocolate and spiced Biscoff", img: "ent-whitebiscoff",
-      layers: [["Dark chocolate glaze", "#2b1712"], ["Chocolate mousse", "#8a5a3c"], ["Biscuit ganache", "#c48a4f"], ["Chocolate sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
+      layers: [["White chocolate glaze", "#efe2c8"], ["White chocolate mousse", "#f8eed9"], ["Biscoff ganache", "#bd7634"], ["Biscoff crunch", "#a5652e"], ["Vanilla sponge", "#e9cf98"]] },
     { id: "ent-honore", name: "Honoré", kicker: "Handcrafted over 48 hours", img: "ent-honore",
       layers: [["Hand-piped petals", "#f1e9d8"], ["Silky mousse", "#b58672"], ["Soft centre", "#d3a05c"], ["Nutty crunch", "#7d5430"]] },
   ],
 
   pastry: [
-    { id: "choux-almond", name: "Almond Praline Choux", desc: "Charcoal craquelin, almond praline heart, vanilla cream.", img: "choux-almond", hover: "choux-almond-x" },
-    { id: "choux-matcha", name: "Matcha Choux", desc: "Matcha craquelin, matcha cream, white chocolate ganache.", img: "choux-matcha", hover: "choux-matcha-x" },
+    { id: "choux-almond", name: "Almond Praline Choux", desc: "Charcoal craquelin, almond praline heart, vanilla cream.", img: "choux-almond" },
+    { id: "choux-matcha", name: "Matcha Choux", desc: "Matcha craquelin, matcha cream, white chocolate ganache.", img: "choux-matcha" },
     { id: "croissant-butter", name: "Butter Croissant", desc: "Flaky, buttery layers, baked golden.", img: "croissant-butter" },
     { id: "croissant-almond", name: "Almond Croissant", desc: "Topped with flaked almonds and a dusting of sugar.", img: "croissant-almond" },
     { id: "croissant-chocolat", name: "Pain au Chocolat", desc: "Crisp laminated dough wrapped around dark chocolate.", img: "croissant-chocolat" },
@@ -1077,6 +1074,10 @@ window.SEREN_MENU = {
   ],
 };
 
+/* The desserts that can be looked into: picture -> its cut-open picture (img/<name>.webp), used by inside.js.
+   Only cross-sections from SEREN's own PDFs belong here: the owner does not want drawn ones (27 Dec). */
+window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-almond-x", "choux-matcha": "choux-matcha-x" };
+
 /* Tamil text for the customer website. Keys are the English text exactly as it appears; values are the Tamil.
    To change a translation, edit the Tamil on the right. Product names follow the menu in src/menu.js. */
 (function () {
@@ -1176,7 +1177,8 @@ window.SEREN_MENU = {
     "Build a box of anything on this page, then send it to us to order for pickup or delivery. Or just walk in: the case is full from opening.": "இந்தப் பக்கத்தில் உள்ள எதையும் பெட்டியில் சேர்த்து, பிக்கப் அல்லது டெலிவரிக்கு எங்களுக்கு அனுப்புங்கள். அல்லது நேரே வாருங்கள்: கடை திறந்ததிலிருந்தே அலமாரி நிறைந்திருக்கும்.",
     "Open your box": "உங்கள் பெட்டியைத் திறக்கவும்",
     "Bomboloni · Cookies · Entremets · Gelato · Chocolates · Kitchen": "பொம்பொலோனி · குக்கீஸ் · ஆன்ட்ரமே · ஜெலாட்டோ · சாக்லேட்டுகள் · சமையலறை",
-    "hover to cut open": "வெட்டிப் பார்க்க மேலே வையுங்கள்",
+    "See inside": "உள்ளே பாருங்கள்",
+    "See it whole": "முழுதாகப் பாருங்கள்",
     "Instagram": "இன்ஸ்டாகிராம்",
     "Address": "முகவரி",
     "Hours": "நேரம்",
@@ -1594,6 +1596,10 @@ window.SEREN_MENU = {
     "Strawberry mirror glaze": "ஸ்ட்ராபெர்ரி கண்ணாடி மெருகு",
     "Strawberry crémeux": "ஸ்ட்ராபெர்ரி க்ரெமு",
     "Strawberry gel": "ஸ்ட்ராபெர்ரி ஜெல்",
+    "White chocolate glaze": "வெள்ளை சாக்லேட் மெருகு",
+    "White chocolate mousse": "வெள்ளை சாக்லேட் மூஸ்",
+    "Biscoff ganache": "பிஸ்காஃப் கனாஷ்",
+    "Biscoff crunch": "பிஸ்காஃப் மொறுமொறுப்பு",
     "Dark chocolate glaze": "டார்க் சாக்லேட் மெருகு",
     "Chocolate mousse": "சாக்லேட் மூஸ்",
     "Biscuit ganache": "பிஸ்கட் கனாஷ்",
@@ -1970,7 +1976,8 @@ window.SEREN_MENU = {
     [/^This order was refunded \(credit note (.+)\)\.$/, (m) => `இந்த ஆர்டருக்குப் பணம் திருப்பித் தரப்பட்டது (கிரெடிட் நோட் ${m[1]}).`],
     [/^UPI QR code for (₹[\d,.]+)$/, (m) => `${m[1]}-க்கான UPI QR குறியீடு`],
     [/^(\d) stars?$/, (m) => `${m[1]} நட்சத்திரம்`],
-    [/^(.+) bombolone cut open$/, (m) => `வெட்டிய ${words[m[1]] || m[1]} பொம்பொலோனே`],
+    [/^(.+) bombolone$/, (m) => `${words[m[1]] || m[1]} பொம்பொலோனே`],
+    [/^See inside (.+)$/, (m, name) => `${name(m[1])}: உள்ளே பாருங்கள்`],
     [/^(.+) illusory fruit dessert$/, (m) => `${words[m[1]] || m[1]} மாயப் பழ இனிப்பு`],
     [/^(.+) focaccia slab$/, (m) => `${words[m[1]] || m[1]} ஃபொகாச்சா துண்டு`],
     [/^(.+) (cookie|bonbon)$/, (m) => `${words[m[1]] || m[1]} ${m[2] === "cookie" ? "குக்கீ" : "போன்போன்"}`],

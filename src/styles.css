@@ -166,9 +166,7 @@ a{color:inherit}
 .pcard:nth-child(-n+2) .ph{aspect-ratio:16/11}
 .pcard .ph{background:radial-gradient(ellipse at 50% 42%,#fffaf0,var(--card) 78%)}
 .pcard .ph img{position:absolute;inset:6% 7%;width:86%;height:88%;object-fit:contain;transition:scale .9s var(--ease),opacity .5s}
-.pcard .ph img.alt{opacity:0}
-.pcard:hover .ph img.alt{opacity:1}.pcard:hover .ph img:not(:only-of-type):not(.alt){opacity:0}.pcard:hover .ph img{scale:1.06}
-.pcard .ph .peek{position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--butter);font-family:var(--hand);font-size:20px;padding:2px 12px;border-radius:999px}
+.pcard:hover .ph img{scale:1.06}
 .pcard .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pcard h3{font-family:var(--name);font-weight:600;font-size:30px;margin:0;line-height:1}
 .pcard p{margin:0;font-size:15px;color:var(--muted-dark)}

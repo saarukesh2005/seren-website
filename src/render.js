@@ -15,6 +15,10 @@
     const [w, h, small] = PICTURES[name] || [];
     return `<img src="${img(name)}"${small ? ` srcset="img/s-${name}.webp ${small}w, ${img(name)} ${w}w" sizes="${sizes}"` : ""}${w ? ` width="${w}" height="${h}"` : ""} alt="${esc(alt)}" decoding="async" ${attrs}>`;
   };
+  const INSIDE = window.SEREN_INSIDE;
+  // the same, with the dessert cut open behind it where there is such a picture
+  const open = (name, sizes, alt, attrs) => pic(name, sizes, alt, attrs) + INSIDE.layer(name, sizes);
+  const opens = (name) => (INSIDE.has(name) ? " opens" : "");
   const STORE_KEY = "seren-box-v1";
   const MAX_QTY = 99;
   const CAT = new Map([...(window.SEREN_CATALOG || []), ...DAILY.orderData().items].map((c) => [c.id, c])); // the product cards, then the daily items that have none
@@ -181,7 +185,7 @@
   function bomboloni() {
     $("#bombRail").innerHTML = MENU.bomboloni.map((b, i) => `
       <article class="paper" data-pid="${esc(b.id)}" style="--r:${i % 2 ? 1.2 : -1.2}deg">
-        <div class="ph">${pic(b.img, "(max-width:760px) 48vw, 330px", `${b.en} bombolone cut open`)}</div>
+        <div class="ph${opens(b.img)}">${open(b.img, "(max-width:760px) 48vw, 330px", `${b.en} bombolone`)}</div>
         <span class="it">${esc(b.en)}</span>
         <h3>${esc(b.name)}</h3>
         <p>${esc(b.desc)}</p>
@@ -192,7 +196,7 @@
   function cookies() {
     $("#cookieGrid").innerHTML = MENU.cookies.map((c) => `
       <article class="cookie" data-pid="${esc(c.id)}">
-        <div class="disc">${pic(c.img, "(max-width:760px) 45vw, 290px", `${c.name} cookie`)}${c.hover ? pic(c.hover, "(max-width:760px) 45vw, 290px", "", 'class="alt" loading="lazy"') : ""}</div>
+        <div class="disc${opens(c.img)}">${open(c.img, "(max-width:760px) 45vw, 290px", `${c.name} cookie`)}</div>
         <h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>
         ${addBtn(c.id)}
       </article>`).join("");
@@ -211,8 +215,9 @@
   function showFruit(i, first) {
     const f = MENU.fruit[i];
     document.querySelectorAll("#fruitList button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
-    const visual = f.img ? pic(f.img, "(max-width:860px) 150px, 250px", `${f.name} illusory fruit dessert`, "") : `<div class="blob">${esc(f.name)}</div>`;
-    $("#fruitView").innerHTML = `<div class="ring"></div><div class="dish"><span class="plate"></span><span class="shade"></span>${visual}</div><ul class="layers">${f.layers.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
+    const visual = f.img ? open(f.img, "(max-width:860px) 150px, 250px", `${f.name} illusory fruit dessert`, "") : `<div class="blob">${esc(f.name)}</div>`;
+    $("#fruitView").innerHTML = `<div class="ring"></div><div class="dish${opens(f.img)}"><span class="plate"></span><span class="shade"></span>${visual}</div><ul class="layers">${f.layers.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
+    INSIDE.reveal($("#fruitView .dish"), 2300);
     $("#fruitDetail").innerHTML = `<span class="hand" style="font-size:26px">${esc(f.name)}, cut open</span>${addBtn(f.id)}`;
     renderBox(); // fresh buttons need their price / "in box" labels
     if (!first) document.dispatchEvent(new CustomEvent("seren:fruit", { detail: { id: f.id } }));
@@ -232,7 +237,10 @@
     const e = MENU.entremets[i];
     document.querySelectorAll("#entTabs button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
     $("#cakeStack").innerHTML = e.layers.map(([label, color]) => `<div class="layer" style="background-color:${esc(color)}"><span>${esc(label)}</span></div>`).join("");
-    $("#entPic").innerHTML = e.img ? pic(e.img, "(max-width:760px) 48vw, 400px", e.name, "") : "";
+    $("#entPic").className = `ent-pic${opens(e.img)}`;
+    $("#entPic").innerHTML = e.img ? open(e.img, "(max-width:760px) 48vw, 400px", e.name, "") : "";
+    delete $("#entPic").dataset.want; $("#entPic").touched = false; clearTimeout($("#entPic").timer);
+    INSIDE.reveal($("#entPic"), 2300);
     $("#entAdd").innerHTML = addBtn(e.id);
     renderBox(); // fresh buttons need their price / "in box" labels
     if (!first) document.dispatchEvent(new CustomEvent("seren:cake"));
@@ -241,7 +249,7 @@
   function pastry() {
     $("#pastryGrid").innerHTML = MENU.pastry.map((p) => `
       <article class="pcard" data-pid="${esc(p.id)}">
-        <div class="ph">${pic(p.img, "(max-width:760px) 45vw, 400px", p.name)}${p.hover ? `${pic(p.hover, "(max-width:760px) 45vw, 400px", "", 'class="alt" loading="lazy"')}<span class="peek">hover to cut open</span>` : ""}</div>
+        <div class="ph${opens(p.img)}">${open(p.img, "(max-width:760px) 45vw, 400px", p.name)}</div>
         <div class="row"><h3>${esc(p.name)}</h3>${addBtn(p.id)}</div>
         <p>${esc(p.desc)}</p>
       </article>`).join("");
@@ -265,10 +273,10 @@
 
   function chocolates() {
     $("#bonbons").innerHTML = MENU.chocolates.bonbons.map((b) => `
-      <article class="bonbon" data-pid="${esc(b.id)}"><span class="bob">${pic(b.img, "(max-width:760px) 45vw, 190px", `${b.name} bonbon`)}</span><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p>
+      <article class="bonbon" data-pid="${esc(b.id)}"><span class="bob${opens(b.img)}">${open(b.img, "(max-width:760px) 45vw, 190px", `${b.name} bonbon`)}</span><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p>
       ${addBtn(b.id)}</article>`).join("");
     $("#truffles").innerHTML = MENU.chocolates.truffles.map((t) => `
-      <article class="truffle" data-pid="${esc(t.id)}">${pic(t.img, "(max-width:760px) 45vw, 300px", t.name)}
+      <article class="truffle" data-pid="${esc(t.id)}"><div class="${opens(t.img).trim()}">${open(t.img, "(max-width:760px) 45vw, 300px", t.name)}</div>
       <div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${addBtn(t.id)}</div></article>`).join("");
   }
 

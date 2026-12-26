@@ -150,7 +150,6 @@ html[lang="ta"] .room-card .room-note{letter-spacing:.02em}
 .pastry .pcard{background:var(--white);border-radius:14px;padding:14px 14px 20px}
 .pcard .ph{border-radius:10px;background:var(--card)}
 .pcard .row,.pcard p{padding-inline:6px}
-.pcard .ph .peek{font:400 13px/1.6 var(--body);background:var(--plum);color:var(--white)}
 .slab-card{background:var(--white);border-radius:14px;box-shadow:none}
 .slab-card .ph{background:var(--card)}
 .slab-card h3{align-items:baseline}

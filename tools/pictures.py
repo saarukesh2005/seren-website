@@ -3,6 +3,7 @@
 Usage: python3 tools/pictures.py <picture-sources folder>
 Needs Pillow. The folder (SEREN project files, website/picture-sources) holds, already enlarged 4x (how/up.py):
   cutouts/  <name>.png  desserts cut out of the portfolio, transparent around the food
+  cut-open/ <name>-cut.png  the same desserts cut open, only from SEREN's own PDFs
   cups/     <name>.png  gelato flavours in the portfolio's SEREN cup, transparent
   scenes/   room.png, boxes.png  the shop and the packaging, from the portfolio
   drawn/    <name>.png  drawings for items the portfolio has no picture of, on cream paper
@@ -66,6 +67,8 @@ def main(root):
         if not name.startswith("pizza"):  # pizzas are only shown small
             save(fit(im if name.startswith(FLAT) else stand(im), BIG, BIG), name)
         thumb(im, name)
+    for name, im in named(f"{root}/cut-open"):  # the same frame as the whole dessert, so that it opens on the spot
+        save(fit(im if name.startswith(FLAT) else stand(im), BIG, BIG), name)
     for name, im in named(f"{root}/cups"):
         save(fit(im, 560, 740), f"gelato-{name}")
         thumb(im.crop(im.getbbox()), f"gelato-{name}")

@@ -74,7 +74,7 @@ window.SEREN_PHONE = (function () {
   const near = new IntersectionObserver((seen) => seen.forEach((e) => { // pictures are fetched well before the finger gets there
     if (!e.isIntersecting) return;
     near.unobserve(e.target);
-    (e.target.matches("img") ? [e.target] : all("img", e.target)).forEach((im) => { im.loading = "eager"; });
+    (e.target.matches("img") ? [e.target] : all("img:not(.alt)", e.target)).forEach((im) => { im.loading = "eager"; });
   }), { rootMargin: "2400px 0px" });
 
   function cups() {
