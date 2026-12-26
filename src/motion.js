@@ -17,8 +17,18 @@
   // Endless movements only run while they can be seen.
   const whileSeen = (el, tween) => { tween.pause(); new IntersectionObserver(([e]) => tween.paused(!e.isIntersecting), { rootMargin: "80px" }).observe(el); };
 
+  // Phones and tablets: a finger must move the page directly. Lenis listens to every touch and makes the browser wait for it,
+  // so it only runs with a mouse; phones also get their own, lighter movements (onPhone).
+  const TOUCH = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
   /* ---------- smooth scroll ---------- */
-  if (window.Lenis) {
+  if (TOUCH) {
+    document.querySelectorAll('a[href^="#"]').forEach((a) =>
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href"), el = id.length > 1 && document.querySelector(id);
+        if (el) { e.preventDefault(); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 10, behavior: "smooth" }); }
+      }));
+  } else if (window.Lenis) {
     const lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
     window.serenLenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
@@ -61,24 +71,45 @@
     const nearNav = (st) => { nav.classList.toggle("solid", st.progress > 0.5); hero.dataset.p = st.progress.toFixed(2); };
     // The browser itself holds the opening screen in place (position: sticky), which does not shake on phones as a scripted pin does.
     const frame = document.createElement("div"); frame.className = "hero-frame"; hero.replaceWith(frame); frame.append(hero);
-    const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: frame, start: "top top", end: () => `+=${frame.offsetHeight - hero.offsetHeight}`, scrub: FOLLOW, invalidateOnRefresh: true, onUpdate: nearNav, onLeaveBack: nearNav } });
-    walk.to(".h-room", { "--k": 1, duration: 0.6, ease: "power1.in" }, 0)
-      .to(".h-neon", { scale: 1.6, opacity: 0, duration: 0.32, transformOrigin: "50% 70%" }, 0)
-      .to(".h-room .sharp", { opacity: 1, duration: 0.4 }, 0.16)
-      .fromTo(letters.slice(0, left), { xPercent: 0, opacity: 1 }, { xPercent: -70, opacity: 0, duration: 0.36, immediateRender: false }, 0)
-      .fromTo(letters.slice(left), { xPercent: 0, opacity: 1 }, { xPercent: 70, opacity: 0, duration: 0.36, immediateRender: false }, 0)
-      .to(".h-copy, .h-pick", { autoAlpha: 0, y: 30, duration: 0.16 }, 0)
-      .to(".h-table", { yPercent: 130, duration: 0.45, ease: "power1.in" }, 0.04)
-      .to(".h-dish", { scale: 1.5, yPercent: 60, transformOrigin: "50% 100%", duration: 0.4, ease: "power1.in" }, 0.04)
-      .to(".h-dish", { autoAlpha: 0, duration: 0.12 }, 0.32)
-      .fromTo(".room-card", { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: "power2.out" }, 0.56)
-      .to(mark, { scale: 2.6, y: () => hero.clientHeight * 0.42 - box().y, duration: 0.42, ease: "power2.inOut" }, 0.02)
-      .to(arc, { rotate: 360, svgOrigin: "160 180", duration: 0.82, ease: "power1.inOut" }, 0.02)
-      .to(dot, { keyframes: { y: [0, -46, 0, -20, 0] }, duration: 0.5, ease: "sine.inOut" }, 0.3)
-      .to(mark, { scale: () => seat.offsetHeight / mark.clientHeight, x: landX, y: landY, duration: 0.34, ease: "power2.inOut" }, 0.5)
-      .set(mark, { autoAlpha: 0 }, 0.86)
-      .set(seat, { visibility: "visible" }, 0.86)
-      .to({}, { duration: 0.14 }, 0.86);
+    if (TOUCH) walkOnPhone(); else walkThrough();
+
+    // Phones: only layers that move or fade, nothing that has to be painted again while the finger scrolls.
+    function walkOnPhone() {
+      const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: frame, start: "top top", end: () => `+=${frame.offsetHeight - hero.offsetHeight}`, scrub: 0.15, invalidateOnRefresh: true, onUpdate: nearNav, onLeaveBack: nearNav } });
+      walk.to(".h-room", { scale: 1.7, duration: 0.5, ease: "power1.in", transformOrigin: "50% 43%" }, 0) // the middle of the arch
+        .to(".h-neon", { scale: 1.7, duration: 0.5, ease: "power1.in", transformOrigin: "50% 60%" }, 0)
+        .to(".h-neon", { opacity: 0, duration: 0.3 }, 0.06)
+        .fromTo(".h-full", { opacity: 0, scale: 1.14 }, { opacity: 1, scale: 1, duration: 0.42 }, 0.16)
+        .fromTo(letters.slice(0, left), { xPercent: 0, opacity: 1 }, { xPercent: -60, opacity: 0, duration: 0.32, immediateRender: false }, 0)
+        .fromTo(letters.slice(left), { xPercent: 0, opacity: 1 }, { xPercent: 60, opacity: 0, duration: 0.32, immediateRender: false }, 0)
+        .to(".h-copy, .h-pick", { autoAlpha: 0, y: 30, duration: 0.16 }, 0)
+        .to(".h-table", { yPercent: 130, duration: 0.42, ease: "power1.in" }, 0.03)
+        .to(".h-dish", { yPercent: 230, duration: 0.42, ease: "power1.in" }, 0.03).set(".h-dish", { autoAlpha: 0 }, 0.46)
+        .to(mark, { scale: 1.7, y: () => hero.clientHeight * 0.36 - box().y, duration: 0.42, ease: "power1.inOut" }, 0.02)
+        .fromTo(".room-card", { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.3, ease: "power2.out" }, 0.54)
+        .to(mark, { scale: () => seat.offsetHeight / mark.clientHeight, x: landX, y: landY, duration: 0.34, ease: "power1.inOut" }, 0.5)
+        .set(mark, { autoAlpha: 0 }, 0.86).set(seat, { visibility: "visible" }, 0.86).to({}, { duration: 0.14 }, 0.86);
+    }
+    function walkThrough() {
+      const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: frame, start: "top top", end: () => `+=${frame.offsetHeight - hero.offsetHeight}`, scrub: FOLLOW, invalidateOnRefresh: true, onUpdate: nearNav, onLeaveBack: nearNav } });
+      walk.to(".h-room", { "--k": 1, duration: 0.6, ease: "power1.in" }, 0)
+        .to(".h-neon", { scale: 1.6, opacity: 0, duration: 0.32, transformOrigin: "50% 70%" }, 0)
+        .to(".h-room .sharp", { opacity: 1, duration: 0.4 }, 0.16)
+        .fromTo(letters.slice(0, left), { xPercent: 0, opacity: 1 }, { xPercent: -70, opacity: 0, duration: 0.36, immediateRender: false }, 0)
+        .fromTo(letters.slice(left), { xPercent: 0, opacity: 1 }, { xPercent: 70, opacity: 0, duration: 0.36, immediateRender: false }, 0)
+        .to(".h-copy, .h-pick", { autoAlpha: 0, y: 30, duration: 0.16 }, 0)
+        .to(".h-table", { yPercent: 130, duration: 0.45, ease: "power1.in" }, 0.04)
+        .to(".h-dish", { scale: 1.5, yPercent: 60, transformOrigin: "50% 100%", duration: 0.4, ease: "power1.in" }, 0.04)
+        .to(".h-dish", { autoAlpha: 0, duration: 0.12 }, 0.32)
+        .fromTo(".room-card", { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: "power2.out" }, 0.56)
+        .to(mark, { scale: 2.6, y: () => hero.clientHeight * 0.42 - box().y, duration: 0.42, ease: "power2.inOut" }, 0.02)
+        .to(arc, { rotate: 360, svgOrigin: "160 180", duration: 0.82, ease: "power1.inOut" }, 0.02)
+        .to(dot, { keyframes: { y: [0, -46, 0, -20, 0] }, duration: 0.5, ease: "sine.inOut" }, 0.3)
+        .to(mark, { scale: () => seat.offsetHeight / mark.clientHeight, x: landX, y: landY, duration: 0.34, ease: "power2.inOut" }, 0.5)
+        .set(mark, { autoAlpha: 0 }, 0.86)
+        .set(seat, { visibility: "visible" }, 0.86)
+        .to({}, { duration: 0.14 }, 0.86);
+    }
 
     // the wall, the word and the dessert sit at different depths under the pointer
     if (window.matchMedia("(pointer: fine)").matches) {
@@ -314,7 +345,36 @@
     gsap.from(".visit-pic img", { scale: 1.15, ease: "none", scrollTrigger: { trigger: ".visit-pic", start: "top bottom", end: "bottom 40%", scrub: true } });
   }
 
-  heroIntro(); headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); visit(); footer();
+  /* ---------- phones: each kind still arrives in its own way, but as one short movement of its own ----------
+     Everything stands in its place from the start. A movement begins just before its dessert comes into view, and is left out
+     when a fast swipe is already past it, so nothing is ever missing or jumps. */
+  function onPhone() {
+    const KINDS = [
+      [".cookie .disc", "roll"], [".slab-card .ph img", "spin"], [".pcard .ph img:not(.alt)", "puff"], [".scoop .cup, .scoop .drop", "drop"],
+      [".truffle > img, .bonbon .bob, .paper .ph", "puff"], ["#fruitView .dish img, #entPic img", "drop"], ["#fruitList button, #entTabs button", "side"],
+      [".head h2, .intro p, .intro .meta div, .td-g, .g-facts div, #kmenu > div, .slab-card .body", "rise"],
+    ];
+    const start = new IntersectionObserver((seen) => seen.forEach((e) => {
+      if (!e.isIntersecting) return;
+      start.unobserve(e.target);
+      if (e.boundingClientRect.top > window.innerHeight * 0.8) e.target.dataset.in = e.target.arrives;
+    }), { rootMargin: "0px 0px 6% 0px" });
+    const near = new IntersectionObserver((seen) => seen.forEach((e) => { // pictures are fetched well before the finger gets there
+      if (e.isIntersecting) { near.unobserve(e.target); e.target.loading = "eager"; }
+    }), { rootMargin: "2400px 0px" });
+    const watch = (root) => {
+      KINDS.forEach(([sel, how]) => root.querySelectorAll(sel).forEach((el) => { el.arrives = how; start.observe(el); }));
+      root.querySelectorAll('img[loading="lazy"]').forEach((im) => near.observe(im));
+    };
+    watch(document);
+    const again = (sel, how) => document.querySelectorAll(sel).forEach((el) => { el.dataset.in = how; }); // after a tap on another flavour
+    document.addEventListener("seren:fruit", (e) => fruitIn(e.detail.id));
+    document.addEventListener("seren:cake", () => again("#entPic img, #cakeStack .layer", "drop"));
+    document.addEventListener("seren:scoops", () => watch(document.getElementById("scoops")));
+  }
+
+  heroIntro();
+  if (TOUCH) onPhone(); else { headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); visit(); footer(); }
 
   // Pictures keep their place before they load, so trigger points are only re-measured when the page's height really
   // changes (another language, more gelato, a closed day), and never in the middle of a scroll: that is what stutters.

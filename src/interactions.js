@@ -9,6 +9,8 @@
   /* ---------- scroll progress line ---------- */
   gsap.to("#progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 
+  if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return; // on phones the line moves by itself (styles.css)
+
   /* ---------- marquee leans and speeds up with scroll velocity ---------- */
   const track = document.querySelector(".marquee .track");
   if (track) {

@@ -172,7 +172,7 @@
   function bomboloni() {
     $("#bombRail").innerHTML = MENU.bomboloni.map((b, i) => `
       <article class="paper" data-pid="${esc(b.id)}" style="--r:${i % 2 ? 1.2 : -1.2}deg">
-        <div class="ph">${pic(b.img, "(max-width:760px) 72vw, 330px", `${b.en} bombolone cut open`)}</div>
+        <div class="ph">${pic(b.img, "(max-width:760px) 48vw, 330px", `${b.en} bombolone cut open`)}</div>
         <span class="it">${esc(b.en)}</span>
         <h3>${esc(b.name)}</h3>
         <p>${esc(b.desc)}</p>
@@ -223,7 +223,7 @@
     const e = MENU.entremets[i];
     document.querySelectorAll("#entTabs button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
     $("#cakeStack").innerHTML = e.layers.map(([label, color]) => `<div class="layer" style="background-color:${esc(color)}"><span>${esc(label)}</span></div>`).join("");
-    $("#entPic").innerHTML = e.img ? pic(e.img, "(max-width:760px) 88vw, 400px", e.name, "") : "";
+    $("#entPic").innerHTML = e.img ? pic(e.img, "(max-width:760px) 48vw, 400px", e.name, "") : "";
     $("#entAdd").innerHTML = addBtn(e.id);
     renderBox(); // fresh buttons need their price / "in box" labels
     if (!first) document.dispatchEvent(new CustomEvent("seren:cake"));
@@ -267,7 +267,7 @@
 
   function kitchen() {
     $("#slabs").innerHTML = MENU.focaccia.map((s) => `
-      <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph">${pic(s.img, "(max-width:760px) 90vw, 400px", s.name)}</div>
+      <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph">${pic(s.img, "(max-width:760px) 48vw, 400px", s.name)}</div>
       <div class="body"><h3>${mark(s.veg)}${esc(s.name)}</h3><p>${esc(s.desc)}</p>${addBtn(s.id)}</div></article>`).join("");
     $("#kmenu").innerHTML = MENU.kitchen.map((g) => `
       <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${it.thumb || it.img ? `<img class="kt" src="${img(`t-${it.thumb || it.img}`)}" alt="" loading="lazy" width="52" height="52">` : ""}${mark(it.veg)}<span>${esc(it.name)}</span>${DAILY.kitchenPrice(it.name) === null ? "" : `<b class="kp">${esc(money(DAILY.kitchenPrice(it.name) * 100))}</b>`}</li>`).join("")}</ul></div>`).join("");
