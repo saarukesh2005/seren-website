@@ -13,11 +13,15 @@
   const track = document.querySelector(".marquee .track");
   if (track) {
     track.style.animation = "none";
-    let x = 0, boost = 0, dir = 1;
+    let x = 0, boost = 0, dir = 1, half = 0, seen = false;
+    const move = gsap.quickSetter(track, "x", "px");
+    new ResizeObserver(() => { half = track.scrollWidth / 2; }).observe(track);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { rootMargin: "80px" }).observe(track.parentNode);
     const skew = gsap.quickTo(track, "skewX", { duration: 0.4, ease: "power3" });
     ScrollTrigger.create({
       start: 0, end: "max",
       onUpdate: (st) => {
+        if (!seen) return;
         const v = st.getVelocity();
         dir = v < 0 ? -1 : 1;
         boost = Math.min(Math.abs(v) / 300, 14);
@@ -25,13 +29,12 @@
       },
     });
     gsap.ticker.add((t, dt) => {
-      const half = track.scrollWidth / 2;
-      if (!half) return;
+      if (!half || !seen) return;
       x -= (0.6 + boost) * dir * (dt / 16.7);
       boost *= 0.92;
       if (x <= -half) x += half;
       if (x > 0) x -= half;
-      gsap.set(track, { x });
+      move(x);
     });
     ScrollTrigger.addEventListener("scrollEnd", () => skew(0));
   }

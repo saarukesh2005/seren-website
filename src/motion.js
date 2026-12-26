@@ -12,6 +12,10 @@
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
+  // With a mouse Lenis already smooths the scrolling; a finger scrolls directly, so there the movement follows softly.
+  const FOLLOW = window.Lenis && window.matchMedia("(pointer: fine)").matches ? true : 0.4;
+  // Endless movements only run while they can be seen.
+  const whileSeen = (el, tween) => { tween.pause(); new IntersectionObserver(([e]) => tween.paused(!e.isIntersecting), { rootMargin: "80px" }).observe(el); };
 
   /* ---------- smooth scroll ---------- */
   if (window.Lenis) {
@@ -19,7 +23,6 @@
     window.serenLenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach((a) =>
       a.addEventListener("click", (e) => {
         const id = a.getAttribute("href");
@@ -56,8 +59,10 @@
     const landX = () => card.offsetLeft + seat.offsetLeft + seat.offsetWidth / 2 - box().x;
     const landY = () => card.offsetTop + seat.offsetTop + seat.offsetHeight / 2 - box().y;
     const nearNav = (st) => { nav.classList.toggle("solid", st.progress > 0.5); hero.dataset.p = st.progress.toFixed(2); };
-    const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: hero, start: "top top", end: "+=140%", pin: true, scrub: 0.5, invalidateOnRefresh: true, onUpdate: nearNav, onLeaveBack: nearNav } });
-    walk.to(hero, { "--k": 1, duration: 0.6, ease: "power1.in" }, 0)
+    // The browser itself holds the opening screen in place (position: sticky), which does not shake on phones as a scripted pin does.
+    const frame = document.createElement("div"); frame.className = "hero-frame"; hero.replaceWith(frame); frame.append(hero);
+    const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: frame, start: "top top", end: () => `+=${frame.offsetHeight - hero.offsetHeight}`, scrub: FOLLOW, invalidateOnRefresh: true, onUpdate: nearNav, onLeaveBack: nearNav } });
+    walk.to(".h-room", { "--k": 1, duration: 0.6, ease: "power1.in" }, 0)
       .to(".h-neon", { scale: 1.6, opacity: 0, duration: 0.32, transformOrigin: "50% 70%" }, 0)
       .to(".h-room .sharp", { opacity: 1, duration: 0.4 }, 0.16)
       .fromTo(letters.slice(0, left), { xPercent: 0, opacity: 1 }, { xPercent: -70, opacity: 0, duration: 0.36, immediateRender: false }, 0)
@@ -145,7 +150,7 @@
     gsap.from(".intro .meta div", { y: 30, opacity: 0, stagger: 0.08, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: ".intro .meta", start: "top 90%" } });
     document.querySelectorAll("[data-count]").forEach((el) => {
       const n = { v: 0 }, end = Number(el.dataset.count);
-      gsap.to(n, { v: end, duration: 1.6, ease: "power2.out", onUpdate: () => { el.textContent = String(Math.round(n.v)); }, scrollTrigger: { trigger: el, start: "top 92%" } });
+      gsap.to(n, { v: end, duration: 1.6, ease: "power2.out", onUpdate: () => { const t = String(Math.round(n.v)); if (el.textContent !== t) el.textContent = t; }, scrollTrigger: { trigger: el, start: "top 92%" } });
     });
   }
 
@@ -157,7 +162,7 @@
       const dist = () => rail.scrollWidth - window.innerWidth;
       const move = gsap.to(rail, {
         x: () => -dist(), ease: "none",
-        scrollTrigger: { trigger: "#bombPin", start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
+        scrollTrigger: { trigger: "#bombPin", start: "top top", end: () => `+=${dist()}`, pin: true, scrub: FOLLOW, invalidateOnRefresh: true, anticipatePin: 1 },
       });
       gsap.from("#bombRail .paper", { y: 120, rotate: (i) => (i % 2 ? 6 : -6), opacity: 0, stagger: 0.08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#bombPin", start: "top 70%" } });
       // Cards sway gently as the rail travels.
@@ -181,10 +186,6 @@
   }
 
   /* ---------- illusory fruit: each one lands on the plate in its own way ---------- */
-  function spinRing() {
-    gsap.killTweensOf("#fruitView .ring");
-    gsap.to("#fruitView .ring", { rotate: 360, duration: 40, repeat: -1, ease: "none" });
-  }
   const FRUIT_MOVES = {
     // falls, squashes, rocks upright
     "fruit-pear": (tl, f) => tl.from(f, { y: -420, duration: 0.55, ease: "power2.in" })
@@ -235,9 +236,8 @@
   function fruit() {
     const first = () => fruitIn(document.querySelector('#fruitList [aria-selected="true"]').id.slice(4));
     gsap.from("#fruitView", { opacity: 0, duration: 0.6, scrollTrigger: { trigger: "#fruitView", start: "top 80%", onEnter: first } });
-    spinRing();
     gsap.from("#fruitList button", { x: 60, opacity: 0, stagger: 0.05, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: "#fruitList", start: "top 85%" } });
-    document.addEventListener("seren:fruit", (e) => { fruitIn(e.detail.id); spinRing(); });
+    document.addEventListener("seren:fruit", (e) => { fruitIn(e.detail.id); });
   }
 
   /* ---------- entremets: layers slide in from both sides, then the finished cake is glazed from the top ---------- */
@@ -289,7 +289,7 @@
   /* ---------- chocolates float, drips stretch as they arrive ---------- */
   function chocolates() {
     gsap.from(".bonbon", { y: 120, opacity: 0, rotate: (i) => (i % 2 ? 20 : -20), stagger: 0.1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "#bonbons", start: "top 85%" } });
-    gsap.utils.toArray(".bonbon .bob").forEach((im, i) => gsap.to(im, { y: -14, duration: 2 + i * 0.3, yoyo: true, repeat: -1, ease: "sine.inOut", delay: i * 0.2 }));
+    gsap.utils.toArray(".bonbon .bob").forEach((im, i) => whileSeen(im.parentNode, gsap.to(im, { y: -14, duration: 2 + i * 0.3, yoyo: true, repeat: -1, ease: "sine.inOut", delay: i * 0.2 })));
     gsap.from(".truffle", { y: 60, opacity: 0, stagger: 0.15, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#truffles", start: "top 88%" } });
     gsap.utils.toArray(".drip svg").forEach((svg) =>
       gsap.fromTo(svg, { scaleY: 0.35, transformOrigin: "50% 0%" }, { scaleY: 1.15, ease: "none", scrollTrigger: { trigger: svg.closest("section"), start: "top bottom", end: "top 30%", scrub: true } }));
@@ -316,9 +316,15 @@
 
   heroIntro(); headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); visit(); footer();
 
-  // Re-measure trigger points once images have loaded and changed the page height.
-  let refreshTimer;
-  const refreshSoon = () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 200); };
-  document.querySelectorAll("img").forEach((im) => { if (!im.complete) im.addEventListener("load", refreshSoon, { once: true }); });
-  window.addEventListener("load", refreshSoon);
+  // Pictures keep their place before they load, so trigger points are only re-measured when the page's height really
+  // changes (another language, more gelato, a closed day), and never in the middle of a scroll: that is what stutters.
+  let height = 0, timer = 0;
+  const measure = () => {
+    if (Math.abs(document.body.offsetHeight - height) < 2) return;
+    if (ScrollTrigger.isScrolling()) { timer = setTimeout(measure, 250); return; }
+    ScrollTrigger.refresh(); height = document.body.offsetHeight;
+  };
+  const soon = () => { clearTimeout(timer); timer = setTimeout(measure, 200); };
+  new ResizeObserver(soon).observe(document.body);
+  window.addEventListener("load", soon);
 })();

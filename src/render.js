@@ -7,6 +7,14 @@
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const img = (name) => (name ? `img/${name}.webp` : "");
+  const PICTURES = window.SEREN_PICTURES || {};
+  const thumb = (name) => ((PICTURES[name] || [])[3] ? `img/t-${name}.webp` : img(name));
+  // A dessert picture that keeps its place before it loads; the browser picks the small copy where that is sharp enough.
+  // sizes: how wide it is shown.
+  const pic = (name, sizes, alt, attrs = 'loading="lazy"') => {
+    const [w, h, small] = PICTURES[name] || [];
+    return `<img src="${img(name)}"${small ? ` srcset="img/s-${name}.webp ${small}w, ${img(name)} ${w}w" sizes="${sizes}"` : ""}${w ? ` width="${w}" height="${h}"` : ""} alt="${esc(alt)}" decoding="async" ${attrs}>`;
+  };
   const STORE_KEY = "seren-box-v1";
   const MAX_QTY = 99;
   const CAT = new Map((window.SEREN_CATALOG || []).map((c) => [c.id, c]));
@@ -164,7 +172,7 @@
   function bomboloni() {
     $("#bombRail").innerHTML = MENU.bomboloni.map((b, i) => `
       <article class="paper" data-pid="${esc(b.id)}" style="--r:${i % 2 ? 1.2 : -1.2}deg">
-        <div class="ph"><img src="${img(b.img)}" alt="${esc(b.en)} bombolone cut open" loading="lazy"></div>
+        <div class="ph">${pic(b.img, "(max-width:760px) 72vw, 330px", `${b.en} bombolone cut open`)}</div>
         <span class="it">${esc(b.en)}</span>
         <h3>${esc(b.name)}</h3>
         <p>${esc(b.desc)}</p>
@@ -175,7 +183,7 @@
   function cookies() {
     $("#cookieGrid").innerHTML = MENU.cookies.map((c) => `
       <article class="cookie" data-pid="${esc(c.id)}">
-        <div class="disc"><img src="${img(c.img)}" alt="${esc(c.name)} cookie" loading="lazy">${c.hover ? `<img class="alt" src="${img(c.hover)}" alt="" loading="lazy">` : ""}</div>
+        <div class="disc">${pic(c.img, "(max-width:760px) 45vw, 290px", `${c.name} cookie`)}${c.hover ? pic(c.hover, "(max-width:760px) 45vw, 290px", "", 'class="alt" loading="lazy"') : ""}</div>
         <h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>
         ${addBtn(c.id)}
       </article>`).join("");
@@ -194,7 +202,7 @@
   function showFruit(i, first) {
     const f = MENU.fruit[i];
     document.querySelectorAll("#fruitList button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
-    const visual = f.img ? `<img src="${img(f.img)}" alt="${esc(f.name)} illusory fruit dessert">` : `<div class="blob">${esc(f.name)}</div>`;
+    const visual = f.img ? pic(f.img, "(max-width:860px) 150px, 250px", `${f.name} illusory fruit dessert`, "") : `<div class="blob">${esc(f.name)}</div>`;
     $("#fruitView").innerHTML = `<div class="ring"></div><div class="dish"><span class="plate"></span><span class="shade"></span>${visual}</div><ul class="layers">${f.layers.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
     $("#fruitDetail").innerHTML = `<span class="hand" style="font-size:26px">${esc(f.name)}, cut open</span>${addBtn(f.id)}`;
     renderBox(); // fresh buttons need their price / "in box" labels
@@ -215,7 +223,7 @@
     const e = MENU.entremets[i];
     document.querySelectorAll("#entTabs button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === i)));
     $("#cakeStack").innerHTML = e.layers.map(([label, color]) => `<div class="layer" style="background-color:${esc(color)}"><span>${esc(label)}</span></div>`).join("");
-    $("#entPic").innerHTML = e.img ? `<img src="${img(e.img)}" alt="${esc(e.name)}">` : "";
+    $("#entPic").innerHTML = e.img ? pic(e.img, "(max-width:760px) 88vw, 400px", e.name, "") : "";
     $("#entAdd").innerHTML = addBtn(e.id);
     renderBox(); // fresh buttons need their price / "in box" labels
     if (!first) document.dispatchEvent(new CustomEvent("seren:cake"));
@@ -224,7 +232,7 @@
   function pastry() {
     $("#pastryGrid").innerHTML = MENU.pastry.map((p) => `
       <article class="pcard" data-pid="${esc(p.id)}">
-        <div class="ph"><img src="${img(p.img)}" alt="${esc(p.name)}" loading="lazy">${p.hover ? `<img class="alt" src="${img(p.hover)}" alt=""><span class="peek">hover to cut open</span>` : ""}</div>
+        <div class="ph">${pic(p.img, "(max-width:760px) 45vw, 400px", p.name)}${p.hover ? `${pic(p.hover, "(max-width:760px) 45vw, 400px", "", 'class="alt" loading="lazy"')}<span class="peek">hover to cut open</span>` : ""}</div>
         <div class="row"><h3>${esc(p.name)}</h3>${addBtn(p.id)}</div>
         <p>${esc(p.desc)}</p>
       </article>`).join("");
@@ -232,10 +240,10 @@
 
   function gelato(kind) {
     const list = MENU.gelato[kind];
-    $("#scoops").innerHTML = list.map(([name, base, fleck, pic]) => {
+    $("#scoops").innerHTML = list.map(([name, base, fleck, cup]) => {
       const id = window.serenGelatoId(kind, name);
       return `<article class="scoop" data-pid="${esc(id)}">
-        ${pic && kind !== "bar" ? `<div class="cup"><img src="${img(pic)}" alt="${esc(name)} in a SEREN cup"></div>` : kind === "bar" ? `<div class="drop bar"><img src="${img(pic)}" alt="${esc(name)} gelato bar, whole and bitten"></div>`
+        ${cup && kind !== "bar" ? `<div class="cup">${pic(cup, "200px", `${name} in a SEREN cup`)}</div>` : kind === "bar" ? `<div class="drop bar">${pic(cup, "200px", `${name} gelato bar, whole and bitten`)}</div>`
           : `<div class="drop"><div class="ball" style="background:${esc(base)};--fleck:${esc(fleck)}"><i></i><b></b></div></div><div class="cone"></div>`}
         <h3>${esc(name)}</h3>${addBtn(id)}
       </article>`;
@@ -248,10 +256,10 @@
 
   function chocolates() {
     $("#bonbons").innerHTML = MENU.chocolates.bonbons.map((b) => `
-      <article class="bonbon" data-pid="${esc(b.id)}"><span class="bob"><img src="${img(b.img)}" alt="${esc(b.name)} bonbon" loading="lazy"></span><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p>
+      <article class="bonbon" data-pid="${esc(b.id)}"><span class="bob">${pic(b.img, "(max-width:760px) 45vw, 190px", `${b.name} bonbon`)}</span><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p>
       ${addBtn(b.id)}</article>`).join("");
     $("#truffles").innerHTML = MENU.chocolates.truffles.map((t) => `
-      <article class="truffle" data-pid="${esc(t.id)}"><img src="${img(t.img)}" alt="${esc(t.name)}" loading="lazy">
+      <article class="truffle" data-pid="${esc(t.id)}">${pic(t.img, "(max-width:760px) 45vw, 300px", t.name)}
       <div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${addBtn(t.id)}</div></article>`).join("");
   }
 
@@ -259,7 +267,7 @@
 
   function kitchen() {
     $("#slabs").innerHTML = MENU.focaccia.map((s) => `
-      <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph"><img src="${img(s.img)}" alt="${esc(s.name)} " loading="lazy"></div>
+      <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph">${pic(s.img, "(max-width:760px) 90vw, 400px", s.name)}</div>
       <div class="body"><h3>${mark(s.veg)}${esc(s.name)}</h3><p>${esc(s.desc)}</p>${addBtn(s.id)}</div></article>`).join("");
     $("#kmenu").innerHTML = MENU.kitchen.map((g) => `
       <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${it.thumb || it.img ? `<img class="kt" src="${img(`t-${it.thumb || it.img}`)}" alt="" loading="lazy" width="52" height="52">` : ""}${mark(it.veg)}<span>${esc(it.name)}</span>${DAILY.kitchenPrice(it.name) === null ? "" : `<b class="kp">${esc(money(DAILY.kitchenPrice(it.name) * 100))}</b>`}</li>`).join("")}</ul></div>`).join("");
@@ -311,7 +319,7 @@
     if (!items.length) {
       list.innerHTML = `<li class="empty" style="display:grid;border:0"><span class="hand">Your box is empty</span><span>Tap "+ Add to box" on anything you'd like.</span></li>`;
     } else {
-      list.innerHTML = items.map((i) => `<li>${i.photo ? `<img src="${esc(photoUrl(i.photo))}" alt="">` : i.img ? `<img src="${esc(img(i.img))}" alt="">` : `<img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">`}
+      list.innerHTML = items.map((i) => `<li>${i.photo ? `<img src="${esc(photoUrl(i.photo))}" alt="">` : i.img ? `<img src="${esc(thumb(i.img))}" alt="">` : `<img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">`}
         <span class="n">${esc(i.name)}${choiceList(i)}${linePrice(i)}</span>
         <span class="qty"><button type="button" data-q="${esc(i.key)}" data-d="-1" aria-label="One fewer ${esc(lineText(i))}">−</button><b>${esc(Number(i.qty) | 0)}</b><button type="button" data-q="${esc(i.key)}" data-d="1" aria-label="One more ${esc(lineText(i))}">+</button></span></li>`).join("");
     }
@@ -383,7 +391,7 @@
     el.hidden = !items.length || !pick.length;
     el.innerHTML = el.hidden ? "" : `<h3 class="also-h">Goes well with</h3><ul>${pick.map((c) => {
       const p = shop && shop.prices[c.id];
-      return `<li data-pid="${esc(c.id)}">${c.img ? `<img src="${esc(img(c.img))}" alt="" loading="lazy" width="56" height="56">` : ""}
+      return `<li data-pid="${esc(c.id)}">${c.img ? `<img src="${esc(thumb(c.img))}" alt="" loading="lazy" width="56" height="56">` : ""}
         <span class="also-n"><b>${esc(c.name)}</b>${p ? `<small>${esc(money(p.price))}</small>` : ""}</span>${addBtn(c.id)}</li>`;
     }).join("")}</ul>`;
   }

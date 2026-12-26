@@ -52,6 +52,7 @@ html[lang="ta"] .td-days button{font-size:13px}
 .cup-note{margin:-14px 0 26px;font-weight:600}
 .scoops{gap:38px 20px}
 .scoops .scoop{flex:0 1 180px;align-content:start}
+.scoop .cup{width:100%}
 .scoop .cup img{display:block;width:100%;height:auto;transition:rotate .5s var(--ease),translate .5s var(--ease);transform-origin:50% 100%}
 .scoop:hover .cup img{rotate:-5deg;translate:0 -6px}
 .scoop .drop.bar{width:170px;height:170px}
