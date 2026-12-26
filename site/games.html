@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lUa4KLokK0CrkQ1cqL8bMBK5E/eKNYQQnVAeYUOSxNk=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VSEw9qb37Sw5jIfaKiSmqlEzU/K7PDuaMp2BJSirzkA=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -782,7 +782,7 @@ html[lang="ta"] .gm-do .pill{font-size:13.5px}
 .ch-flip .ch-p{z-index:calc(7 - var(--y))}
 .ch-p b{position:absolute;inset:0}
 .ch-p b::before{content:"";position:absolute;left:4%;right:0;top:50%;height:42%;border-radius:50%;translate:3% 0;background:radial-gradient(closest-side,rgba(36,40,50,.5),transparent)}
-.ch-p img{position:absolute;left:-14%;width:128%;max-width:none;bottom:-2%;height:auto;transition:transform .2s}
+.ch-p img{position:absolute;left:-6%;width:112%;max-width:none;bottom:0;height:auto;transition:transform .2s}
 .ch-p.up{z-index:9}
 .ch-p.up img{animation:ch-hop .28s}
 @keyframes ch-hop{40%{transform:translateY(-14%)}}
@@ -3128,7 +3128,7 @@ window.SEREN_GAMES.add({
           });
           g.b.forEach((man, s) => {
             const im = man && ui.pic(picOf(man)); if (!im || !ui.ready(im)) return;
-            const w = q * 1.26, h = (w * im.naturalHeight) / im.naturalWidth; p.drawImage(im, x0 + (s & 7) * q + (q - w) / 2, y0 + (s >> 3) * q + q * 0.7 - h * 0.82, w, h);
+            const w = q * 1.12, h = (w * im.naturalHeight) / im.naturalWidth; p.drawImage(im, x0 + (s & 7) * q + (q - w) / 2, y0 + (s >> 3) * q + q * 0.7 - h * 0.82, w, h);
           });
         },
       };

@@ -102,7 +102,7 @@
           });
           g.b.forEach((man, s) => {
             const im = man && ui.pic(picOf(man)); if (!im || !ui.ready(im)) return;
-            const w = q * 1.26, h = (w * im.naturalHeight) / im.naturalWidth; p.drawImage(im, x0 + (s & 7) * q + (q - w) / 2, y0 + (s >> 3) * q + q * 0.7 - h * 0.82, w, h);
+            const w = q * 1.12, h = (w * im.naturalHeight) / im.naturalWidth; p.drawImage(im, x0 + (s & 7) * q + (q - w) / 2, y0 + (s >> 3) * q + q * 0.7 - h * 0.82, w, h);
           });
         },
       };
