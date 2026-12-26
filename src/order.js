@@ -57,13 +57,15 @@
     const o = data.order;
     const dine = o.mode === "dinein";
     const unpaid = o.status === "awaiting_payment";
+    const owes = !o.paid && ["on_tab", "preparing", "ready"].includes(o.status); // the counter sent it to the kitchen first
     const over = ["cancelled", "expired", "completed"].includes(o.status);
     const online = data.gateway ? "gateway" : data.pay ? "upi" : "";
-    const at = o.status === "payment_submitted" ? 0 : o.status === "completed" ? 9 : SHOP_STEPS.findIndex(([s]) => s === o.status);
+    const at = o.status === "payment_submitted" ? 0 : o.status === "completed" ? 9 : SHOP_STEPS.findIndex(([s]) => s === (o.status === "on_tab" ? "paid" : o.status));
     const [title, text] = {
       awaiting_payment: o.payAt === "counter" ? ["Pay at the counter", "Show this number at the counter. We start as soon as it is paid."] : ["Almost there", "We start making your order as soon as it is paid."],
       payment_submitted: ["Checking your payment", "We have your payment reference and are checking it now."],
       paid: ["Thank you, it's paid", dine ? "Your order is with the kitchen. We'll bring it to you." : o.collect ? "We'll have it ready for the time you chose. Show this number when you come." : "Your order is with the kitchen. We'll call your number."],
+      on_tab: ["Your order is in", "It's with the kitchen now."],
       preparing: ["Being made", dine ? "We'll bring it to you." : "We'll call your number when it is ready."],
       ready: ["Ready!", dine ? "It's on its way to you." : "Please collect it at the counter."],
       completed: ["Enjoy!", "Thank you for coming to SEREN."],
@@ -75,8 +77,9 @@
         <em><i>${esc(dine ? "Dine in" : "Takeaway")}</i>${dine && o.table ? ` · <i>${esc(`Table ${o.table}`)}</i>` : ""}${o.collect ? ` · <i>${esc(window.serenTimeLabel ? window.serenTimeLabel(o.collect) : o.collect)}</i>` : ""}</em></div>
       <h1 class="display">${esc(title)}</h1>
       <p class="op-msg">${esc(text)}</p>
-      ${over ? "" : `<ol class="steps four">${SHOP_STEPS.map(([, l], i) => `<li class="${i < at ? "was" : i === at ? "now" : ""}"><i></i>${esc(l)}</li>`).join("")}</ol>`}
-      ${unpaid && o.payAt === "counter" ? `<p class="os-due"><span>To pay</span><b>${esc(money(o.total))}</b></p>` : ""}
+      ${over ? "" : `<ol class="steps four">${SHOP_STEPS.map(([s, l], i) => [s, s === "paid" && owes ? "In the kitchen" : l, i]).map(([, l, i]) => `<li class="${i < at ? "was" : i === at ? "now" : ""}"><i></i>${esc(l)}</li>`).join("")}</ol>`}
+      ${owes ? `<p class="op-msg">Please pay at the counter before you leave.</p>` : ""}
+      ${owes || (unpaid && o.payAt === "counter") ? `<p class="os-due"><span>To pay</span><b>${esc(money(o.total))}</b></p>` : ""}
       ${unpaid && o.payAt !== "counter" && online === "gateway" ? `<button type="button" class="pill fill os-pay" data-pay>${esc(`Pay ${money(o.total)}`)}</button><p class="op-msg os-how">UPI, card or netbanking</p>` : ""}
       <div class="op-pay"></div>
       <p class="err" role="alert"></p>

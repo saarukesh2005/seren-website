@@ -15,6 +15,7 @@ jobs:
   # two jobs, as in GitHub's own Pages template: the deploy job only starts once the
   # uploaded site is fully saved (in one job the deploy sometimes looked for it too early)
   build:
+    if: github.repository == 'saarukesh2005/seren-website' # the private repository only keeps a copy
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
