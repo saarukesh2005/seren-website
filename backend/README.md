@@ -78,6 +78,8 @@ Food a café serves — dine-in, takeaway or delivery — is normally **restaura
 
 ## First-time setup (one time)
 
+On a Mac, double-click `backend/tools/go-live.command`: it does all of this and can be run again safely. By hand:
+
 ```bash
 cd backend
 npm install
