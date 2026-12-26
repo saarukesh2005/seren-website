@@ -1,0 +1,110 @@
+/* Phones and tablets: every animation of the computer version, built only from movement, turning, size and fading, which the
+   graphics chip plays without the page's script. src/phone.js adds "pm" to <html>, marks what arrives and measures distances.
+   Scroll-linked ones run on the browser's own scroll timeline; where that is missing src/phone.js moves the same keyframes. */
+
+/* ---------- the opening screen ---------- */
+.pm .hero{--bar:calc(100lvh - 100svh)} /* the browser's bar: the screen grows by this much when it hides, so the picture is that much taller */
+.pm .hero .h-stage{height:100lvh}
+.pm .hero-frame{view-timeline:--walk block}
+.pm .hero-frame::after{height:115svh}
+.pm .hero-word b{display:block;font:inherit}
+.pm .h-full{display:block;position:absolute;inset:0;z-index:3;background:url(img/room-tall.webp) 50% 50%/cover}
+.pm .h-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pm .h-room .sharp{display:none}
+.pm .hero.walk .room-card{visibility:visible}
+@media (max-width:860px){.pm .hero{--floor:calc(37svh + var(--bar))}.pm .h-copy{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--bar))}.pm .h-pick{bottom:calc(37svh*.6 + var(--bar))}}
+@keyframes k-room{to{scale:2.1}}
+@keyframes k-neon{0%{opacity:1}34%,100%{scale:1.7;opacity:0}}
+@keyframes k-full{0%,14%{opacity:0;scale:1.16}52%,100%{opacity:1;scale:1}}
+@keyframes k-left{36%,100%{translate:-90% 0;opacity:0}}
+@keyframes k-right{36%,100%{translate:90% 0;opacity:0}}
+@keyframes k-out{0%{visibility:visible}16%{opacity:0;translate:0 30px;visibility:visible}17%,100%{opacity:0;visibility:hidden}}
+@keyframes k-table{0%,3%{translate:0;animation-timing-function:ease-in}48%,100%{translate:0 135%}}
+@keyframes k-dish{0%,3%{translate:0;scale:1;animation-timing-function:ease-in}46%{translate:0 240%;scale:1.4;opacity:1}47%,100%{translate:0 240%;opacity:0}}
+@keyframes k-mark{0%,2%{translate:0;scale:1;animation-timing-function:ease-in-out}46%,54%{translate:0 var(--my,0);scale:2.2;animation-timing-function:ease-in-out}90%{translate:var(--lx,0) var(--ly,0);scale:var(--ls,1);opacity:1}90.1%,100%{translate:var(--lx,0) var(--ly,0);scale:var(--ls,1);opacity:0}}
+@keyframes k-turn{0%,2%{rotate:0deg;animation-timing-function:ease-in-out}86%,100%{rotate:360deg}}
+@keyframes k-hop{0%,28%{translate:0}42%{translate:0 -13%}56%{translate:0}68%{translate:0 -6%}80%,100%{translate:0}}
+@keyframes k-card{0%,54%{translate:0 102%;opacity:0;animation-timing-function:ease-out}62%{opacity:1}86%,100%{translate:0;opacity:1}}
+@keyframes k-seat{0%,90%{visibility:hidden}90.1%,100%{visibility:visible}}
+.pm .h-room{animation-name:k-room;transform-origin:50% 43%}.pm .h-neon{animation-name:k-neon;transform-origin:50% 60%}.pm .h-full{animation-name:k-full}
+.pm .hero-word .l{animation-name:k-left}.pm .hero-word .r{animation-name:k-right}
+.pm .h-copy,.pm .h-pick{animation-name:k-out}.pm .h-table{animation-name:k-table}.pm .h-dish{animation-name:k-dish;transform-origin:50% 100%}
+.pm .h-mark{animation-name:k-mark}.pm .mk-arc{animation-name:k-turn;transform-origin:46.4% 51.1%}.pm .mk-dot{animation-name:k-hop}
+.pm .room-card{animation-name:k-card}.pm .rc-mark{animation-name:k-seat}
+
+/* ---------- bomboloni ride past while the page scrolls down ---------- */
+.pm .slab{overflow:clip}
+.pm .ride{view-timeline:--ride block}
+.pm .ride .pin{position:sticky;top:0;height:100lvh;min-height:0;padding:74px 0 max(20px,100lvh - 100svh);gap:clamp(12px,2.4svh,28px)}
+.pm .ride .rail{width:max-content;overflow:visible;padding-right:var(--gutter-r);padding-bottom:0;gap:16px}
+.pm .ride .paper{flex-basis:min(66vw,300px);gap:6px;padding:14px 16px 16px}
+.pm .ride .paper .ph{aspect-ratio:auto;height:min(26svh,240px)}
+.pm .ride .head p{font-size:15px;line-height:1.45}
+html[lang="ta"].pm .ride .head p{font-size:14px;line-height:1.42}
+/* shorter screens: a whole card has to fit under the heading, or the ride is swiped by hand */
+@media (max-height:740px){.pm .ride .pin{padding-top:68px;gap:10px}.pm .ride .paper{flex-basis:min(74vw,300px);gap:4px;padding:10px 16px 12px}.pm .ride .paper .ph{height:20svh}}
+@media (max-height:655px){html[lang="ta"].pm .ride .paper .ph{height:16.5svh}}
+@media (max-height:600px){.pm .ride .head p{display:none}}
+@keyframes k-ride{0%,3%{translate:0}97%,100%{translate:calc(var(--far,0px)*-1) 0}}
+@keyframes k-roll{from{rotate:50deg}to{rotate:-50deg}}
+@keyframes k-sway{from{translate:0 var(--s,14px)}to{translate:0 calc(var(--s,14px)*-1)}}
+.pm .ride .rail{animation-name:k-ride}.pm .ride .ph img{animation-name:k-roll}.pm .ride .paper{animation-name:k-sway}.pm .ride .paper:nth-child(even){--s:-14px}
+
+/* ---------- small things tied to the scroll ---------- */
+.pm #entremets{view-timeline:--ent block}.pm #chocolates{view-timeline:--choc block}.pm .visit-pic{view-timeline:--visit block}
+@keyframes k-tilt{from{rotate:1 0 0 -7deg}to{rotate:0 1 0 -9deg}}
+@keyframes k-drip{from{scale:1 .35}to{scale:1 1.15}}
+@keyframes k-zoom{from{scale:1.15}to{scale:1}}
+@keyframes k-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pm #cakeStack{animation-name:k-tilt}.pm .choc .drip svg{animation-name:k-drip;transform-origin:50% 0}.pm .visit-pic img{animation-name:k-zoom}.pm #progress{animation-name:k-line}
+
+/* one second of paused time that src/phone.js moves by hand ... */
+.pm :is(.h-room,.h-neon,.h-full,.hero-word .l,.hero-word .r,.h-copy,.h-pick,.h-table,.h-dish,.h-mark,.mk-arc,.mk-dot,.room-card,.rc-mark,.ride .rail,.ride .ph img,.ride .paper,#cakeStack,.choc .drip svg,.visit-pic img,#progress){animation-duration:1s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused}
+/* ... or, in newer browsers, the scroll itself */
+@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
+  .pm :is(.h-room,.h-neon,.h-full,.hero-word .l,.hero-word .r,.h-copy,.h-pick,.h-table,.h-dish,.h-mark,.mk-arc,.mk-dot,.room-card,.rc-mark,.ride .rail,.ride .ph img,.ride .paper,#cakeStack,.choc .drip svg,.visit-pic img,#progress){animation-duration:auto;animation-play-state:running}
+  .pm :is(.h-room,.h-neon,.h-full,.hero-word .l,.hero-word .r,.h-copy,.h-pick,.h-table,.h-dish,.h-mark,.mk-arc,.mk-dot,.room-card,.rc-mark){animation-timeline:--walk;animation-range:contain 0% contain 100%}
+  .pm .ride :is(.rail,.ph img,.paper){animation-timeline:--ride;animation-range:contain 0% contain 100%}
+  .pm #cakeStack{animation-timeline:--ent;animation-range:cover 0% cover 100%}
+  .pm .choc .drip svg{animation-timeline:--choc;animation-range:entry 0% entry 100%}
+  .pm .visit-pic img{animation-timeline:--visit;animation-range:cover 0% cover 70%}
+  .pm #progress{animation-timeline:scroll(root block);animation-range:normal}
+}
+
+/* ---------- arrivals: each kind in its own way, started the moment it comes into view ---------- */
+@keyframes in-rise{from{opacity:0;translate:0 40px}12%{opacity:1}}
+@keyframes in-side{from{opacity:0;translate:60px 0}12%{opacity:1}}
+@keyframes in-left{from{opacity:0;translate:-34px 0}12%{opacity:1}}
+@keyframes in-letter{from{opacity:0;translate:0 90%;rotate:8deg}12%{opacity:1}}
+@keyframes in-roll{from{opacity:0;translate:var(--from,-180px) 0}12%{opacity:1}}
+@keyframes in-turn{from{rotate:var(--turn,-300deg)}}
+@keyframes in-card{from{opacity:0;translate:0 80px;rotate:var(--tilt,-3deg)}12%{opacity:1}}
+@keyframes in-spin{from{opacity:0;rotate:80deg;scale:.7}12%{opacity:1}}
+@keyframes in-cup{from{opacity:0;translate:0 -64px;rotate:var(--tilt,-9deg)}12%{opacity:1}}
+@keyframes in-bonbon{from{opacity:0;translate:0 110px;rotate:var(--tilt,-20deg)}12%{opacity:1}}
+@keyframes in-croissant{from{opacity:0;translate:0 70px;rotate:-28deg;scale:.8}12%{opacity:1}}
+@keyframes in-choux{from{opacity:0;scale:.8 .25}12%{opacity:1}45%{scale:.94 1.1}70%{scale:1.03 .96}}
+@keyframes in-fleurs{from{opacity:0;rotate:-170deg;scale:.3}12%{opacity:1}}
+@keyframes in-madeleine{from{opacity:0;translate:-100px 0;rotate:-18deg}12%{opacity:1}}
+@keyframes in-toast{from{opacity:0;translate:0 110px}12%{opacity:1}}
+@keyframes in-ent{from{opacity:0;translate:0 -44px;scale:1.12}12%{opacity:1}}
+@keyframes bob{to{translate:0 -14px}}
+[data-in]{animation:.85s cubic-bezier(.16,.84,.3,1) var(--wait,0s) backwards}
+[data-in=rise]{animation-name:in-rise}[data-in=side]{animation-name:in-side}[data-in=left]{animation-name:in-left;animation-duration:.6s}
+[data-in=letter]{animation-name:in-letter}
+[data-in=roll]{animation-name:in-roll;animation-duration:1.4s}[data-in=roll]>img:not(.alt){animation:in-turn 1.6s cubic-bezier(.16,.84,.3,1) var(--wait,0s) backwards}
+[data-in=card]{animation-name:in-card;animation-duration:1s}[data-in=spin]{animation-name:in-spin;animation-duration:1.3s}
+[data-in=cup],[data-in=toast],[data-in=croissant],[data-in=bounce]{animation-duration:1s;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+[data-in=cup]{animation-name:in-cup;transform-origin:50% 100%}[data-in=toast]{animation-name:in-toast}[data-in=croissant]{animation-name:in-croissant}[data-in=bounce]{animation-name:in-letter}
+[data-in=bonbon]{animation-name:in-bonbon;animation-duration:1.1s}
+[data-in=choux]{animation-name:in-choux;animation-duration:1.1s;transform-origin:50% 90%}[data-in=fleurs]{animation-name:in-fleurs;animation-duration:1.3s}
+[data-in=madeleine]{animation-name:in-madeleine}[data-in=ent]{animation-name:in-ent}
+.pm .bonbon .bob{animation:bob 2.2s ease-in-out infinite alternate paused}.pm .bonbon .bob.seen{animation-play-state:running}
+.pm .bonbon:nth-child(2n) .bob{animation-duration:2.6s}.pm .bonbon:nth-child(3n) .bob{animation-duration:3s}
+.pm .marquee .lean{transition:transform .4s cubic-bezier(.2,.8,.3,1)}
+
+/* blurs and picture shadows are worked out again for every frame on phones: painted ones look the same */
+.pm .paper .ph img,.pm .bonbon img{filter:none}
+.pm .bonbon .bob{position:relative;will-change:auto}
+.pm .bonbon .bob::after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:-9%;height:22%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+.pm :is(.cookie .disc::after,.fruit-view .shade,.h-dish .shade,.cake .plate){filter:none;background:radial-gradient(closest-side,rgba(36,51,59,.4),rgba(36,51,59,.22) 55%,transparent)}

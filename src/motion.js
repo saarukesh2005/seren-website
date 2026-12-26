@@ -18,7 +18,7 @@
   const whileSeen = (el, tween) => { tween.pause(); new IntersectionObserver(([e]) => tween.paused(!e.isIntersecting), { rootMargin: "80px" }).observe(el); };
 
   // Phones and tablets: a finger must move the page directly. Lenis listens to every touch and makes the browser wait for it,
-  // so it only runs with a mouse; phones also get their own, lighter movements (onPhone).
+  // so it only runs with a mouse. The animations of phones are in src/phone.js and src/phone.css.
   const TOUCH = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
   /* ---------- smooth scroll ---------- */
@@ -48,6 +48,7 @@
     const letters = gsap.utils.toArray(".hero-word > *");
     const neon = gsap.utils.toArray(".h-neon i");
     hero.classList.add("walk");
+    if (TOUCH) window.SEREN_PHONE.split(letters); // the logo and the letters in layers of their own
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
     // the sign flickers on, line by line, the letters rise behind it and the table is set
     neon.forEach((line, i) => tl.fromTo(line, { opacity: 0 }, { keyframes: { opacity: [0, 0.8, 0.15, 1] }, duration: 0.55, ease: "none" }, 0.1 + i * 0.16));
@@ -64,32 +65,16 @@
     const mark = document.getElementById("hMark"), card = hero.querySelector(".room-card"), seat = hero.querySelector(".rc-mark");
     // the opening and the scrolling each move their own layer of the arc and the dot, so they never fight
     const layer = (sel) => { const el = mark.querySelector(sel), g = document.createElementNS("http://www.w3.org/2000/svg", "g"); el.replaceWith(g); g.append(el); return g; };
-    const arc = layer(".m-arc"), dot = layer(".m-dot");
+    const arc = !TOUCH && layer(".m-arc"), dot = !TOUCH && layer(".m-dot");
     const box = () => ({ x: hero.clientWidth / 2, y: mark.parentNode.offsetTop + parseFloat(getComputedStyle(mark).top) + mark.clientHeight / 2 });
     const landX = () => card.offsetLeft + seat.offsetLeft + seat.offsetWidth / 2 - box().x;
     const landY = () => card.offsetTop + seat.offsetTop + seat.offsetHeight / 2 - box().y;
     const nearNav = (st) => { nav.classList.toggle("solid", st.progress > 0.5); hero.dataset.p = st.progress.toFixed(2); };
     // The browser itself holds the opening screen in place (position: sticky), which does not shake on phones as a scripted pin does.
     const frame = document.createElement("div"); frame.className = "hero-frame"; hero.replaceWith(frame); frame.append(hero);
-    if (TOUCH) walkOnPhone(); else walkThrough();
+    if (TOUCH) { window.SEREN_PHONE.walk({ hero, frame, letters, left, nav, box, landX, landY, mark, seat }); wobble(letters); return; }
+    walkThrough();
 
-    // Phones: only layers that move or fade, nothing that has to be painted again while the finger scrolls.
-    function walkOnPhone() {
-      const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: frame, start: "top top", end: () => `+=${frame.offsetHeight - hero.offsetHeight}`, scrub: 0.15, invalidateOnRefresh: true, onUpdate: nearNav, onLeaveBack: nearNav } });
-      walk.to(".h-room", { scale: 1.7, duration: 0.5, ease: "power1.in", transformOrigin: "50% 43%" }, 0) // the middle of the arch
-        .to(".h-neon", { scale: 1.7, duration: 0.5, ease: "power1.in", transformOrigin: "50% 60%" }, 0)
-        .to(".h-neon", { opacity: 0, duration: 0.3 }, 0.06)
-        .fromTo(".h-full", { opacity: 0, scale: 1.14 }, { opacity: 1, scale: 1, duration: 0.42 }, 0.16)
-        .fromTo(letters.slice(0, left), { xPercent: 0, opacity: 1 }, { xPercent: -60, opacity: 0, duration: 0.32, immediateRender: false }, 0)
-        .fromTo(letters.slice(left), { xPercent: 0, opacity: 1 }, { xPercent: 60, opacity: 0, duration: 0.32, immediateRender: false }, 0)
-        .to(".h-copy, .h-pick", { autoAlpha: 0, y: 30, duration: 0.16 }, 0)
-        .to(".h-table", { yPercent: 130, duration: 0.42, ease: "power1.in" }, 0.03)
-        .to(".h-dish", { yPercent: 230, duration: 0.42, ease: "power1.in" }, 0.03).set(".h-dish", { autoAlpha: 0 }, 0.46)
-        .to(mark, { scale: 1.7, y: () => hero.clientHeight * 0.36 - box().y, duration: 0.42, ease: "power1.inOut" }, 0.02)
-        .fromTo(".room-card", { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.3, ease: "power2.out" }, 0.54)
-        .to(mark, { scale: () => seat.offsetHeight / mark.clientHeight, x: landX, y: landY, duration: 0.34, ease: "power1.inOut" }, 0.5)
-        .set(mark, { autoAlpha: 0 }, 0.86).set(seat, { visibility: "visible" }, 0.86).to({}, { duration: 0.14 }, 0.86);
-    }
     function walkThrough() {
       const walk = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: frame, start: "top top", end: () => `+=${frame.offsetHeight - hero.offsetHeight}`, scrub: FOLLOW, invalidateOnRefresh: true, onUpdate: nearNav, onLeaveBack: nearNav } });
       walk.to(".h-room", { "--k": 1, duration: 0.6, ease: "power1.in" }, 0)
@@ -132,28 +117,31 @@
   const graphemes = (s) => (segmenter ? [...segmenter.segment(s)].map((x) => x.segment) : [...s]);
 
   /* ---------- big headings rise letter by letter (whole words never split across lines) ---------- */
+  function lettersOf(h) {
+    const label = h.textContent.replace(/\s+/g, " ").trim();
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((word) => {
+            if (!word) return;
+            if (!word.trim()) { frag.appendChild(document.createTextNode(" ")); return; }
+            const w = document.createElement("span"); w.className = "wd";
+            graphemes(word).forEach((ch) => { const s = document.createElement("span"); s.className = "ch"; s.style.display = "inline-block"; s.textContent = ch; w.appendChild(s); });
+            frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+      });
+    };
+    walk(h);
+    h.setAttribute("aria-label", label);
+    [...h.children].forEach((c) => c.setAttribute("aria-hidden", "true"));
+    return h.querySelectorAll(".ch");
+  }
   function headings() {
     document.querySelectorAll(".head h2.display").forEach((h) => {
-      const label = h.textContent.replace(/\s+/g, " ").trim();
-      const walk = (node) => {
-        [...node.childNodes].forEach((n) => {
-          if (n.nodeType === 3) {
-            const frag = document.createDocumentFragment();
-            n.textContent.split(/(\s+)/).forEach((word) => {
-              if (!word) return;
-              if (!word.trim()) { frag.appendChild(document.createTextNode(" ")); return; }
-              const w = document.createElement("span"); w.className = "wd";
-              graphemes(word).forEach((ch) => { const s = document.createElement("span"); s.className = "ch"; s.style.display = "inline-block"; s.textContent = ch; w.appendChild(s); });
-              frag.appendChild(w);
-            });
-            n.replaceWith(frag);
-          } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
-        });
-      };
-      walk(h);
-      h.setAttribute("aria-label", label);
-      [...h.children].forEach((c) => c.setAttribute("aria-hidden", "true"));
-      gsap.from(h.querySelectorAll(".ch"), {
+      gsap.from(lettersOf(h), {
         yPercent: 100, opacity: 0, rotate: 8, duration: 0.9, ease: "expo.out", stagger: 0.025,
         scrollTrigger: { trigger: h, start: "top 85%" },
       });
@@ -161,8 +149,7 @@
   }
 
   /* ---------- intro: words light up as you read, numbers count up ---------- */
-  function intro() {
-    const p = document.querySelector("[data-words]");
+  function wordsOf(p) {
     const words = [];
     [...p.childNodes].forEach((n) => {
       if (n.nodeType !== 3) { n.classList.add("w"); words.push(n); return; }
@@ -174,15 +161,20 @@
       n.replaceWith(frag);
     });
     p.classList.add("js-words");
+    return words;
+  }
+  function countUp(el, scrollTrigger) {
+    const n = { v: 0 }, end = Number(el.dataset.count);
+    gsap.to(n, { v: end, duration: 1.6, ease: "power2.out", onUpdate: () => { const t = String(Math.round(n.v)); if (el.textContent !== t) el.textContent = t; }, scrollTrigger });
+  }
+  function intro() {
+    const p = document.querySelector("[data-words]"), words = wordsOf(p);
     ScrollTrigger.create({
       trigger: p, start: "top 80%", end: "bottom 45%", scrub: true,
       onUpdate: (st) => { const k = Math.round(st.progress * words.length); words.forEach((w, i) => w.classList.toggle("on", i < k)); },
     });
     gsap.from(".intro .meta div", { y: 30, opacity: 0, stagger: 0.08, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: ".intro .meta", start: "top 90%" } });
-    document.querySelectorAll("[data-count]").forEach((el) => {
-      const n = { v: 0 }, end = Number(el.dataset.count);
-      gsap.to(n, { v: end, duration: 1.6, ease: "power2.out", onUpdate: () => { const t = String(Math.round(n.v)); if (el.textContent !== t) el.textContent = t; }, scrollTrigger: { trigger: el, start: "top 92%" } });
-    });
+    document.querySelectorAll("[data-count]").forEach((el) => countUp(el, { trigger: el, start: "top 92%" }));
   }
 
   /* ---------- bomboloni: horizontal pinned rail ---------- */
@@ -345,36 +337,10 @@
     gsap.from(".visit-pic img", { scale: 1.15, ease: "none", scrollTrigger: { trigger: ".visit-pic", start: "top bottom", end: "bottom 40%", scrub: true } });
   }
 
-  /* ---------- phones: each kind still arrives in its own way, but as one short movement of its own ----------
-     Everything stands in its place from the start. A movement begins just before its dessert comes into view, and is left out
-     when a fast swipe is already past it, so nothing is ever missing or jumps. */
-  function onPhone() {
-    const KINDS = [
-      [".cookie .disc", "roll"], [".slab-card .ph img", "spin"], [".pcard .ph img:not(.alt)", "puff"], [".scoop .cup, .scoop .drop", "drop"],
-      [".truffle > img, .bonbon .bob, .paper .ph", "puff"], ["#fruitView .dish img, #entPic img", "drop"], ["#fruitList button, #entTabs button", "side"],
-      [".head h2, .intro p, .intro .meta div, .td-g, .g-facts div, #kmenu > div, .slab-card .body", "rise"],
-    ];
-    const start = new IntersectionObserver((seen) => seen.forEach((e) => {
-      if (!e.isIntersecting) return;
-      start.unobserve(e.target);
-      if (e.boundingClientRect.top > window.innerHeight * 0.8) e.target.dataset.in = e.target.arrives;
-    }), { rootMargin: "0px 0px 6% 0px" });
-    const near = new IntersectionObserver((seen) => seen.forEach((e) => { // pictures are fetched well before the finger gets there
-      if (e.isIntersecting) { near.unobserve(e.target); e.target.loading = "eager"; }
-    }), { rootMargin: "2400px 0px" });
-    const watch = (root) => {
-      KINDS.forEach(([sel, how]) => root.querySelectorAll(sel).forEach((el) => { el.arrives = how; start.observe(el); }));
-      root.querySelectorAll('img[loading="lazy"]').forEach((im) => near.observe(im));
-    };
-    watch(document);
-    const again = (sel, how) => document.querySelectorAll(sel).forEach((el) => { el.dataset.in = how; }); // after a tap on another flavour
-    document.addEventListener("seren:fruit", (e) => fruitIn(e.detail.id));
-    document.addEventListener("seren:cake", () => again("#entPic img, #cakeStack .layer", "drop"));
-    document.addEventListener("seren:scoops", () => watch(document.getElementById("scoops")));
-  }
-
   heroIntro();
-  if (TOUCH) onPhone(); else { headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); visit(); footer(); }
+  if (TOUCH) window.SEREN_PHONE.start({ lettersOf, wordsOf, countUp, fruitIn, stackCake }); else { headings(); intro(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato(); chocolates(); kitchen(); visit(); footer(); }
+
+  if (TOUCH) return; // nothing there is measured by ScrollTrigger
 
   // Pictures keep their place before they load, so trigger points are only re-measured when the page's height really
   // changes (another language, more gelato, a closed day), and never in the middle of a scroll: that is what stutters.

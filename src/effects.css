@@ -52,18 +52,3 @@ html.box-open,html.lenis-stopped{overflow:hidden}
 @media (max-width:600px){.pal-btn{bottom:calc(92px + env(safe-area-inset-bottom,0px))}.pal-panel{bottom:calc(142px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){.cursor{display:none}.has-cursor,.has-cursor a,.has-cursor button{cursor:auto}}
 
-/* ---------- phones: short movements that the graphics chip plays on its own, and no live blurs (src/motion.js, onPhone) ---------- */
-@keyframes in-rise{from{opacity:.3;translate:0 28px}}
-@keyframes in-roll{from{opacity:.3;translate:-34% 0;rotate:-150deg}}
-@keyframes in-spin{from{opacity:.3;rotate:-48deg;scale:.86}}
-@keyframes in-drop{from{opacity:.3;translate:0 -30px;rotate:6deg}60%{translate:0 0;rotate:-2deg}}
-@keyframes in-puff{from{opacity:.3;scale:.86 .6}60%{scale:.98 1.05}}
-@keyframes in-side{from{opacity:.3;translate:44px 0}}
-[data-in]{animation:.7s cubic-bezier(.2,.8,.3,1) 1 both}
-[data-in=rise]{animation-name:in-rise}[data-in=roll]{animation-name:in-roll;animation-duration:1s}[data-in=spin]{animation-name:in-spin;animation-duration:.9s}
-[data-in=drop]{animation-name:in-drop;transform-origin:50% 100%}[data-in=puff]{animation-name:in-puff;transform-origin:50% 90%}[data-in=side]{animation-name:in-side}
-@media (hover:none) and (pointer:coarse){
-  .paper .ph img,.bonbon img{filter:none}
-  .bonbon .bob{will-change:auto}
-  .cookie .disc::after,.fruit-view .shade,.h-dish .shade,.cake .plate{filter:none;background:radial-gradient(closest-side,rgba(36,51,59,.4),rgba(36,51,59,.22) 55%,transparent)}
-}
