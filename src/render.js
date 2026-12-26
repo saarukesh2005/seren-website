@@ -22,7 +22,7 @@
 
   // The menu without the products SEREN has no current price for. The catalog itself keeps them, so ids stay stable.
   function onPriceList(menu) {
-    const priced = (list) => list.filter((p) => DAILY.priceOf(p.id) !== null);
+    const priced = (list) => list.filter((p) => DAILY.onMenu(p.id));
     const flavours = (kind) => menu.gelato[kind].filter(([name]) => DAILY.priceOf(window.serenGelatoId(kind, name)) !== null);
     return {
       ...menu,
@@ -152,6 +152,7 @@
   // Items the price list doesn't have, and chocolates and slabs (not part of the daily plan), get no label.
   const NO_DAY_LABEL = new Set(["chocolates", "focaccia"]);
   function availText(id) {
+    if (DAILY.askPrice(id) && !(window.SEREN_SHOP && window.SEREN_SHOP.prices[id])) return "Ask us for the price";
     const w = DAILY.when(id, DAILY.dayIndex());
     if (w) return w.today ? "On today's menu" : `Back on ${DAILY.DAY_NAMES[w.next]}`;
     return DAILY.priceOf(id) !== null && !NO_DAY_LABEL.has(CAT.get(id).category) ? "Resting this week" : "";
@@ -172,7 +173,7 @@
 
   /* ---------- sections ---------- */
   function marquee() {
-    const words = ["Bomboloni", "Entremets", "Illusory fruit", "Gelato", "Cookies", "Bonbons", "Choux", "Focaccia"];
+    const words = ["Bomboloni", "Entremets", "Illusory fruit", "Gelato", "Cookies", "Trifles", "Bonbons", "Choux", "Focaccia"];
     const one = words.map((w) => `<span>${esc(w)}<svg aria-hidden="true"><use href="#mark"/></svg></span>`).join("");
     $("#marquee").innerHTML = one + one;
   }

@@ -1,6 +1,6 @@
 /* The phone menu (menu.html), opened by the shop's QR codes and NFC tags.
    The "Today" tab is filled by today.js. This file adds the picture of the day's pick and the "Full menu" tab:
-   every priced product of the website, the drinks, trifles, pizzas and kitchen dishes, and when each one is on. */
+   every priced product of the website, the starters, pizzas and drinks, and when each one is on. */
 (function () {
   "use strict";
   const D = window.SEREN_DAILY;
@@ -15,27 +15,29 @@
 
   /* ---------- everything, in sections ---------- */
   const fromCatalog = (category, keep = () => true) => window.SEREN_CATALOG
-    .filter((c) => c.category === category && D.priceOf(c.id) !== null && keep(c))
+    .filter((c) => c.category === category && D.onMenu(c.id) && keep(c))
     .map((c) => ({ id: c.id, name: c.name.replace(/ (illusory fruit|gelato bar|gelato|sorbet|cookie|bonbon|slab)$/, ""), desc: DESC.get(c.id), price: D.priceOf(c.id), pic: c.img, veg: c.veg }));
   const fromPlan = (group) => D.items.filter((it) => it.group === group && !it.id).map((it) => ({ oid: it.oid, name: it.name, desc: it.note, price: it.price, pic: it.pic, veg: it.veg, on: it.on }));
-  const kitchen = M.kitchen.flatMap((g) => g.items).filter((it) => D.kitchenPrice(it.name) !== null)
-    .map((it) => ({ name: it.name, price: D.kitchenPrice(it.name), pic: it.thumb || it.img, veg: it.veg, ask: true }));
-  const savoury = fromPlan("Savoury");
-  const inPlan = new Set(savoury.map((it) => it.pic)); // arancini are in the daily plan and in the kitchen list
+  const pastry = (re) => fromCatalog("pastry", (c) => re.test(c.id));
   const SECTIONS = [
     ["Illusory fruit", fromCatalog("fruit")],
-    ["Entremets", fromCatalog("entremets")],
-    ["Pastry", fromCatalog("pastry")],
-    ["Bomboloni", fromCatalog("bomboloni")],
+    ["Petit gâteau", [...fromCatalog("entremets"), ...pastry(/^(ent|log)-/)]],
+    ["Trifles", fromCatalog("trifles")],
+    ["Choux", pastry(/^choux-/)],
+    ["Cakes", fromCatalog("cakes")],
+    ["Croissants", pastry(/^croissant-/)],
+    ["Madeleines", pastry(/^madeleine-/)],
+    ["Les Fleurs", pastry(/^fleurs-/)],
     ["Cookies", fromCatalog("cookies")],
-    ["Trifles", fromPlan("Trifles & warm desserts")],
+    ["Bomboloni", fromCatalog("bomboloni")],
     ["Gelato", fromCatalog("gelato", (c) => !/^gelato-(bar|sorbet)-/.test(c.id))],
     ["Sorbet", fromCatalog("gelato", (c) => c.id.startsWith("gelato-sorbet-"))],
     ["Gelato bars", fromCatalog("gelato", (c) => c.id.startsWith("gelato-bar-"))],
-    ["Chocolates", [...fromPlan("Chocolates"), ...fromCatalog("chocolates")]],
+    ["French toast", pastry(/^toast-/)],
+    ["Starters", fromPlan("Savoury")],
     ["Focaccia", fromCatalog("focaccia")],
     ["Pizza", fromPlan("Pizza")],
-    ["Kitchen", [...savoury, ...kitchen.filter((it) => !inPlan.has(it.pic))]],
+    ["Chocolates", [...fromPlan("Chocolates"), ...fromCatalog("chocolates")]],
     ["Hot chocolate", fromPlan("Hot chocolate")],
     ["Cold drinks", fromPlan("Cold drinks")],
   ].filter(([, items]) => items.length);
@@ -43,7 +45,7 @@
   function whenOn(it, day) {
     const sold = window.SEREN_SHOP && window.SEREN_SHOP.prices[it.id || it.oid];
     if (sold && (!sold.available || sold.left === 0)) return { label: "Sold out today", rank: 2 };
-    if (it.ask) return { label: "Ask us today", rank: 1 };
+    if (it.price === null && !sold) return { label: "Ask us for the price", rank: 1 };
     const next = it.on ? [0, 1, 2, 3, 4, 5, 6].find((n) => it.on[(day + n) % 7]) : undefined;
     const w = it.id ? D.when(it.id, day) : { today: next === 0, next: (day + next) % 7 };
     if (!w && /^(truffle|bonbon|slab)-/.test(it.id)) return { label: "Ask us today", rank: 1 }; // not part of the daily plan
@@ -57,7 +59,7 @@
   const priceNow = (it) => { const p = window.SEREN_SHOP && window.SEREN_SHOP.prices[it.id || it.oid]; return p ? p.price / 100 : it.price; };
   const row = (it) => `<li class="w${it.when.rank}"><img class="td-pic" src="img/t-${esc(it.pic)}.webp" alt="" width="84" height="84" loading="lazy">
     <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.desc ? `<small class="mp-d">${esc(it.desc)}</small>` : ""}<em class="mp-w">${esc(it.when.label)}</em></span></span>
-    <span class="td-p">₹${priceNow(it).toLocaleString("en-IN")}${it.when.rank === 0 && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.id || it.oid) : ""}</span></li>`;
+    <span class="td-p">${priceNow(it) === null ? "" : `₹${priceNow(it).toLocaleString("en-IN")}`}${it.when.rank === 0 && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.id || it.oid) : ""}</span></li>`;
 
   function showEverything() {
     const day = D.dayIndex();

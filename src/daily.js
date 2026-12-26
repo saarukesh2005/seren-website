@@ -1,5 +1,6 @@
 /* The menu that changes every day, and the menu prices.
-   Source: SEREN_Rotating_Menu_and_Forecast.xlsx (sheet "2 Menu plan") and SEREN_New_Menu_Prices.xlsx, 23 Dec 2026.
+   Source: SEREN_Rotating_Menu_and_Forecast.xlsx (sheet "2 Menu plan") and SEREN_New_Menu_Prices.xlsx, 23 Dec 2026,
+   cut down to the final menu of 26 Dec 2026.
 
    To change what is on: edit an item's days below ("daily", or the days in a row, e.g. "Thu Fri Sat Sun"),
    run `node tools/dailytest.mjs`, then rebuild (`python3 -I tools/build.py`) and push.
@@ -15,7 +16,7 @@
   const GROUPS = [
     { group: "Showpiece desserts", items: [
       { name: "Mango Trompe-l'oeil", price: 430, days: "daily", id: "fruit-mango" },
-      { name: "Coffee Bean Trompe-l'oeil", price: 400, days: "Sat Sun Mon Tue", id: "fruit-coffee" },
+      { name: "Coffee Trompe-l'oeil", price: 400, days: "Sat Sun Mon Tue", id: "fruit-coffee" },
       { name: "Tender Coconut Trompe-l'oeil", price: 400, days: "Thu Fri Sat Sun", id: "fruit-coconut" },
       { name: "Hazelnut Symphony", price: 380, days: "Tue Wed Thu Fri", id: "ent-hazelnut" },
       { name: "Tiramisu", note: "Petit gâteau", price: 330, days: "Mon Tue Wed", id: "ent-tiramisu" },
@@ -37,10 +38,10 @@
     ] },
     { group: "Trifles & warm desserts", items: [
       { name: "Classic French Toast", price: 380, days: "Fri Sat Sun", id: "toast-classic" },
-      { name: "Dark Chocolate & Hazelnut Praline Trifle", price: 440, days: "Thu Fri Sat", pic: "trifle-hazelnut" },
-      { name: "Salted Caramel Trifle", price: 350, days: "Mon Tue Wed", pic: "trifle-caramel" },
-      { name: "Toasted White Chocolate & Sea Salt Trifle", price: 350, days: "Wed Thu Fri", pic: "trifle-white" },
-      { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon", pic: "trifle-cookies" },
+      { name: "Dark Chocolate & Hazelnut Praline Trifle", price: 440, days: "Thu Fri Sat", id: "trifle-hazelnut" },
+      { name: "Salted Caramel Trifle", price: 350, days: "Mon Tue Wed", id: "trifle-caramel" },
+      { name: "Toasted White Chocolate & Sea Salt Trifle", price: 350, days: "Wed Thu Fri", id: "trifle-white" },
+      { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon", id: "trifle-cookies" },
     ] },
     { group: "Gelato & sorbet", items: [
       { name: "Fior di Latte", note: "cup", price: 200, days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
@@ -57,14 +58,15 @@
       { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false, id: "sando-chicken" },
       { name: "Truffle-Mushroom Philly Focaccia Sando", price: 390, days: "Sun Mon Tue Wed", id: "sando-mushroom" },
       { name: "Mushroom Arancini, Aioli", note: "3 pieces", price: 430, days: "Thu Fri Sat Sun", veg: true, pic: "arancini" },
-      { name: "Podi Ghee Garlic Bread", price: 240, days: "Tue Wed Thu", pic: "podi-garlic" },
-      { name: "Korean Cream Cheese Garlic Bread", price: 370, days: "Fri Sat Sun Mon", pic: "korean-garlic" },
-      { name: "Chips & French Onion Dip", price: 240, days: "daily", pic: "onion-dip" },
+      { name: "French Onion Mousse & Potato Chips", price: 240, days: "daily", pic: "onion-dip" },
     ] },
     { group: "Pizza", items: [
       { name: "Margherita", note: "10-inch", price: 540, days: "daily", pic: "pizza-margherita", veg: true },
       { name: "Peri Peri Paneer & Onion Jam", note: "10-inch", price: 570, days: "Mon Tue Wed Thu", veg: true, pic: "pizza-paneer" },
       { name: "Black Pepper Chicken & Charred Onion", note: "10-inch", price: 600, days: "Thu Fri Sat Sun", veg: false, pic: "pizza-pepper" },
+      { name: "Roasted Garlic Chicken & Jalapeño", note: "10-inch", price: 640, days: "Mon Tue Wed", veg: false, pic: "pizza-garlic" },
+      { name: "Seasonal Vegetable Supreme", note: "10-inch", price: 500, days: "Fri Sat Sun", veg: true, pic: "pizza-veg" },
+      { name: "Lamb Keema & Cool Mint Labneh", note: "10-inch", price: 710, days: "Fri Sat Sun", veg: false, pic: "pizza-lamb" },
     ] },
     { group: "Chocolates", items: [
       { name: "Bonbon Box", note: "6 pieces", price: 590, days: "daily", pic: "bonbon-box" },
@@ -78,10 +80,11 @@
       { name: "Chocolate Milk", price: 320, days: "Thu Fri Sat Sun", pic: "choc-milk" },
       { name: "Strawberry Milk", price: 300, days: "Sat Sun Mon", pic: "strawberry-milk" },
       { name: "Salted Caramel Milk", price: 220, days: "Mon Tue Wed Thu", pic: "caramel-milk" },
-      { name: "Virgin Mojito", price: 200, days: "Thu Fri Sat Sun", pic: "mojito" },
+      { name: "Banana Milk", price: 270, days: "Tue Wed Thu", pic: "banana-milk" },
+      { name: "Peach Milk", price: 320, days: "Fri Sat Sun Mon", pic: "peach-milk" },
+      { name: "Pistachio Milk", price: 450, days: "Fri Sat Sun", pic: "pistachio-milk" },
+      { name: "Raspberry Lemonade", price: 320, days: "Thu Fri Sat Sun", pic: "raspberry-lemonade" },
       { name: "Peach Iced Tea", price: 200, days: "Mon Tue Wed Thu", pic: "peach-tea" },
-      { name: "Lychee Lemonade", price: 270, days: "Tue Wed Thu", pic: "lychee-lemonade" },
-      { name: "Mango Passion Cooler", price: 390, days: "Fri Sat Sun Mon", pic: "mango-passion" },
       { name: "Soft Drink", note: "Coke, Diet Coke or Sprite Zero", choose: ["Drink", "Coke", "Diet Coke", "Sprite Zero"], price: 110, days: "daily", pic: "soft-drink" },
     ] },
   ];
@@ -115,29 +118,14 @@
     "ent-whitebiscoff": 350,
     "gelato-signature-mango-cream-cheese": 340, "gelato-signature-caramelised-pineapple": 270,
     "gelato-signature-lotus-biscoff": 340, "gelato-signature-honey-caramelised-peach": 290,
-    "gelato-classic-coconut": 290, "gelato-classic-strawberry": 350, "gelato-classic-jackfruit": 310,
+    "gelato-classic-coconut": 290, "gelato-classic-strawberry": 350, "gelato-signature-jackfruit": 310,
     "gelato-sorbet-peach": 220, "gelato-sorbet-strawberry-mint": 230, "gelato-sorbet-pineapple": 230,
     "truffle-classic": 90, "truffle-praline": 110,
     "bonbon-caramel": 90, "bonbon-almond": 100, "bonbon-coconut": 90, "bonbon-hazelnut": 100, "bonbon-coffee": 100,
     "slab-garlic": 170, "slab-pepper": 170, "slab-paneer": 160, "slab-veg": 140,
   };
-  // The kitchen list has names only (no product ids).
-  const KITCHEN_PRICES = {
-    "Roasted Chicken & Burnt Garlic Velouté": 280,
-    "Mushroom Arancini, Garlic Aioli": 430,
-    "Smoked Cheddar & Potato Croquettes, Sweet Chilli Jam": 320,
-    "The Charred: Chicken & Smoked Cheese, Cold Honey-Lemon": 460,
-    "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream": 760,
-    "Chargrilled Chicken Brochette, Honey-Mustard": 560,
-    "Burrata & Hot Honey, Charred Sourdough": 1210,
-    "Charcoal Risotto, Wild Mushroom, Parmesan Foam": 800,
-    "Prawn Bisque Risotto, Aged Parmigiano Foam": 1060,
-    "Chicken Parmigiana": 870,
-    "Roasted Vegetable Lasagna al Forno": 430,
-    "Suprême de Volaille, White Wine Velouté": 970,
-    "Smoked & Fried Quail, BBQ Lacquer": 760,
-    "Original Fried Chicken Wings, Tabasco Honey": 770,
-  };
+  // On the menu, but SEREN hasn't set a price yet: shown with "Ask us for the price". Give each one a line in PRICES when it has one.
+  const ASK = new Set(["ent-honore", "log-kaapi", "log-chocolat", "cake-marble", "cake-hazelnut", "cake-butter"]);
 
   const daysOf = (item) => {
     if (item.days === "daily") return DAYS.map(() => true);
@@ -172,24 +160,24 @@
     return null;
   }
   const priceOf = (id) => (byId.has(id) ? byId.get(id).price : Object.hasOwn(PRICES, id) ? PRICES[id] : null);
-  const kitchenPrice = (name) => (Object.hasOwn(KITCHEN_PRICES, name) ? KITCHEN_PRICES[name] : null);
+  const onMenu = (id) => priceOf(id) !== null || ASK.has(id);
+  const askPrice = (id) => ASK.has(id) && priceOf(id) === null;
+  // the lists without cards (menu.js "kitchen") go by name
+  const kitchenPrice = (name) => (all.find((it) => it.name === name) || { price: null }).price;
 
   /* What the order system must know besides the product cards (src/catalog.js): the items that have no card, every
      price and the days. backend/tools/export-catalog.mjs reads it, so the phone menu, the counter and the server agree. */
-  const SECTIONS = { "Trifles & warm desserts": "trifles", "Savoury": "savoury", "Pizza": "pizza", "Chocolates": "chocolates", "Hot chocolate": "hot", "Cold drinks": "cold" };
+  const SECTIONS = { "Savoury": "savoury", "Pizza": "pizza", "Chocolates": "chocolates", "Hot chocolate": "hot", "Cold drinks": "cold" };
   const slug = (v) => v.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function orderData() {
     const extra = all.filter((it) => !it.id).map((it) => ({ id: it.oid, name: it.name, category: SECTIONS[it.group], img: it.pic || null, veg: it.veg === undefined ? null : it.veg,
       ...(it.choose ? { options: [{ id: slug(it.choose[0]), name: it.choose[0], pick: "one", required: true, choices: it.choose.slice(1).map((n) => ({ id: slug(n), name: n, price: 0 })) }] } : {}) }));
-    const kitchen = Object.keys(KITCHEN_PRICES).filter((n) => !/^Mushroom Arancini/.test(n)) // already in the daily plan
-      .map((n) => ({ id: `kit-${slug(n).slice(0, 40).replace(/-$/, "")}`, name: n, category: "kitchen", img: null, veg: null }));
     const prices = { ...PRICES };
     all.forEach((it) => { prices[it.oid] = it.price; });
-    kitchen.forEach((k) => { prices[k.id] = KITCHEN_PRICES[k.name]; });
     const units = Object.fromEntries(all.filter((it) => it.note && !it.choose).map((it) => [it.oid, it.note]));
-    return { items: [...extra, ...kitchen], prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
-      categories: { trifles: "Trifles", savoury: "Savoury", pizza: "Pizza", hot: "Hot chocolate", cold: "Cold drinks", kitchen: "Kitchen" } };
+    return { items: extra, prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
+      categories: { savoury: "Savoury", pizza: "Pizza", hot: "Hot chocolate", cold: "Cold drinks" } };
   }
 
-  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, KITCHEN_PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, kitchenPrice };
+  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, onMenu, askPrice, kitchenPrice };
 })(typeof window !== "undefined" ? window : globalThis);

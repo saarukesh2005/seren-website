@@ -33,8 +33,24 @@ for (const id of Object.keys(D.PRICES)) {
   assert(ids.has(id), `price for unknown product "${id}"`);
   assert(!D.items.some((it) => it.id === id), `${id} has two prices`);
 }
-const kitchen = new Set(menu.kitchen.flatMap((g) => g.items.map((i) => i.name)));
-for (const n of Object.keys(D.KITCHEN_PRICES)) assert(kitchen.has(n), `price for unknown kitchen dish "${n}"`);
+// the lists without cards go by name, so each name must be a priced item of the plan
+for (const it of menu.kitchen.flatMap((g) => g.items)) assert(D.kitchenPrice(it.name) !== null, `"${it.name}" in the menu.js lists is not in the daily plan`);
+
+// the final menu of 26 Dec 2026: every item is on it, and nothing from before is left
+const FINAL = `bomb-tiramisu bomb-chocolate bomb-cheesecake bomb-vanilla bomb-hazelnut bomb-strawberry
+  cookie-biscoff cookie-seasalt cookie-brownie cookie-triple cookie-hazelnut cookie-matcha
+  fruit-pear fruit-banana fruit-blueberry fruit-coffee fruit-coconut fruit-mango fruit-almond fruit-raspberry fruit-cocoa fruit-peanut
+  choux-almond choux-matcha ent-hazelnut ent-blossom ent-whitebiscoff ent-tiramisu ent-honore log-kaapi log-chocolat cake-marble cake-hazelnut cake-butter
+  croissant-butter croissant-almond croissant-chocolat croissant-suisse madeleine-doree madeleine-pistachio madeleine-chocolate
+  fleurs-vanilla fleurs-pistachio fleurs-chocolate toast-hazelnut toast-strawberry toast-classic trifle-hazelnut trifle-caramel trifle-white trifle-cookies
+  sando-chicken sando-mushroom slab-garlic slab-pepper slab-paneer slab-veg truffle-classic truffle-praline
+  bonbon-caramel bonbon-almond bonbon-coconut bonbon-hazelnut bonbon-coffee`.split(/\s+/);
+const cards = catalog.filter((c) => c.category !== "gelato").map((c) => c.id);
+assert.deepEqual([...cards].sort(), [...FINAL].sort(), "the cards are not the final menu");
+assert.deepEqual(Object.values(menu.gelato).map((l) => l.length), [15, 8, 5, 5], "gelato: 15 signature, 8 classic, 5 sorbets, 5 bars");
+const extras = D.orderData().items.map((i) => i.name);
+assert.equal(extras.length, 21, `items without a card: ${extras.join(", ")}`);
+for (const c of catalog) assert(D.onMenu(c.id), `${c.id} has no price and is not marked "ask us"`);
 
 D.DAY_NAMES.forEach((day, d) => {
   const list = D.menuFor(d).flatMap((g) => g.items);

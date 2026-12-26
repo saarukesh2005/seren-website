@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2ubaeUajHTVO+FFN7VXKAlAZtZJprKNZQAbLXWh9ZvM=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oqMVbmTJ3eqSStpFz7pOQ9T43cZQwgelbaoWuwd+Kc8=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -905,7 +905,7 @@ html[lang="ta"] .gl h1{font-size:clamp(34px,9.4vw,64px);line-height:1.25}
   </section>
 </main>
 <script>
-/* SEREN menu content. Names and descriptions come from the SEREN recipe book.
+/* SEREN menu content: the final menu of 26 Dec 2026 ("MAKE IT REFINED" PDF) plus the four trifles. Nothing else belongs here.
    Prices are not in the book: fill PRICE values (in rupees) when ready, or leave null to hide them. */
 window.SEREN_CONFIG = {
   instagram: "seren",          // shown as @seren
@@ -931,29 +931,26 @@ window.SEREN_MENU = {
     { id: "bomb-hazelnut", name: "Bombolone alla Nocciola", en: "Hazelnut", desc: "Roasted hazelnut ganache, rich and nutty.", img: "bomb-hazelnut", notes: ["Hazelnut ganache"] },
     { id: "bomb-strawberry", name: "Bombolone alla Fragola", en: "Strawberry", desc: "Strawberry cream with a ribbon of strawberry compote.", img: "bomb-strawberry", notes: ["Strawberry cream", "Compote"] },
     { id: "bomb-chocolate", name: "Bombolone al Cioccolato", en: "Chocolate", desc: "Glossy dark chocolate ganache, finished with butter.", img: "bomb-chocolate", notes: ["Chocolate ganache"] },
-    { id: "bomb-miso", name: "Miso-Caramel Bombolone", en: "Miso caramel", desc: "White-miso caramel over a chocolate crémeux. Salty, sweet, deep.", img: "bomb-miso", notes: ["Miso caramel", "Chocolate crémeux"] },
   ],
 
   cookies: [
     { id: "cookie-biscoff", name: "Biscoff", desc: "Brown-butter dough, Biscoff spread centre, cinnamon.", img: "cookie-biscoff" },
     { id: "cookie-seasalt", name: "Sea Salt Chocochip", desc: "Chopped and whole dark chocolate, flaky salt on top.", img: "cookie-seasalt" },
     { id: "cookie-brownie", name: "Brownie", desc: "70% dark chocolate, crackled top, fudgy middle.", img: "cookie-brownie" },
-    { id: "cookie-redvelvet", name: "Red Velvet Cream Cheese", desc: "Cocoa red velvet stuffed with cream cheese.", img: "cookie-redvelvet" },
     { id: "cookie-hazelnut", name: "Hazelnut", desc: "Chocolate dough with a hazelnut spread core.", img: "cookie-hazelnut" },
     { id: "cookie-matcha", name: "Matcha", desc: "Matcha dough, white chocolate chunks and ganache.", img: "cookie-matcha" },
     { id: "cookie-triple", name: "Triple Chocolate", desc: "Charcoal-dark dough with dark, milk and white chocolate.", img: "cookie-triple" },
   ],
 
   fruit: [
-    { id: "fruit-strawberry", name: "Strawberry", desc: "Strawberry mousse around a strawberry centre, in a ruby shell.", img: "fruit-strawberry", layers: ["Red shell", "Strawberry mousse", "Strawberry filling"] },
     { id: "fruit-cocoa", name: "Cocoa Pod", desc: "Dark chocolate mousse, hazelnut praline, cocoa sponge.", img: "fruit-cocoa", layers: ["Cocoa shell", "Dark chocolate mousse", "Hazelnut praline"] },
-    { id: "fruit-pear", name: "Pear", desc: "Pear mousse with a pear jelly heart on sponge.", img: "fruit-pear", layers: ["Pear shell", "Pear mousse", "Pear jelly insert", "Sponge"] },
-    { id: "fruit-banana", name: "Banana", desc: "Banana mousse with a salted caramel core.", img: "fruit-banana", layers: ["Banana shell", "Banana mousse", "Salted caramel"] },
-    { id: "fruit-coconut", name: "Coconut", desc: "Coconut mousse hiding a burst of liquid coconut water.", img: "fruit-coconut", layers: ["White shell", "Coconut mousse", "Coconut water sphere"] },
-    { id: "fruit-coffee", name: "Coffee Bean × Tiramisu", desc: "Coffee mousse and caramel ganache in dark chocolate.", img: "fruit-coffee", layers: ["Dark chocolate shell", "Coffee mousse", "Caramel ganache"] },
-    { id: "fruit-mango", name: "Mango", desc: "Mango cream-cheese mousse around a mango-lime insert.", img: "fruit-mango", layers: ["Mango shell", "Mango mousse", "Mango insert"] },
-    { id: "fruit-blueberry", name: "Blueberry", desc: "Blueberry mousse with a whole-berry insert.", img: "fruit-blueberry", layers: ["Blue shell", "Blueberry mousse", "Blueberry insert"] },
-    { id: "fruit-almond", name: "Almond", desc: "Almond mousse, almond praline and a caramel core.", img: "fruit-almond", layers: ["Almond shell", "Almond mousse", "Praline", "Caramel core"] },
+    { id: "fruit-pear", name: "Pear", desc: "Pear mousse, pear filling and pear gel, shaped like a real pear.", img: "fruit-pear", layers: ["Pear shell", "Pear mousse", "Pear filling", "Pear gel"] },
+    { id: "fruit-banana", name: "Banana", desc: "Banana mousse with a luscious caramel centre.", img: "fruit-banana", layers: ["Banana shell", "Banana mousse", "Caramel centre"] },
+    { id: "fruit-coconut", name: "Tender Coconut", desc: "A tender coconut entremet inspired by Elaneer Payasam.", img: "fruit-coconut", layers: ["White shell", "Coconut mousse", "Tender coconut centre"] },
+    { id: "fruit-coffee", name: "Coffee", desc: "Coffee mousse and toasted white chocolate caramel, shaped like a coffee bean.", img: "fruit-coffee", layers: ["Dark chocolate shell", "Coffee mousse", "Toasted white chocolate caramel"] },
+    { id: "fruit-mango", name: "Mango", desc: "Mango mousse, mango compote and mango gel.", img: "fruit-mango", layers: ["Mango shell", "Mango mousse", "Mango compote", "Mango gel"] },
+    { id: "fruit-blueberry", name: "Blueberry", desc: "Silky blueberry mousse with blueberry compote and blueberry gel.", img: "fruit-blueberry", layers: ["Blue shell", "Blueberry mousse", "Blueberry compote", "Blueberry gel"] },
+    { id: "fruit-almond", name: "Almond", desc: "Almond mousse and almond praline.", img: "fruit-almond", layers: ["Almond shell", "Almond mousse", "Almond praline"] },
     { id: "fruit-raspberry", name: "Raspberry Noir", desc: "Dark chocolate and cream cheese mousse with a hidden raspberry gel, coated in red velvet.", img: "fruit-raspberry", layers: ["Red velvet coat", "Chocolate & cream cheese mousse", "Raspberry gel"] },
     { id: "fruit-peanut", name: "Peanut", desc: "Silky peanut praline mousse with a rich, nutty centre.", img: "fruit-peanut", layers: ["Peanut shell", "Peanut praline mousse", "Nutty centre"] },
   ],
@@ -961,12 +958,10 @@ window.SEREN_MENU = {
   entremets: [
     { id: "ent-hazelnut", name: "Hazelnut Symphony", kicker: "Hazelnut chocolate entremet", img: "ent-hazelnut",
       layers: [["Chocolate mirror glaze", "#3a1c16"], ["Hazelnut mousse", "#b88a5e"], ["Milk chocolate crémeux", "#7a4a2c"], ["Hazelnut praline crunch", "#c69c62"], ["Vanilla sponge", "#e9cf98"]] },
-    { id: "ent-strawberry", name: "Strawberry Entremet", kicker: "Bright and airy",
-      layers: [["Strawberry mirror glaze", "#b3203a"], ["Strawberry mousse", "#f2a7b4"], ["Strawberry crémeux", "#d9566c"], ["Strawberry gel", "#9e1b30"], ["Vanilla sponge", "#e9cf98"]] },
-    { id: "ent-whitebiscoff", name: "White Chocolate × Biscoff", kicker: "Toasted white chocolate", img: "ent-whitebiscoff",
+    { id: "ent-whitebiscoff", name: "Toasted White Chocolate", kicker: "White chocolate and spiced Biscoff", img: "ent-whitebiscoff",
       layers: [["Dark chocolate glaze", "#2b1712"], ["Chocolate mousse", "#8a5a3c"], ["Biscuit ganache", "#c48a4f"], ["Chocolate sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
-    { id: "ent-hazelbiscoff", name: "Hazelnut × Biscoff", kicker: "Nutty, spiced, crunchy",
-      layers: [["Dark chocolate glaze", "#2b1712"], ["Hazelnut chocolate mousse", "#a0744d"], ["Biscoff ganache", "#c9894a"], ["Cocoa sponge", "#4e2b1d"], ["Chocolate wafer crust", "#6b3b22"]] },
+    { id: "ent-honore", name: "Honoré", kicker: "Handcrafted over 48 hours", img: "ent-honore",
+      layers: [["Hand-piped petals", "#f1e9d8"], ["Silky mousse", "#b58672"], ["Soft centre", "#d3a05c"], ["Nutty crunch", "#7d5430"]] },
   ],
 
   pastry: [
@@ -979,42 +974,46 @@ window.SEREN_MENU = {
     { id: "fleurs-vanilla", name: "Vanilla Les Fleurs", desc: "A signature tart, piped petal by petal in vanilla.", img: "fleurs-vanilla" },
     { id: "fleurs-pistachio", name: "Pistachio Les Fleurs", desc: "A signature tart, piped petal by petal in pistachio.", img: "fleurs-pistachio" },
     { id: "fleurs-chocolate", name: "Chocolate Hazelnut Les Fleurs", desc: "A signature tart, piped petal by petal in chocolate hazelnut.", img: "fleurs-chocolate" },
-    { id: "ent-tiramisu", name: "Tiramisu Petit Gâteau", desc: "Our tiramisu, served as a petit gâteau.", img: "ent-tiramisu" },
-    { id: "ent-blossom", name: "Strawberry Blossom", desc: "A strawberry petit gâteau. Seasonal.", img: "ent-blossom" },
+    { id: "ent-tiramisu", name: "Tiramisu Petit Gâteau", desc: "Coffee-soaked layers and silky mascarpone cream under a leopard-print cocoa finish.", img: "ent-tiramisu" },
+    { id: "ent-blossom", name: "Strawberry Blossom", desc: "Strawberries layered with velvety cream and subtle fruity notes.", img: "ent-blossom" },
+    { id: "log-kaapi", name: "Kaapi Noisette", desc: "A petit gâteau log of coffee and hazelnut.", img: "log-kaapi" },
+    { id: "log-chocolat", name: "Le Chocolat Profond", desc: "A deep chocolate petit gâteau log, finished with gold leaf.", img: "log-chocolat" },
+    { id: "cake-marble", name: "Vanilla & Chocolate Marble Cake", desc: "Tender swirled sponge soaked in Madagascan vanilla syrup.", img: "cake-marble" },
+    { id: "cake-hazelnut", name: "Hazelnut Cake", desc: "Moist hazelnut cake with milk chocolate frosting and hazelnut pieces.", img: "cake-hazelnut" },
+    { id: "cake-butter", name: "Butter Cake", desc: "Golden, buttery and soft, with a melt-in-the-mouth finish.", img: "cake-butter" },
+    { id: "trifle-hazelnut", name: "Dark Chocolate & Hazelnut Praline Trifle", desc: "Chocolate sponge, hazelnut praline cream and crisp feuilletine under a dark chocolate cream.", img: "trifle-hazelnut" },
+    { id: "trifle-caramel", name: "Salted Caramel Trifle", desc: "Brown butter sponge, dark salted caramel and mascarpone cream over a crunchy cashew praline.", img: "trifle-caramel" },
+    { id: "trifle-white", name: "Toasted White Chocolate & Sea Salt Trifle", desc: "Brown butter sponge and toasted white chocolate cream with salted caramel and a buttery crumble.", img: "trifle-white" },
+    { id: "trifle-cookies", name: "Cookies & Cream Trifle", desc: "Dark chocolate brownie, vanilla mascarpone cream and chocolate cookie crumble.", img: "trifle-cookies" },
     { id: "madeleine-doree", name: "Madeleine Dorée", desc: "A golden shell-shaped cake with a soft centre.", img: "madeleine-doree" },
     { id: "madeleine-pistachio", name: "Pistachio Madeleine", desc: "A shell-shaped cake with a pistachio centre.", img: "madeleine-pistachio" },
     { id: "madeleine-chocolate", name: "Dark Chocolate Madeleine", desc: "A dark chocolate shell cake with a chocolate centre.", img: "madeleine-chocolate" },
     { id: "toast-classic", name: "Classic French Toast", desc: "Brioche soaked in crème anglaise, caramelised, with warm strawberry compote and strawberry gelato.", img: "toast-classic" },
     { id: "toast-hazelnut", name: "Hazelnut French Toast", desc: "Deeply caramelised brioche with silky hazelnut praline and roasted hazelnut gelato.", img: "toast-hazelnut" },
     { id: "toast-strawberry", name: "Strawberry & Mascarpone French Toast", desc: "Caramelised brioche with warm strawberry compote, strawberry gelato and mascarpone.", img: "toast-strawberry" },
-    { id: "choux-classic", name: "Choux au Craquelin", desc: "Crisp sugared crust over a light choux puff.", img: "choux-classic" },
-    { id: "tart-hazelnut", name: "Hazelnut Tart", desc: "Hazelnut chocolate filling in a crisp tart shell.", img: "tart-hazelnut" },
-    { id: "tart-citron", name: "Citron Tart", desc: "Lemon curd, almond frangipane, meringue, citron glaze.", img: "tart-citron" },
-    { id: "tiramisu", name: "Classic Tiramisù", desc: "Mascarpone cream and espresso-soaked ladyfingers.", img: "tiramisu" },
   ],
 
   gelato: {
     signature: [
       ["Salted Caramel & Charcoal", "#2a2422", "#c98a3e", "gelato-salted-caramel"], ["Mango & Cream Cheese", "#f2b33d", "#fff2d6", "gelato-mango-cream-cheese"],
       ["Filter Coffee", "#7b5236", "#e8d2b6", "gelato-filter-coffee"], ["Caramelised Pineapple", "#f0c24b", "#c97b2a", "gelato-pineapple"],
-      ["Lotus Biscoff", "#c88a4e", "#f3e1c6", "gelato-lotus-biscoff"], ["Caramelised Banana", "#efd27a", "#a96a2e"],
+      ["Lotus Biscoff", "#c88a4e", "#f3e1c6", "gelato-lotus-biscoff"],
       ["Honey Caramelised Peach", "#f4a675", "#e8b24a", "gelato-peach"],
       ["Banoffee Pecan", "#d9b26f", "#8a5a2c", "gelato-banoffee-pecan"], ["Toasted White Chocolate", "#e3bf95", "#fff2dc", "gelato-toasted-white"],
       ["Strawberry Cheesecake", "#f0a9a8", "#c43a4a", "gelato-strawberry-cheesecake"], ["Malai Saffron Pista", "#ecdc9a", "#7f9a4a", "gelato-malai-saffron"],
       ["Amarena", "#b03a5a", "#4a1226", "gelato-amarena"], ["Almond Praline", "#c08a55", "#7a4a26", "gelato-almond-praline"],
-      ["Lychee Raspberry", "#f3dfe2", "#a3203f", "gelato-lychee-raspberry"], ["Fig & Candied Almond", "#d9b79c", "#5a3226", "gelato-fig-almond"],
+      ["Jackfruit", "#f2c94c", "#e59a2c", "gelato-jackfruit"], ["Lychee Raspberry", "#f3dfe2", "#a3203f", "gelato-lychee-raspberry"], ["Fig & Candied Almond", "#d9b79c", "#5a3226", "gelato-fig-almond"],
     ],
     classic: [
       ["Coconut", "#f6f1e7", "#d9cbb3", "gelato-coconut"], ["Pistachio", "#a9c46c", "#e9efd0", "gelato-pistachio"], ["Fior di Latte", "#fbf7ee", "#eae0cc", "gelato-fior-di-latte"],
-      ["Hazelnut", "#b88a5e", "#e9d3b7", "gelato-hazelnut"], ["Chocolate", "#4b2a1e", "#8d5a3d"], ["Vanilla Bean", "#f5e7c4", "#3b2a1e", "gelato-vanilla-bean"],
-      ["Sapota (Chikoo)", "#a8774f", "#e2c4a1", "gelato-chikoo"], ["Strawberry", "#f08aa0", "#c4264a", "gelato-strawberry"], ["Jackfruit", "#f2c94c", "#e59a2c", "gelato-jackfruit"],
+      ["Hazelnut", "#b88a5e", "#e9d3b7", "gelato-hazelnut"], ["Vanilla Bean", "#f5e7c4", "#3b2a1e", "gelato-vanilla-bean"],
+      ["Sapota (Chikoo)", "#a8774f", "#e2c4a1", "gelato-chikoo"], ["Strawberry", "#f08aa0", "#c4264a", "gelato-strawberry"],
       ["Dark Chocolate (sugar-free)", "#33201b", "#5d3a2c", "gelato-dark-chocolate"],
     ],
     sorbet: [
       ["Mango", "#f7a928", "#ffd36b", "gelato-sorbet-mango"], ["Peach", "#f7b089", "#f4885c", "gelato-sorbet-peach"], ["Strawberry Mint", "#e8475f", "#7cc48a", "gelato-sorbet-strawberry-mint"],
-      ["Pineapple", "#f5d547", "#a7c957", "gelato-sorbet-pineapple"], ["Coco Colada", "#fdf6e3", "#f5d547"], ["Raw Mango & Chilli", "#c7d64f", "#d6402b"],
+      ["Pineapple", "#f5d547", "#a7c957", "gelato-sorbet-pineapple"],
       ["Sorbetto al Cioccolato", "#33201b", "#5d3a2c", "gelato-sorbet-cioccolato"],
-      ["Mango, Lime & Coconut Sundae", "#f7a928", "#b6d77a"],
     ],
     bar: [
       ["Hazelnut Praliné", "#7a4630", "#d9a566", "bar-hazelnut"], ["Malai Saffron Pista", "#ecdfae", "#7f9a4a", "bar-malai"], ["Vanilla", "#8a5038", "#f5e7c4", "bar-vanilla"],
@@ -1041,37 +1040,39 @@ window.SEREN_MENU = {
     { id: "sando-mushroom", name: "Truffle-Mushroom Philly Focaccia Sando", desc: "Shaved mushrooms, capsicum and onions with our cheese dip and pickled jalapeños.", img: "sando-mushroom", sando: true },
     { id: "slab-garlic", name: "Roasted Garlic Chicken & Jalapeño", desc: "Garlic-butter chicken, triple cheese, jalapeños, Tabasco honey.", img: "slab-garlic", veg: false },
     { id: "slab-pepper", name: "Black Pepper Chicken & Charred Onion", desc: "Cracked pepper chicken, charred onion, garlic cream, curry leaf oil.", img: "slab-pepper", veg: false },
-    { id: "slab-paneer", name: "Spicy Peri Peri Paneer", desc: "Charred paneer, onion jam, mint labneh, smoked paprika oil.", img: "slab-paneer", veg: true },
-    { id: "slab-veg", name: "Mixed Vegetable Supreme", desc: "Seasonal vegetables, mozzarella, herb-infused olive oil.", img: "slab-veg", veg: true },
+    { id: "slab-paneer", name: "Charred Peri Peri Paneer & Onion Jam", desc: "Charred paneer, onion jam, mint labneh, smoked paprika oil.", img: "slab-paneer", veg: true },
+    { id: "slab-veg", name: "Seasonal Vegetable Supreme", desc: "Seasonal vegetables, mozzarella, herb-infused olive oil.", img: "slab-veg", veg: true },
   ],
 
+  // Everything without a product card, listed by name. Names, prices and days come from src/daily.js, so they must match it.
   kitchen: [
-    { group: "Soups", items: [
-      { name: "Roasted Chicken & Burnt Garlic Velouté", veg: false, thumb: "chicken-soup" },
-      { name: "Roasted Tomato & Charred Pepper", veg: true },
+    { group: "Starters", items: [
+      { name: "Mushroom Arancini, Aioli", veg: true, img: "arancini" },
+      { name: "French Onion Mousse & Potato Chips", img: "onion-mousse", thumb: "onion-dip" },
     ]},
-    { group: "To begin", items: [
-      { name: "Mushroom Arancini, Garlic Aioli", veg: true, img: "arancini" },
-      { name: "Smoked Cheddar & Potato Croquettes, Sweet Chilli Jam", veg: true, img: "croquettes" },
-      { name: "The Charred: Chicken & Smoked Cheese, Cold Honey-Lemon", veg: false, img: "charred-pizza" },
-      { name: "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream", veg: true, thumb: "charred-paneer" },
-      { name: "Chargrilled Chicken Brochette, Honey-Mustard", veg: false, img: "brochette" },
-      { name: "French Onion Mousse & Potato Crisps", veg: true, img: "onion-mousse" },
-      { name: "Burrata & Hot Honey, Charred Sourdough", veg: true, img: "burrata" },
+    { group: "Whole focaccia slabs", items: [
+      { name: "Margherita", veg: true, thumb: "pizza-margherita" },
+      { name: "Peri Peri Paneer & Onion Jam", veg: true, thumb: "pizza-paneer" },
+      { name: "Seasonal Vegetable Supreme", veg: true, thumb: "pizza-veg" },
+      { name: "Roasted Garlic Chicken & Jalapeño", veg: false, thumb: "pizza-garlic" },
+      { name: "Black Pepper Chicken & Charred Onion", veg: false, thumb: "pizza-pepper" },
+      { name: "Lamb Keema & Cool Mint Labneh", veg: false, thumb: "pizza-lamb" },
     ]},
-    { group: "Mains", items: [
-      { name: "Charcoal Risotto, Wild Mushroom, Parmesan Foam", veg: true, img: "risotto-charcoal" },
-      { name: "Prawn Bisque Risotto, Aged Parmigiano Foam", veg: false, img: "risotto-prawn" },
-      { name: "Chicken Parmigiana", veg: false, img: "parmigiana" },
-      { name: "Roasted Vegetable Lasagna al Forno", veg: true, img: "lasagna" },
-      { name: "Suprême de Volaille, White Wine Velouté", veg: false, img: "supreme" },
-      { name: "Smoked & Fried Quail, BBQ Lacquer", veg: false, img: "quail" },
+    { group: "Milks & refreshers", items: [
+      { name: "Chocolate Milk", thumb: "choc-milk" },
+      { name: "Banana Milk", thumb: "banana-milk" },
+      { name: "Strawberry Milk", thumb: "strawberry-milk" },
+      { name: "Peach Milk", thumb: "peach-milk" },
+      { name: "Pistachio Milk", thumb: "pistachio-milk" },
+      { name: "Salted Caramel Milk", thumb: "caramel-milk" },
+      { name: "Raspberry Lemonade", thumb: "raspberry-lemonade" },
+      { name: "Peach Iced Tea", thumb: "peach-tea" },
+      { name: "Soft Drink", thumb: "soft-drink" },
     ]},
-    { group: "Outer coastal", items: [
-      { name: "Pollo Asado Tacos", veg: false, img: "tacos" },
-      { name: "Charred Corn Ribs, Smoked Brown Butter", veg: true },
-      { name: "Original Fried Chicken Wings, Tabasco Honey", veg: false, img: "wings" },
-      { name: "Tater Tots", veg: true },
+    { group: "Hot chocolate", items: [
+      { name: "Chocolat Chaud", thumb: "chocolat-chaud" },
+      { name: "Toasted Blonde Hot Chocolate", thumb: "blonde-choc" },
+      { name: "Hazelnut Praline Hot Chocolate", thumb: "hazelnut-choc" },
     ]},
   ],
 };
@@ -1494,14 +1495,12 @@ window.SEREN_MENU = {
     "Bombolone alla Nocciola": "ஹேசல்நட் பொம்பொலோனே",
     "Bombolone alla Fragola": "ஸ்ட்ராபெர்ரி பொம்பொலோனே",
     "Bombolone al Cioccolato": "சாக்லேட் பொம்பொலோனே",
-    "Miso-Caramel Bombolone": "மிசோ-கேரமல் பொம்பொலோனே",
     "Tiramisu": "டிராமிசு",
     "Blueberry cheesecake": "புளூபெர்ரி சீஸ்கேக்",
     "Vanilla": "வெனிலா",
     "Hazelnut": "ஹேசல்நட்",
     "Strawberry": "ஸ்ட்ராபெர்ரி",
     "Chocolate": "சாக்லேட்",
-    "Miso caramel": "மிசோ கேரமல்",
     "Mascarpone & coffee cream, espresso-Kahlúa soak, ladyfinger crumb.": "மஸ்கார்போனே & காபி க்ரீம், எஸ்பிரெசோ ஊறல், லேடிஃபிங்கர் தூள்.",
     "Cream cheese filling with a bright blueberry compote.": "க்ரீம் சீஸ் நிரப்புடன் பளிச்சென்ற புளூபெர்ரி கம்போட்.",
     "Silky vanilla pastry cream that runs when you bite.": "கடித்ததும் வழியும் மென்மையான வெனிலா பேஸ்ட்ரி க்ரீம்.",
@@ -1524,7 +1523,6 @@ window.SEREN_MENU = {
     "Biscoff": "பிஸ்காஃப்",
     "Sea Salt Chocochip": "கடல் உப்பு சாக்கோசிப்",
     "Brownie": "பிரவுனி",
-    "Red Velvet Cream Cheese": "ரெட் வெல்வெட் க்ரீம் சீஸ்",
     "Matcha": "மாட்சா",
     "Triple Chocolate": "டிரிபிள் சாக்லேட்",
     "Brown-butter dough, Biscoff spread centre, cinnamon.": "பழுப்பு வெண்ணெய் மாவு, நடுவில் பிஸ்காஃப் ஸ்ப்ரெட், இலவங்கப்பட்டை.",
@@ -1540,7 +1538,6 @@ window.SEREN_MENU = {
     "Pear": "பேரிக்காய்",
     "Banana": "வாழைப்பழம்",
     "Coconut": "தேங்காய்",
-    "Coffee Bean × Tiramisu": "காபி கொட்டை × டிராமிசு",
     "Mango": "மாம்பழம்",
     "Blueberry": "புளூபெர்ரி",
     "Almond": "பாதாம்",
@@ -1585,9 +1582,6 @@ window.SEREN_MENU = {
 
     /* entremets */
     "Hazelnut Symphony": "ஹேசல்நட் சிம்பொனி",
-    "Strawberry Entremet": "ஸ்ட்ராபெர்ரி ஆன்ட்ரமே",
-    "White Chocolate × Biscoff": "வெள்ளை சாக்லேட் × பிஸ்காஃப்",
-    "Hazelnut × Biscoff": "ஹேசல்நட் × பிஸ்காஃப்",
     "Hazelnut chocolate entremet": "ஹேசல்நட் சாக்லேட் ஆன்ட்ரமே",
     "Bright and airy": "பளிச்சென்ற, லேசான சுவை",
     "Toasted white chocolate": "வறுத்த வெள்ளை சாக்லேட்",
@@ -1612,16 +1606,8 @@ window.SEREN_MENU = {
     /* pastry */
     "Almond Praline Choux": "பாதாம் பிராலின் ஷூ",
     "Matcha Choux": "மாட்சா ஷூ",
-    "Choux au Craquelin": "கிராக்லின் ஷூ",
-    "Hazelnut Tart": "ஹேசல்நட் டார்ட்",
-    "Citron Tart": "எலுமிச்சை டார்ட்",
-    "Classic Tiramisù": "கிளாசிக் டிராமிசு",
     "Charcoal craquelin, almond praline heart, vanilla cream.": "கரி கிராக்லின், பாதாம் பிராலின் நடு, வெனிலா க்ரீம்.",
     "Matcha craquelin, matcha cream, white chocolate ganache.": "மாட்சா கிராக்லின், மாட்சா க்ரீம், வெள்ளை சாக்லேட் கனாஷ்.",
-    "Crisp sugared crust over a light choux puff.": "லேசான ஷூ பஃப் மேல் மொறுமொறுப்பான சர்க்கரை மேல்தோல்.",
-    "Hazelnut chocolate filling in a crisp tart shell.": "மொறுமொறு டார்ட் ஓட்டில் ஹேசல்நட் சாக்லேட் நிரப்பு.",
-    "Lemon curd, almond frangipane, meringue, citron glaze.": "எலுமிச்சை கர்ட், பாதாம் ஃப்ராஞ்சிபேன், மெரிங்க், எலுமிச்சை மெருகு.",
-    "Mascarpone cream and espresso-soaked ladyfingers.": "மஸ்கார்போனே க்ரீம், எஸ்பிரெசோவில் ஊறிய லேடிஃபிங்கர்ஸ்.",
 
     /* gelato & sorbet */
     "Salted Caramel & Charcoal": "உப்பு கேரமல் & கரி",
@@ -1629,7 +1615,6 @@ window.SEREN_MENU = {
     "Filter Coffee": "ஃபில்டர் காபி",
     "Caramelised Pineapple": "கேரமல் அன்னாசி",
     "Lotus Biscoff": "லோட்டஸ் பிஸ்காஃப்",
-    "Caramelised Banana": "கேரமல் வாழைப்பழம்",
     "Honey Caramelised Peach": "தேன் கேரமல் பீச்",
     "Pistachio": "பிஸ்தா",
     "Fior di Latte": "ஃபியோர் டி லாட்டே (பால்)",
@@ -1639,9 +1624,6 @@ window.SEREN_MENU = {
     "Peach": "பீச்",
     "Strawberry Mint": "ஸ்ட்ராபெர்ரி புதினா",
     "Pineapple": "அன்னாசி",
-    "Coco Colada": "கோகோ கொலாடா",
-    "Raw Mango & Chilli": "மாங்காய் & மிளகாய்",
-    "Mango, Lime & Coconut Sundae": "மாம்பழம், எலுமிச்சை & தேங்காய் சண்டே",
 
     /* chocolates */
     "Traditional Chocolate Truffle": "பாரம்பரிய சாக்லேட் ட்ரஃபுள்",
@@ -1661,35 +1643,82 @@ window.SEREN_MENU = {
     /* focaccia + kitchen */
     "Roasted Garlic Chicken & Jalapeño": "வறுத்த பூண்டு சிக்கன் & ஜலபீனோ",
     "Black Pepper Chicken & Charred Onion": "மிளகு சிக்கன் & கருக்கிய வெங்காயம்",
-    "Spicy Peri Peri Paneer": "காரமான பெரி பெரி பனீர்",
-    "Mixed Vegetable Supreme": "கலப்புக் காய்கறி சுப்ரீம்",
     "Garlic-butter chicken, triple cheese, jalapeños, Tabasco honey.": "பூண்டு வெண்ணெய் சிக்கன், மூன்று வகை சீஸ், ஜலபீனோ, டபாஸ்கோ தேன்.",
     "Cracked pepper chicken, charred onion, garlic cream, curry leaf oil.": "மிளகு சிக்கன், கருக்கிய வெங்காயம், பூண்டு க்ரீம், கறிவேப்பிலை எண்ணெய்.",
     "Charred paneer, onion jam, mint labneh, smoked paprika oil.": "கருக்கிய பனீர், வெங்காய ஜாம், புதினா லப்னே, புகைத்த பாப்ரிகா எண்ணெய்.",
     "Seasonal vegetables, mozzarella, herb-infused olive oil.": "பருவகாலக் காய்கறிகள், மொஸரெல்லா, மூலிகை ஆலிவ் எண்ணெய்.",
-    "Soups": "சூப்கள்",
-    "To begin": "தொடக்க உணவுகள்",
-    "Mains": "முதன்மை உணவுகள்",
-    "Outer coastal": "கடற்கரைச் சுவைகள்",
-    "Roasted Chicken & Burnt Garlic Velouté": "வறுத்த சிக்கன் & கருக்கிய பூண்டு சூப்",
-    "Roasted Tomato & Charred Pepper": "வறுத்த தக்காளி & கருக்கிய குடைமிளகாய் சூப்",
-    "Mushroom Arancini, Garlic Aioli": "காளான் அரான்சினி, பூண்டு அயோலி",
-    "Smoked Cheddar & Potato Croquettes, Sweet Chilli Jam": "புகைத்த செடார் & உருளைக்கிழங்கு குரோக்கெட், இனிப்பு மிளகாய் ஜாம்",
-    "The Charred: Chicken & Smoked Cheese, Cold Honey-Lemon": "தி சார்டு: சிக்கன் & புகைத்த சீஸ், குளிர் தேன்-எலுமிச்சை",
-    "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream": "தி சார்டு: பனீர் & கேரமல் வெங்காயம், வறுத்த பூண்டு க்ரீம்",
-    "Chargrilled Chicken Brochette, Honey-Mustard": "தணலில் சுட்ட சிக்கன் குச்சி, தேன்-கடுகு",
-    "French Onion Mousse & Potato Crisps": "ஃப்ரெஞ்ச் வெங்காய மூஸ் & உருளைக்கிழங்கு சிப்ஸ்",
-    "Burrata & Hot Honey, Charred Sourdough": "புர்ராட்டா & காரத் தேன், கருக்கிய சோர்டோ ரொட்டி",
-    "Charcoal Risotto, Wild Mushroom, Parmesan Foam": "கரி ரிசோட்டோ, காட்டுக் காளான், பார்மேசன் நுரை",
-    "Prawn Bisque Risotto, Aged Parmigiano Foam": "இறால் பிஸ்க் ரிசோட்டோ, பார்மிஜானோ நுரை",
-    "Chicken Parmigiana": "சிக்கன் பார்மிஜானா",
-    "Roasted Vegetable Lasagna al Forno": "வறுத்த காய்கறி லசானியா",
-    "Suprême de Volaille, White Wine Velouté": "சிக்கன் சுப்ரீம், ஒயிட் ஒயின் சாஸ்",
-    "Smoked & Fried Quail, BBQ Lacquer": "புகைத்து பொரித்த காடை, BBQ மெருகு",
-    "Pollo Asado Tacos": "பொல்லோ அசாடோ டாக்கோஸ்",
-    "Charred Corn Ribs, Smoked Brown Butter": "கருக்கிய சோள விலா, புகைத்த பழுப்பு வெண்ணெய்",
-    "Original Fried Chicken Wings, Tabasco Honey": "பொரித்த சிக்கன் விங்ஸ், டபாஸ்கோ தேன்",
-    "Tater Tots": "டேட்டர் டாட்ஸ்",
+
+    /* final menu, 26 Dec */
+    "SEREN — entremets, bomboloni, cookies, illusory fruit desserts, trifles, gelato, chocolates and focaccia.": "செரென் — ஆன்ட்ரமே கேக்குகள், பொம்பொலோனி, குக்கீஸ், மாயப் பழ இனிப்புகள், ட்ரைஃபிள், ஜெலாட்டோ, சாக்லேட்டுகள், ஃபொகாச்சா.",
+    "Savoury": "காரம்",
+    "Layers built from the bottom up, frozen, then glazed to a mirror. Choose one to watch it stack.": "கீழிருந்து மேலாக அடுக்குகள், உறையவைத்து, கண்ணாடி போல மெருகூட்டப்படுகிறது. ஒன்றைத் தேர்ந்தெடுத்து அடுக்குவதைப் பாருங்கள்.",
+    "Croissants, choux, cakes, trifles & more": "குரோசான், ஷூ, கேக், ட்ரைஃபிள் & பல",
+    "Choux under a crisp craquelin top, laminated croissants, flower-piped tarts, loaf cakes, trifles, madeleines and French toast.": "மொறுமொறு கிராக்லின் ஷூ, அடுக்கடுக்கான குரோசான், மலர் வடிவ டார்ட், லோஃப் கேக், ட்ரைஃபிள், மேடலின் மற்றும் ஃப்ரெஞ்ச் டோஸ்ட்.",
+    "Focaccia, starters & drinks": "ஃபொகாச்சா, தொடக்க உணவுகள் & பானங்கள்",
+    "Focaccia sandos and slabs from a 72-hour dough, two starters, hot chocolate, milks and iced drinks.": "72 மணி நேரம் புளிக்கவைத்த மாவில் ஃபொகாச்சா சாண்டோ மற்றும் துண்டுகள், இரண்டு தொடக்க உணவுகள், ஹாட் சாக்லேட், பால் வகைகள், குளிர் பானங்கள்.",
+    "Not everything is on every day.": "எல்லாம் தினமும் கிடைக்காது.",
+    "Bomboloni · Cookies · Entremets · Gelato · Chocolates · Focaccia": "பொம்பொலோனி · குக்கீஸ் · ஆன்ட்ரமே · ஜெலாட்டோ · சாக்லேட்டுகள் · ஃபொகாச்சா",
+    "Ask us for the price": "விலையை எங்களிடம் கேளுங்கள்",
+    "Starters": "தொடக்க உணவுகள்",
+    "Whole focaccia slabs": "முழு ஃபொகாச்சா",
+    "Milks & refreshers": "பால் வகைகள் & குளிர் பானங்கள்",
+    "Petit gâteau": "பெட்டி காட்டோ",
+    "Choux": "ஷூ",
+    "Cakes": "கேக்குகள்",
+    "Croissants": "குரோசான்",
+    "Madeleines": "மேடலின்",
+    "Les Fleurs": "லே ஃப்ளூர்",
+    "French toast": "ஃப்ரெஞ்ச் டோஸ்ட்",
+    "Pear mousse, pear filling and pear gel, shaped like a real pear.": "பேரிக்காய் மூஸ், பேரிக்காய் நிரப்பு, பேரிக்காய் ஜெல்; பார்க்க நிஜப் பேரிக்காய் போலவே.",
+    "Pear filling": "பேரிக்காய் நிரப்பு",
+    "Pear gel": "பேரிக்காய் ஜெல்",
+    "Banana mousse with a luscious caramel centre.": "வாழைப்பழ மூஸ், நடுவில் செறிவான கேரமல்.",
+    "Caramel centre": "கேரமல் நடு",
+    "Tender Coconut": "இளநீர் தேங்காய்",
+    "A tender coconut entremet inspired by Elaneer Payasam.": "இளநீர் பாயசத்தின் சுவையில் உருவான இளந்தேங்காய் ஆன்ட்ரமே.",
+    "Tender coconut centre": "இளந்தேங்காய் நடு",
+    "Coffee": "காபி",
+    "Coffee mousse and toasted white chocolate caramel, shaped like a coffee bean.": "காபி மூஸ், வறுத்த வெள்ளை சாக்லேட் கேரமல்; காபிக் கொட்டை வடிவில்.",
+    "Toasted white chocolate caramel": "வறுத்த வெள்ளை சாக்லேட் கேரமல்",
+    "Mango mousse, mango compote and mango gel.": "மாம்பழ மூஸ், மாம்பழ கம்போட், மாம்பழ ஜெல்.",
+    "Mango compote": "மாம்பழ கம்போட்",
+    "Mango gel": "மாம்பழ ஜெல்",
+    "Silky blueberry mousse with blueberry compote and blueberry gel.": "மென்மையான புளூபெர்ரி மூஸ், புளூபெர்ரி கம்போட், புளூபெர்ரி ஜெல்.",
+    "Blueberry gel": "புளூபெர்ரி ஜெல்",
+    "Almond mousse and almond praline.": "பாதாம் மூஸ், பாதாம் பிராலின்.",
+    "Almond praline": "பாதாம் பிராலின்",
+    "White chocolate and spiced Biscoff": "வெள்ளை சாக்லேட், மசாலா மணம் கொண்ட பிஸ்காஃப்",
+    "Honoré": "ஒனோரே",
+    "Handcrafted over 48 hours": "48 மணி நேரம் கையால் உருவாக்கியது",
+    "Hand-piped petals": "கையால் பிழிந்த இதழ்கள்",
+    "Silky mousse": "மென்மையான மூஸ்",
+    "Soft centre": "மென்மையான நடு",
+    "Nutty crunch": "மொறுமொறு கொட்டை அடுக்கு",
+    "Coffee-soaked layers and silky mascarpone cream under a leopard-print cocoa finish.": "காபியில் ஊறிய அடுக்குகள், மென்மையான மஸ்கார்போனே க்ரீம், மேலே சிறுத்தைப் புள்ளி கோகோ.",
+    "Strawberries layered with velvety cream and subtle fruity notes.": "மென்மையான க்ரீமுடன் அடுக்கப்பட்ட ஸ்ட்ராபெர்ரி, இதமான பழச் சுவை.",
+    "Kaapi Noisette": "காபி நுவாசெட்",
+    "A petit gâteau log of coffee and hazelnut.": "காபி, ஹேசல்நட் சேர்ந்த நீள பெட்டி காட்டோ.",
+    "Le Chocolat Profond": "லே ஷோகோலா ப்ரோஃபோன்",
+    "A deep chocolate petit gâteau log, finished with gold leaf.": "செறிவான சாக்லேட் நீள பெட்டி காட்டோ, மேலே தங்க இலை.",
+    "Vanilla & Chocolate Marble Cake": "வெனிலா & சாக்லேட் மார்பிள் கேக்",
+    "Tender swirled sponge soaked in Madagascan vanilla syrup.": "மடகாஸ்கர் வெனிலா சிரப்பில் ஊறிய மென்மையான இருநிற ஸ்பாஞ்ச்.",
+    "Hazelnut Cake": "ஹேசல்நட் கேக்",
+    "Moist hazelnut cake with milk chocolate frosting and hazelnut pieces.": "ஈரப்பதமான ஹேசல்நட் கேக், மில்க் சாக்லேட் பூச்சு, ஹேசல்நட் துண்டுகள்.",
+    "Butter Cake": "வெண்ணெய் கேக்",
+    "Golden, buttery and soft, with a melt-in-the-mouth finish.": "பொன்னிறமான, வெண்ணெய் மணக்கும் மென்மையான கேக்; வாயில் கரையும்.",
+    "Chocolate sponge, hazelnut praline cream and crisp feuilletine under a dark chocolate cream.": "சாக்லேட் ஸ்பாஞ்ச், ஹேசல்நட் பிராலின் க்ரீம், மொறுமொறு ஃபுயேட்டின், மேலே டார்க் சாக்லேட் க்ரீம்.",
+    "Brown butter sponge, dark salted caramel and mascarpone cream over a crunchy cashew praline.": "பழுப்பு வெண்ணெய் ஸ்பாஞ்ச், உப்பு கேரமல், மஸ்கார்போனே க்ரீம், மொறுமொறு முந்திரி பிராலின்.",
+    "Brown butter sponge and toasted white chocolate cream with salted caramel and a buttery crumble.": "பழுப்பு வெண்ணெய் ஸ்பாஞ்ச், வறுத்த வெள்ளை சாக்லேட் க்ரீம், உப்பு கேரமல், வெண்ணெய் க்ரம்பிள்.",
+    "Dark chocolate brownie, vanilla mascarpone cream and chocolate cookie crumble.": "டார்க் சாக்லேட் பிரவுனி, வெனிலா மஸ்கார்போனே க்ரீம், சாக்லேட் குக்கீ தூள்.",
+    "Charred Peri Peri Paneer & Onion Jam": "கருக்கிய பெரி பெரி பனீர் & வெங்காய ஜாம்",
+    "Seasonal Vegetable Supreme": "பருவகாலக் காய்கறி சுப்ரீம்",
+    "Lamb Keema & Cool Mint Labneh": "ஆட்டுக்கறி கீமா & புதினா லப்னே",
+    "French Onion Mousse & Potato Chips": "ஃப்ரெஞ்ச் வெங்காய மூஸ் & உருளைக்கிழங்கு சிப்ஸ்",
+    "Banana Milk": "வாழைப்பழ பால்",
+    "Peach Milk": "பீச் பால்",
+    "Pistachio Milk": "பிஸ்தா பால்",
+    "Raspberry Lemonade": "ராஸ்பெர்ரி லெமனேட்",
+    "Coffee Trompe-l'oeil": "மாய காபி கொட்டை",
 
     /* today's menu (src/daily.js) */
     "Today": "இன்று",
@@ -1774,7 +1803,6 @@ window.SEREN_MENU = {
     "Hot chocolate": "ஹாட் சாக்லேட்",
     "Cold drinks": "குளிர் பானங்கள்",
     "Mango Trompe-l'oeil": "மாய மாம்பழம்",
-    "Coffee Bean Trompe-l'oeil": "மாய காபி கொட்டை",
     "Tender Coconut Trompe-l'oeil": "மாய இளநீர்",
     "Almond Praline Choux au Craquelin": "பாதாம் பிராலின் கிராக்லின் ஷூ",
     "Matcha Choux au Craquelin": "மாட்சா கிராக்லின் ஷூ",
@@ -1809,9 +1837,6 @@ window.SEREN_MENU = {
     "Mangalorean Chicken Focaccia Sando": "மங்களூர் சிக்கன் ஃபொகாச்சா சாண்டோ",
     "Truffle-Mushroom Philly Focaccia Sando": "ட்ரஃபுள் காளான் ஃபில்லி ஃபொகாச்சா சாண்டோ",
     "Mushroom Arancini, Aioli": "காளான் அரான்சினி, அயோலி",
-    "Podi Ghee Garlic Bread": "பொடி நெய் பூண்டு ரொட்டி",
-    "Korean Cream Cheese Garlic Bread": "கொரியன் க்ரீம் சீஸ் பூண்டு ரொட்டி",
-    "Chips & French Onion Dip": "சிப்ஸ் & ஃப்ரெஞ்ச் வெங்காய டிப்",
     "Margherita": "மார்கரீட்டா",
     "Peri Peri Paneer & Onion Jam": "பெரி பெரி பனீர் & வெங்காய ஜாம்",
     "Bonbon Box": "போன்போன் பெட்டி",
@@ -1821,10 +1846,7 @@ window.SEREN_MENU = {
     "Chocolate Milk": "சாக்லேட் மில்க்",
     "Strawberry Milk": "ஸ்ட்ராபெர்ரி மில்க்",
     "Salted Caramel Milk": "உப்பு கேரமல் மில்க்",
-    "Virgin Mojito": "வர்ஜின் மொஹிட்டோ",
     "Peach Iced Tea": "பீச் ஐஸ்டு டீ",
-    "Lychee Lemonade": "லிச்சி லெமனேட்",
-    "Mango Passion Cooler": "மாம்பழ பேஷன் கூலர்",
     "Soft Drink": "குளிர்பானம்",
     "Coke, Diet Coke or Sprite Zero": "கோக், டயட் கோக் அல்லது ஸ்பிரைட் ஜீரோ",
     "Monday": "திங்கட்கிழமை",
@@ -2228,7 +2250,7 @@ window.SEREN_MENU = {
     menu.cookies.forEach((c) => add("cookies", c.id, `${c.name} cookie`, c.img));
     menu.fruit.forEach((f) => add("fruit", f.id, `${f.name} illusory fruit`, f.img));
     menu.entremets.forEach((e) => add("entremets", e.id, e.name, e.img));
-    menu.pastry.forEach((p) => add("pastry", p.id, p.name, p.img));
+    menu.pastry.forEach((p) => add(/^trifle-/.test(p.id) ? "trifles" : /^cake-/.test(p.id) ? "cakes" : "pastry", p.id, p.name, p.img));
     const GELATO = { signature: "gelato", classic: "gelato", sorbet: "sorbet", bar: "gelato bar" };
     Object.entries(GELATO).forEach(([kind, word]) =>
       menu.gelato[kind].forEach(([name, , , img]) => add("gelato", `gelato-${kind}-${slug(name)}`, /^sorbetto/i.test(name) ? name : `${name} ${word}`, img)));
@@ -2240,7 +2262,7 @@ window.SEREN_MENU = {
 
   const CATEGORIES = {
     bomboloni: "Bomboloni", cookies: "Cookies", fruit: "Illusory fruit", entremets: "Entremets",
-    pastry: "Pastry", gelato: "Gelato & sorbet", chocolates: "Chocolates", focaccia: "Focaccia slabs",
+    pastry: "Pastry", cakes: "Cakes", trifles: "Trifles", gelato: "Gelato & sorbet", chocolates: "Chocolates", focaccia: "Focaccia slabs",
   };
 
   root.SEREN_CATEGORIES = CATEGORIES;
@@ -2249,7 +2271,8 @@ window.SEREN_MENU = {
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* The menu that changes every day, and the menu prices.
-   Source: SEREN_Rotating_Menu_and_Forecast.xlsx (sheet "2 Menu plan") and SEREN_New_Menu_Prices.xlsx, 23 Dec 2026.
+   Source: SEREN_Rotating_Menu_and_Forecast.xlsx (sheet "2 Menu plan") and SEREN_New_Menu_Prices.xlsx, 23 Dec 2026,
+   cut down to the final menu of 26 Dec 2026.
 
    To change what is on: edit an item's days below ("daily", or the days in a row, e.g. "Thu Fri Sat Sun"),
    run `node tools/dailytest.mjs`, then rebuild (`python3 -I tools/build.py`) and push.
@@ -2265,7 +2288,7 @@ window.SEREN_MENU = {
   const GROUPS = [
     { group: "Showpiece desserts", items: [
       { name: "Mango Trompe-l'oeil", price: 430, days: "daily", id: "fruit-mango" },
-      { name: "Coffee Bean Trompe-l'oeil", price: 400, days: "Sat Sun Mon Tue", id: "fruit-coffee" },
+      { name: "Coffee Trompe-l'oeil", price: 400, days: "Sat Sun Mon Tue", id: "fruit-coffee" },
       { name: "Tender Coconut Trompe-l'oeil", price: 400, days: "Thu Fri Sat Sun", id: "fruit-coconut" },
       { name: "Hazelnut Symphony", price: 380, days: "Tue Wed Thu Fri", id: "ent-hazelnut" },
       { name: "Tiramisu", note: "Petit gâteau", price: 330, days: "Mon Tue Wed", id: "ent-tiramisu" },
@@ -2287,10 +2310,10 @@ window.SEREN_MENU = {
     ] },
     { group: "Trifles & warm desserts", items: [
       { name: "Classic French Toast", price: 380, days: "Fri Sat Sun", id: "toast-classic" },
-      { name: "Dark Chocolate & Hazelnut Praline Trifle", price: 440, days: "Thu Fri Sat", pic: "trifle-hazelnut" },
-      { name: "Salted Caramel Trifle", price: 350, days: "Mon Tue Wed", pic: "trifle-caramel" },
-      { name: "Toasted White Chocolate & Sea Salt Trifle", price: 350, days: "Wed Thu Fri", pic: "trifle-white" },
-      { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon", pic: "trifle-cookies" },
+      { name: "Dark Chocolate & Hazelnut Praline Trifle", price: 440, days: "Thu Fri Sat", id: "trifle-hazelnut" },
+      { name: "Salted Caramel Trifle", price: 350, days: "Mon Tue Wed", id: "trifle-caramel" },
+      { name: "Toasted White Chocolate & Sea Salt Trifle", price: 350, days: "Wed Thu Fri", id: "trifle-white" },
+      { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon", id: "trifle-cookies" },
     ] },
     { group: "Gelato & sorbet", items: [
       { name: "Fior di Latte", note: "cup", price: 200, days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
@@ -2307,14 +2330,15 @@ window.SEREN_MENU = {
       { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false, id: "sando-chicken" },
       { name: "Truffle-Mushroom Philly Focaccia Sando", price: 390, days: "Sun Mon Tue Wed", id: "sando-mushroom" },
       { name: "Mushroom Arancini, Aioli", note: "3 pieces", price: 430, days: "Thu Fri Sat Sun", veg: true, pic: "arancini" },
-      { name: "Podi Ghee Garlic Bread", price: 240, days: "Tue Wed Thu", pic: "podi-garlic" },
-      { name: "Korean Cream Cheese Garlic Bread", price: 370, days: "Fri Sat Sun Mon", pic: "korean-garlic" },
-      { name: "Chips & French Onion Dip", price: 240, days: "daily", pic: "onion-dip" },
+      { name: "French Onion Mousse & Potato Chips", price: 240, days: "daily", pic: "onion-dip" },
     ] },
     { group: "Pizza", items: [
       { name: "Margherita", note: "10-inch", price: 540, days: "daily", pic: "pizza-margherita", veg: true },
       { name: "Peri Peri Paneer & Onion Jam", note: "10-inch", price: 570, days: "Mon Tue Wed Thu", veg: true, pic: "pizza-paneer" },
       { name: "Black Pepper Chicken & Charred Onion", note: "10-inch", price: 600, days: "Thu Fri Sat Sun", veg: false, pic: "pizza-pepper" },
+      { name: "Roasted Garlic Chicken & Jalapeño", note: "10-inch", price: 640, days: "Mon Tue Wed", veg: false, pic: "pizza-garlic" },
+      { name: "Seasonal Vegetable Supreme", note: "10-inch", price: 500, days: "Fri Sat Sun", veg: true, pic: "pizza-veg" },
+      { name: "Lamb Keema & Cool Mint Labneh", note: "10-inch", price: 710, days: "Fri Sat Sun", veg: false, pic: "pizza-lamb" },
     ] },
     { group: "Chocolates", items: [
       { name: "Bonbon Box", note: "6 pieces", price: 590, days: "daily", pic: "bonbon-box" },
@@ -2328,10 +2352,11 @@ window.SEREN_MENU = {
       { name: "Chocolate Milk", price: 320, days: "Thu Fri Sat Sun", pic: "choc-milk" },
       { name: "Strawberry Milk", price: 300, days: "Sat Sun Mon", pic: "strawberry-milk" },
       { name: "Salted Caramel Milk", price: 220, days: "Mon Tue Wed Thu", pic: "caramel-milk" },
-      { name: "Virgin Mojito", price: 200, days: "Thu Fri Sat Sun", pic: "mojito" },
+      { name: "Banana Milk", price: 270, days: "Tue Wed Thu", pic: "banana-milk" },
+      { name: "Peach Milk", price: 320, days: "Fri Sat Sun Mon", pic: "peach-milk" },
+      { name: "Pistachio Milk", price: 450, days: "Fri Sat Sun", pic: "pistachio-milk" },
+      { name: "Raspberry Lemonade", price: 320, days: "Thu Fri Sat Sun", pic: "raspberry-lemonade" },
       { name: "Peach Iced Tea", price: 200, days: "Mon Tue Wed Thu", pic: "peach-tea" },
-      { name: "Lychee Lemonade", price: 270, days: "Tue Wed Thu", pic: "lychee-lemonade" },
-      { name: "Mango Passion Cooler", price: 390, days: "Fri Sat Sun Mon", pic: "mango-passion" },
       { name: "Soft Drink", note: "Coke, Diet Coke or Sprite Zero", choose: ["Drink", "Coke", "Diet Coke", "Sprite Zero"], price: 110, days: "daily", pic: "soft-drink" },
     ] },
   ];
@@ -2365,29 +2390,14 @@ window.SEREN_MENU = {
     "ent-whitebiscoff": 350,
     "gelato-signature-mango-cream-cheese": 340, "gelato-signature-caramelised-pineapple": 270,
     "gelato-signature-lotus-biscoff": 340, "gelato-signature-honey-caramelised-peach": 290,
-    "gelato-classic-coconut": 290, "gelato-classic-strawberry": 350, "gelato-classic-jackfruit": 310,
+    "gelato-classic-coconut": 290, "gelato-classic-strawberry": 350, "gelato-signature-jackfruit": 310,
     "gelato-sorbet-peach": 220, "gelato-sorbet-strawberry-mint": 230, "gelato-sorbet-pineapple": 230,
     "truffle-classic": 90, "truffle-praline": 110,
     "bonbon-caramel": 90, "bonbon-almond": 100, "bonbon-coconut": 90, "bonbon-hazelnut": 100, "bonbon-coffee": 100,
     "slab-garlic": 170, "slab-pepper": 170, "slab-paneer": 160, "slab-veg": 140,
   };
-  // The kitchen list has names only (no product ids).
-  const KITCHEN_PRICES = {
-    "Roasted Chicken & Burnt Garlic Velouté": 280,
-    "Mushroom Arancini, Garlic Aioli": 430,
-    "Smoked Cheddar & Potato Croquettes, Sweet Chilli Jam": 320,
-    "The Charred: Chicken & Smoked Cheese, Cold Honey-Lemon": 460,
-    "The Charred: Paneer & Caramelised Onion, Roasted Garlic Cream": 760,
-    "Chargrilled Chicken Brochette, Honey-Mustard": 560,
-    "Burrata & Hot Honey, Charred Sourdough": 1210,
-    "Charcoal Risotto, Wild Mushroom, Parmesan Foam": 800,
-    "Prawn Bisque Risotto, Aged Parmigiano Foam": 1060,
-    "Chicken Parmigiana": 870,
-    "Roasted Vegetable Lasagna al Forno": 430,
-    "Suprême de Volaille, White Wine Velouté": 970,
-    "Smoked & Fried Quail, BBQ Lacquer": 760,
-    "Original Fried Chicken Wings, Tabasco Honey": 770,
-  };
+  // On the menu, but SEREN hasn't set a price yet: shown with "Ask us for the price". Give each one a line in PRICES when it has one.
+  const ASK = new Set(["ent-honore", "log-kaapi", "log-chocolat", "cake-marble", "cake-hazelnut", "cake-butter"]);
 
   const daysOf = (item) => {
     if (item.days === "daily") return DAYS.map(() => true);
@@ -2422,26 +2432,26 @@ window.SEREN_MENU = {
     return null;
   }
   const priceOf = (id) => (byId.has(id) ? byId.get(id).price : Object.hasOwn(PRICES, id) ? PRICES[id] : null);
-  const kitchenPrice = (name) => (Object.hasOwn(KITCHEN_PRICES, name) ? KITCHEN_PRICES[name] : null);
+  const onMenu = (id) => priceOf(id) !== null || ASK.has(id);
+  const askPrice = (id) => ASK.has(id) && priceOf(id) === null;
+  // the lists without cards (menu.js "kitchen") go by name
+  const kitchenPrice = (name) => (all.find((it) => it.name === name) || { price: null }).price;
 
   /* What the order system must know besides the product cards (src/catalog.js): the items that have no card, every
      price and the days. backend/tools/export-catalog.mjs reads it, so the phone menu, the counter and the server agree. */
-  const SECTIONS = { "Trifles & warm desserts": "trifles", "Savoury": "savoury", "Pizza": "pizza", "Chocolates": "chocolates", "Hot chocolate": "hot", "Cold drinks": "cold" };
+  const SECTIONS = { "Savoury": "savoury", "Pizza": "pizza", "Chocolates": "chocolates", "Hot chocolate": "hot", "Cold drinks": "cold" };
   const slug = (v) => v.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function orderData() {
     const extra = all.filter((it) => !it.id).map((it) => ({ id: it.oid, name: it.name, category: SECTIONS[it.group], img: it.pic || null, veg: it.veg === undefined ? null : it.veg,
       ...(it.choose ? { options: [{ id: slug(it.choose[0]), name: it.choose[0], pick: "one", required: true, choices: it.choose.slice(1).map((n) => ({ id: slug(n), name: n, price: 0 })) }] } : {}) }));
-    const kitchen = Object.keys(KITCHEN_PRICES).filter((n) => !/^Mushroom Arancini/.test(n)) // already in the daily plan
-      .map((n) => ({ id: `kit-${slug(n).slice(0, 40).replace(/-$/, "")}`, name: n, category: "kitchen", img: null, veg: null }));
     const prices = { ...PRICES };
     all.forEach((it) => { prices[it.oid] = it.price; });
-    kitchen.forEach((k) => { prices[k.id] = KITCHEN_PRICES[k.name]; });
     const units = Object.fromEntries(all.filter((it) => it.note && !it.choose).map((it) => [it.oid, it.note]));
-    return { items: [...extra, ...kitchen], prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
-      categories: { trifles: "Trifles", savoury: "Savoury", pizza: "Pizza", hot: "Hot chocolate", cold: "Cold drinks", kitchen: "Kitchen" } };
+    return { items: extra, prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
+      categories: { savoury: "Savoury", pizza: "Pizza", hot: "Hot chocolate", cold: "Cold drinks" } };
   }
 
-  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, KITCHEN_PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, kitchenPrice };
+  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, onMenu, askPrice, kitchenPrice };
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* SEREN colour palettes + the preview switcher.
@@ -3573,7 +3583,7 @@ window.SEREN_GAMES.add({
   how: "We start very close to one of our desserts and slowly move back. Pick its name as early as you dare. Ten desserts, up to 100 points each.",
   make(ui) {
     const M = window.SEREN_MENU, ROUNDS = 10, TIME = 9;
-    const ALL = [M.bomboloni, M.cookies, M.fruit, M.entremets, M.pastry, M.chocolates.bonbons, M.chocolates.truffles].flatMap((list, kind) => list.filter((x) => x.img && !/^(cookie-redvelvet|fruit-strawberry|bomb-miso|choux-classic|tart-|tiramisu)/.test(x.img)).map((x) => ({ name: x.name, pic: x.img, kind })));
+    const ALL = [M.bomboloni, M.cookies, M.fruit, M.entremets, M.pastry, M.chocolates.bonbons, M.chocolates.truffles].flatMap((list, kind) => list.filter((x) => x.img).map((x) => ({ name: x.name, pic: x.img, kind })));
     ui.stage.innerHTML = `<div class="gb gm-off"><div class="gd-pic"><img alt="${ui.t("Which dessert is this?")}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="gd-bar"><i></i></div><div class="gd-ask"></div></div>`;
     const img = ui.stage.querySelector("img"), bar = ui.stage.querySelector(".gd-bar i"), ask = ui.stage.querySelector(".gd-ask");
     let list, n, points, left, can = false, now, spot, names;

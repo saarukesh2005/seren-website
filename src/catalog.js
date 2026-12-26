@@ -12,7 +12,7 @@
     menu.cookies.forEach((c) => add("cookies", c.id, `${c.name} cookie`, c.img));
     menu.fruit.forEach((f) => add("fruit", f.id, `${f.name} illusory fruit`, f.img));
     menu.entremets.forEach((e) => add("entremets", e.id, e.name, e.img));
-    menu.pastry.forEach((p) => add("pastry", p.id, p.name, p.img));
+    menu.pastry.forEach((p) => add(/^trifle-/.test(p.id) ? "trifles" : /^cake-/.test(p.id) ? "cakes" : "pastry", p.id, p.name, p.img));
     const GELATO = { signature: "gelato", classic: "gelato", sorbet: "sorbet", bar: "gelato bar" };
     Object.entries(GELATO).forEach(([kind, word]) =>
       menu.gelato[kind].forEach(([name, , , img]) => add("gelato", `gelato-${kind}-${slug(name)}`, /^sorbetto/i.test(name) ? name : `${name} ${word}`, img)));
@@ -24,7 +24,7 @@
 
   const CATEGORIES = {
     bomboloni: "Bomboloni", cookies: "Cookies", fruit: "Illusory fruit", entremets: "Entremets",
-    pastry: "Pastry", gelato: "Gelato & sorbet", chocolates: "Chocolates", focaccia: "Focaccia slabs",
+    pastry: "Pastry", cakes: "Cakes", trifles: "Trifles", gelato: "Gelato & sorbet", chocolates: "Chocolates", focaccia: "Focaccia slabs",
   };
 
   root.SEREN_CATEGORIES = CATEGORIES;

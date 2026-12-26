@@ -4,7 +4,7 @@ window.SEREN_GAMES.add({
   how: "We start very close to one of our desserts and slowly move back. Pick its name as early as you dare. Ten desserts, up to 100 points each.",
   make(ui) {
     const M = window.SEREN_MENU, ROUNDS = 10, TIME = 9;
-    const ALL = [M.bomboloni, M.cookies, M.fruit, M.entremets, M.pastry, M.chocolates.bonbons, M.chocolates.truffles].flatMap((list, kind) => list.filter((x) => x.img && !/^(cookie-redvelvet|fruit-strawberry|bomb-miso|choux-classic|tart-|tiramisu)/.test(x.img)).map((x) => ({ name: x.name, pic: x.img, kind })));
+    const ALL = [M.bomboloni, M.cookies, M.fruit, M.entremets, M.pastry, M.chocolates.bonbons, M.chocolates.truffles].flatMap((list, kind) => list.filter((x) => x.img).map((x) => ({ name: x.name, pic: x.img, kind })));
     ui.stage.innerHTML = `<div class="gb gm-off"><div class="gd-pic"><img alt="${ui.t("Which dessert is this?")}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="gd-bar"><i></i></div><div class="gd-ask"></div></div>`;
     const img = ui.stage.querySelector("img"), bar = ui.stage.querySelector(".gd-bar i"), ask = ui.stage.querySelector(".gd-ask");
     let list, n, points, left, can = false, now, spot, names;
