@@ -9,6 +9,8 @@ window.SEREN_CONFIG = {
   hours: "",                   // e.g. "Tue–Sun · 11am–11pm"
   currency: "₹",
   api: "",                     // the order system's web address (Cloudflare Worker). Empty = orders go by WhatsApp / copy.
+  websiteOrders: "today",      // how the website's own box (index.html) orders once api is set: "today" = today's items, dine in or takeaway, like the phone menu;
+                               // true = the longer checkout with delivery and later days; false = only the phone menu takes orders
   hideUnpriced: true,          // true = cards for products missing from the price list (src/daily.js) stay off the page. Ignored once ordering is on: the dashboard decides then.
   palette: "SEREN Elevated",    // the site's colours: any name from palettes.js
   showPalettePicker: false,    // preview tool; set true to try colours, false for customers

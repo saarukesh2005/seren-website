@@ -60,7 +60,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   stations: { list: ["Kitchen", "Bakery", "Drinks"], byCategory: {} },
   // sections made fresh when ordered: counter bills with these go to the kitchen screen;
   // counter bills with only ready-made items (from the display) are handed over at once
-  madeToOrder: ["bomboloni", "gelato", "focaccia"],
+  madeToOrder: ["bomboloni", "gelato", "focaccia", "savoury", "pizza", "hot", "cold", "kitchen"],
   // delivery apps (Swiggy, Zomato, ONDC…): their commission, to show what you really receive
   platforms: [
     { id: "swiggy", name: "Swiggy", commission: 25 },
@@ -285,6 +285,7 @@ export function publicSettings(s) {
   return {
     storeName: s.storeName,
     acceptingOrders: s.acceptingOrders && Boolean(s.upiId),
+    phoneOrders: s.acceptingOrders, // the phone menu: paying at the counter needs no UPI ID
     pickup: s.pickup,
     delivery: s.delivery,
     dineIn: s.dineIn,

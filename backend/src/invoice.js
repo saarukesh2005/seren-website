@@ -6,7 +6,7 @@ const money = (p) => esc(rupees(p));
 const fmtDate = (ymd) => (ymd ? new Date(`${ymd}T00:00:00Z`).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }) : "");
 
 // credit = true prints the credit note for a refunded bill.
-const METHOD = { cash: "Cash", upi: "UPI", card: "Card", platform: "Delivery app", store_credit: "Store credit" };
+const METHOD = { cash: "Cash", upi: "UPI", card: "Card", platform: "Delivery app", gateway: "Paid online", store_credit: "Store credit" };
 
 /**
  * @param order   an order from the store
@@ -56,7 +56,7 @@ export function invoiceHtml(order, { size = "a4", credit = false, payments = [],
     : "";
   const due = order.total - paidParts.reduce((n, p) => n + p.amount, 0);
   const dueRow = !isCredit && due > 0 && paidParts.length ? `<tr class="grand"><td>Balance to pay</td><td class="r">${money(due)}</td></tr>` : "";
-  const payWord = paidParts.length > 1 ? paidParts.map((p) => METHOD[p.method] || p.method).join(" + ") : app ? `${app.name} (order ${order.external_id || ""})` : String(order.payment_method).toUpperCase();
+  const payWord = paidParts.length > 1 ? paidParts.map((p) => METHOD[p.method] || p.method).join(" + ") : app ? `${app.name} (order ${order.external_id || ""})` : paidParts.length === 1 && paidParts[0].method === "gateway" ? "Paid online" : String(order.payment_method).toUpperCase();
   const taxRows = gst && !app ? summary.map((r) => `<tr><td>GST ${r.rate}% on ${money(r.taxable)}</td><td class="r">CGST ${money(r.cgst)} · SGST ${money(r.sgst)}</td></tr>`).join("") : "";
 
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

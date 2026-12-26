@@ -8,7 +8,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const img = (name) => (name ? `img/${name}.webp` : "");
   const PICTURES = window.SEREN_PICTURES || {};
-  const thumb = (name) => ((PICTURES[name] || [])[3] ? `img/t-${name}.webp` : img(name));
+  const thumb = (name) => (!PICTURES[name] || PICTURES[name][3] ? `img/t-${name}.webp` : img(name)); // the daily items without a card have only the small picture
   // A dessert picture that keeps its place before it loads; the browser picks the small copy where that is sharp enough.
   // sizes: how wide it is shown.
   const pic = (name, sizes, alt, attrs = 'loading="lazy"') => {
@@ -17,7 +17,7 @@
   };
   const STORE_KEY = "seren-box-v1";
   const MAX_QTY = 99;
-  const CAT = new Map((window.SEREN_CATALOG || []).map((c) => [c.id, c]));
+  const CAT = new Map([...(window.SEREN_CATALOG || []), ...DAILY.orderData().items].map((c) => [c.id, c])); // the product cards, then the daily items that have none
   const money = (paise) => `₹${(paise / 100).toLocaleString("en-IN", { minimumFractionDigits: paise % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
   // The menu without the products SEREN has no current price for. The catalog itself keeps them, so ids stay stable.
@@ -92,6 +92,14 @@
     if (!box[key]) return;
     if (qty <= 0) { const { [key]: _gone, ...rest } = box; saveBox(rest); return; }
     saveBox({ ...box, [key]: { ...box[key], qty: Math.min(MAX_QTY, qty) } });
+  }
+  // The whole box at once, from the ordering steps (menu-order.js): [{ id, opts, qty }]
+  function putLines(lines) {
+    saveBox(Object.fromEntries(lines.filter((l) => CAT.has(l.id)).map((l) => {
+      const item = CAT.get(l.id);
+      const key = lineKey(l.id, l.opts);
+      return [key, { id: l.id, key, name: item.name, img: item.img || null, ...(item.photo ? { photo: item.photo } : {}), opts: l.opts, labels: resolveOpts(l.id, l.opts).names, qty: Math.min(MAX_QTY, l.qty) }];
+    })));
   }
   const count = () => Object.values(box).reduce((n, i) => n + i.qty, 0);
   const qtyOf = (id) => Object.values(box).reduce((n, i) => n + (i.id === id ? i.qty : 0), 0);
@@ -354,7 +362,7 @@
         const label = esc(b.closest("[data-pid]")?.querySelector("h3")?.textContent || "");
         st.innerHTML = `<button type="button" data-q="${esc(key)}" data-d="-1" aria-label="One fewer ${label}">−</button><b aria-live="polite">${esc(Number(step.qty) | 0)}</b><button type="button" data-q="${esc(key)}" data-d="1" aria-label="One more ${label}" ${step.qty >= MAX_QTY ? "disabled" : ""}>+</button>`;
       } else if (st) st.remove();
-      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : listPrice(id) !== null ? `+ Add · ${money(listPrice(id))}` : "+ Add to box";
+      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p && p.notToday ? "Not on today's menu" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : listPrice(id) !== null ? `+ Add · ${money(listPrice(id))}` : "+ Add to box";
     });
     document.dispatchEvent(new CustomEvent("seren:box"));
   }
@@ -588,7 +596,7 @@
   showFssai();
 
   // the online-ordering scripts (checkout.js, products.js) use these
-  window.SEREN_BOX = { items: () => Object.values(box), clear: () => saveBox({}), rerender: renderBox, refreshDays, addBtn, updateItem, photoUrl, unitPrice, lineText, groupsOf };
+  window.SEREN_BOX = { items: () => Object.values(box), clear: () => saveBox({}), putLines, reload: () => { box = loadBox(); renderBox(); }, rerender: renderBox, refreshDays, addBtn, updateItem, photoUrl, unitPrice, lineText, groupsOf };
 
   drips(); marquee(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato("signature"); chocolates(); kitchen(); counts(); visit();
   wire(); renderBox();

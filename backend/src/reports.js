@@ -9,7 +9,7 @@ const SOLD = `invoice_no IS NOT NULL AND credit_note_no IS NULL AND ${IST_DAY} B
 // The same, for the payments table (money in / out), by the India day it happened.
 const PAID_DAY = "date(at, '+330 minutes')";
 
-export const METHOD_NAMES = { cash: "Cash", upi: "UPI", card: "Card", platform: "Delivery apps", store_credit: "Store credit" };
+export const METHOD_NAMES = { cash: "Cash", upi: "UPI", card: "Card", platform: "Delivery apps", gateway: "Online (gateway)", store_credit: "Store credit" };
 const methodName = (k) => METHOD_NAMES[k] || String(k || "other").toUpperCase();
 
 // One delivery app's sales, what it keeps, and what it will pay you.

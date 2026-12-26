@@ -41,7 +41,7 @@ const ORDER_COLUMNS = `id, code, advance, receipt_no, cake_message, platform, ex
   slot_date, slot_time, notes, lines, subtotal, delivery_fee, total, tax_snapshot, payment_method, utr,
   invoice_no, invoice_date, admin_note, created_at, updated_at, expires_at, paid_at,
   discount, coupon_code, points_used, points_earned, opt_in, channel, tab_id, credit_note_no, credit_note_date, refund_method, refund_ref,
-  coupon_held, points_held`;
+  coupon_held, points_held, pay_at, day_no, gateway_order_id, customer_email, customer_birthday, collect_time`;
 
 const parse = (row) => (row ? { ...row, lines: JSON.parse(row.lines), tax_snapshot: JSON.parse(row.tax_snapshot) } : null);
 const eventStmt = (db, code, status, note, actor) =>
@@ -61,16 +61,22 @@ export async function createOrder(db, o, extra = []) {
   const insert = db.prepare(`INSERT INTO orders (code, token_hash, source, status, customer_name, customer_phone, customer_gstin, mode,
       address, pincode, slot_date, slot_time, notes, lines, subtotal, delivery_fee, total, tax_snapshot, payment_method,
       created_at, updated_at, expires_at, table_no, discount, coupon_code, points_used, opt_in, channel, tab_id, coupon_held, points_held, client_ref,
-      cake_message, platform, external_id, rung_by)
-    SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34, ?35
+      cake_message, platform, external_id, rung_by, pay_at, customer_email, customer_birthday, collect_time)
+    SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34, ?35, ?36, ?37, ?38, ?39
     WHERE ?28 IS NULL OR EXISTS (SELECT 1 FROM tabs WHERE id = ?28 AND status = 'open')`)
     .bind(o.code, o.tokenHash, o.source, o.status, o.name || "", o.phone || "", o.gstin || "", o.mode, o.address || "", o.pincode || "",
       o.date || "", o.time || "", o.notes || "", JSON.stringify(o.lines), o.subtotal, o.deliveryFee || 0, o.total,
       JSON.stringify(o.taxSnapshot), o.paymentMethod || "upi", at, o.expiresAt || null, o.table || "",
       o.discount || 0, o.couponCode || "", o.pointsUsed || 0, o.optIn ? 1 : 0, o.channel || "web", o.tabId ?? null,
-      o.couponCode ? 1 : 0, o.pointsUsed ? 1 : 0, o.clientRef || null, o.cakeMessage || "", o.platform || "", o.externalId || null, o.rungBy || "");
+      o.couponCode ? 1 : 0, o.pointsUsed ? 1 : 0, o.clientRef || null, o.cakeMessage || "", o.platform || "", o.externalId || null, o.rungBy || "", o.payAt || "", o.email || "", o.birthday || "", o.collectTime || "");
+  // the number the counter calls out: 1, 2, 3… from midnight in India, given inside the same transaction
+  const numbered = o.dayNumber ? [
+    db.prepare("INSERT OR IGNORE INTO counters (key, n) VALUES (?1, 0)").bind(`day:${o.date}`),
+    db.prepare("UPDATE counters SET n = n + 1 WHERE key = ?1").bind(`day:${o.date}`),
+    db.prepare("UPDATE orders SET day_no = (SELECT n FROM counters WHERE key = ?1) WHERE code = ?2").bind(`day:${o.date}`, o.code),
+  ] : [];
   try {
-    const res = await db.batch([insert, ...extra, eventStmt(db, o.code, o.status, "", o.actor || "customer")]);
+    const res = await db.batch([insert, ...numbered, ...extra, eventStmt(db, o.code, o.status, "", o.actor || "customer")]);
     return { id: res[0].meta.last_row_id };
   } catch (e) {
     const msg = String(e.message);
@@ -113,7 +119,7 @@ export async function listOrders(db, { status, q, from, to, limit = 50, before, 
   const args = [];
   const arg = (v) => { args.push(v); return `?${args.length}`; };
   if (statuses) where.push(`status IN (${statuses.map(arg).join(",")})`);
-  else if (status === "active") where.push("status IN ('payment_submitted','paid','on_tab','preparing','ready','out_for_delivery','booked')");
+  else if (status === "active") where.push("(status IN ('payment_submitted','paid','on_tab','preparing','ready','out_for_delivery','booked') OR (status = 'awaiting_payment' AND pay_at = 'counter'))");
   else if (status) where.push(`status = ${arg(status)}`);
   if (q) {
     const like = `%${q.replace(/[%_]/g, "")}%`;

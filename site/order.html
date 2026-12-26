@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xCwzH0YujDUpQMu6ApzXBof2JU2C4y3ffRWFEPyrnwI=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FyoRRZgCPMXTtlTldu7Xz69gPY83WmgBW6H90yIwWtg=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -572,6 +572,28 @@ body.order-page{background:var(--plum);min-height:100vh}
 .op-mine .linkish{display:block;color:var(--butter);margin-top:12px;font-size:13px}
 @media (max-width:480px){.steps{font-size:9.5px}.op-card{padding:22px 16px}}
 @media (prefers-reduced-motion:reduce){.op-card,.steps .now i::after{animation:none}}
+/* ordered in the shop: the number to call out comes first */
+.in-shop .op-card{text-align:center;justify-items:center}
+.in-shop .op-card h1{font-size:clamp(32px,8.6vw,46px);margin:0}
+.os-no{display:grid;justify-items:center;gap:2px;width:100%;box-sizing:border-box;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--plum) 10%,var(--cream));color:var(--plum)}
+.os-no span{font-weight:700;font-size:14px}
+.os-no b{font:400 92px/1 var(--display);font-variant-numeric:lining-nums}
+.os-no em,.os-no i{font-style:normal;font-weight:700}
+.os-no.ready{background:var(--plum);color:var(--white)}
+.steps.four{grid-template-columns:repeat(4,1fr);width:100%;font-size:12.5px}
+.os-due{display:flex;align-items:baseline;gap:12px;margin:0;font-weight:700}
+.os-due b{font:400 38px/1 var(--display);color:var(--plum);font-variant-numeric:lining-nums}
+.in-shop .op-card .pill{width:100%;box-sizing:border-box;min-height:52px;justify-content:center;font-size:16px}
+.os-how{margin-top:-6px}
+.os-alt{width:100%}.os-alt:empty{display:none}
+.in-shop .op-lines{width:100%;text-align:left}
+.in-shop .op-pay{width:100%;box-sizing:border-box}
+.os-cancel{min-height:44px}
+.in-shop .err:empty{display:none}
+.in-shop .err{margin:0;color:#8f2f2a;font-weight:700}
+html[lang="ta"] .in-shop .op-card h1{font-size:clamp(24px,6.6vw,34px);line-height:1.3}
+html[lang="ta"] .op-top{gap:8px}html[lang="ta"] .op-top .pill{padding:8px 11px;font-size:12px;white-space:nowrap}
+@media (max-width:420px){html[lang="ta"] .op-top .logo{font-size:19px}}
 
 /* SEREN's look, from the final logo and the portfolio: cream paper, sage and slate blue, powder-blue boxes,
    white rounded cards, high-contrast serif headings under small spaced capitals, and the glowing arches of the shop.
@@ -959,6 +981,8 @@ window.SEREN_CONFIG = {
   hours: "",                   // e.g. "Tue–Sun · 11am–11pm"
   currency: "₹",
   api: "",                     // the order system's web address (Cloudflare Worker). Empty = orders go by WhatsApp / copy.
+  websiteOrders: "today",      // how the website's own box (index.html) orders once api is set: "today" = today's items, dine in or takeaway, like the phone menu;
+                               // true = the longer checkout with delivery and later days; false = only the phone menu takes orders
   hideUnpriced: true,          // true = cards for products missing from the price list (src/daily.js) stay off the page. Ignored once ordering is on: the dashboard decides then.
   palette: "SEREN Elevated",    // the site's colours: any name from palettes.js
   showPalettePicker: false,    // preview tool; set true to try colours, false for customers
@@ -1251,6 +1275,94 @@ window.SEREN_MENU = {
     "Close your box": "பெட்டியை மூடு",
     "Send order on WhatsApp": "வாட்ஸ்அப்பில் ஆர்டர் அனுப்பு",
     "Copy order": "ஆர்டரை நகலெடு",
+    // ordering on the phone menu
+    "We'll have it ready for the time you chose. Show this number when you come.": "நீங்கள் தேர்ந்தெடுத்த நேரத்திற்குத் தயாராக இருக்கும். வரும்போது இந்த எண்ணைக் காட்டுங்கள்.",
+    "View box →": "பெட்டியைப் பார் →",
+    "When will you collect it?": "எப்போது பெற்றுக்கொள்வீர்கள்?",
+    "As soon as it's ready": "தயாரானவுடன்",
+    "Not on today's menu": "இன்றைய மெனுவில் இல்லை",
+    "Your details": "உங்கள் விவரங்கள்",
+    "Email": "மின்னஞ்சல்",
+    "Birthday": "பிறந்தநாள்",
+    "(optional, day and month)": "(விருப்பம், நாள் மற்றும் மாதம்)",
+    "Send me SEREN's offers and birthday wishes on WhatsApp": "செரெனின் சலுகைகளையும் பிறந்தநாள் வாழ்த்துகளையும் வாட்ஸ்அப்பில் அனுப்புங்கள்",
+    "Continue to payment": "கட்டணத்திற்குத் தொடர்க",
+    "Used for your order and your bill. We never sell or share it.": "உங்கள் ஆர்டருக்கும் பில்லுக்கும் மட்டுமே. இதை நாங்கள் விற்பதோ பகிர்வதோ இல்லை.",
+    "Please check the email address": "மின்னஞ்சல் முகவரியைச் சரிபாருங்கள்",
+    "Please check the birthday (day and month)": "பிறந்தநாளைச் சரிபாருங்கள் (நாள் மற்றும் மாதம்)",
+    "Allergies, less sugar\u2026": "ஒவ்வாமை, குறைந்த சர்க்கரை…",
+    "Menu": "மெனு",
+    "Add": "சேர்",
+    "One less": "ஒன்று குறை",
+    "One more": "ஒன்று கூட்டு",
+    "View order": "ஆர்டரைப் பார்",
+    "Your order": "உங்கள் ஆர்டர்",
+    "Dine in or takeaway?": "இங்கே சாப்பிடவா, பார்சலா?",
+    "How would you like to pay?": "எப்படிப் பணம் செலுத்துகிறீர்கள்?",
+    "Add something more": "இன்னும் சேர்க்க",
+    "Continue": "தொடர்க",
+    "Dine in": "இங்கே சாப்பிட",
+    "We bring it to you": "உங்களிடம் கொண்டு வருவோம்",
+    "Takeaway": "பார்சல்",
+    "Packed for you to take": "எடுத்துச் செல்லப் பொதி செய்து தருவோம்",
+    "(leave empty if you aren't seated yet)": "(இன்னும் அமரவில்லை என்றால் காலியாக விடுங்கள்)",
+    "Pay online": "ஆன்லைனில் செலுத்து",
+    "UPI, card or netbanking": "UPI, கார்டு அல்லது நெட்பேங்கிங்",
+    "Any UPI app": "எந்த UPI செயலியும்",
+    "Pay at the counter": "கவுண்டரில் செலுத்துங்கள்",
+    "Cash, UPI or card": "பணம், UPI அல்லது கார்டு",
+    "We start making your order as soon as it is paid.": "பணம் செலுத்தியதும் உங்கள் ஆர்டரைத் தயாரிக்கத் தொடங்குவோம்.",
+    "Add to order": "ஆர்டரில் சேர்",
+    "Please choose one": "ஒன்றைத் தேர்ந்தெடுங்கள்",
+    "Drink": "பானம்",
+    "Back": "பின்செல்",
+    "That's all we have left today": "இன்று இவ்வளவுதான் மீதம் உள்ளது",
+    "For larger orders, please ask us at the counter": "பெரிய ஆர்டர்களுக்குக் கவுண்டரில் கேளுங்கள்",
+    "no longer available today": "இன்று இனி கிடைக்காது",
+    "Please tell us your name, so we can call you": "அழைப்பதற்கு உங்கள் பெயரைச் சொல்லுங்கள்",
+    "Please check the table number": "மேசை எண்ணைச் சரிபாருங்கள்",
+    "See your order and its status": "உங்கள் ஆர்டரின் நிலையைப் பார்",
+    "Ordered": "ஆர்டர்",
+    "Paid": "செலுத்தியது",
+    "Order number": "ஆர்டர் எண்",
+    "Almost there": "இன்னும் ஒரு படி",
+    "Show this number at the counter. We start as soon as it is paid.": "இந்த எண்ணைக் கவுண்டரில் காட்டுங்கள். பணம் செலுத்தியதும் தயாரிக்கத் தொடங்குவோம்.",
+    "Checking your payment": "கட்டணத்தைச் சரிபார்க்கிறோம்",
+    "We have your payment reference and are checking it now.": "உங்கள் கட்டண எண் கிடைத்தது; இப்போது சரிபார்க்கிறோம்.",
+    "Thank you, it's paid": "நன்றி, கட்டணம் கிடைத்தது",
+    "Your order is with the kitchen. We'll bring it to you.": "உங்கள் ஆர்டர் சமையலறையில் உள்ளது. உங்களிடம் கொண்டு வருவோம்.",
+    "Your order is with the kitchen. We'll call your number.": "உங்கள் ஆர்டர் சமையலறையில் உள்ளது. உங்கள் எண்ணை அழைப்போம்.",
+    "We'll bring it to you.": "உங்களிடம் கொண்டு வருவோம்.",
+    "We'll call your number when it is ready.": "தயாரானதும் உங்கள் எண்ணை அழைப்போம்.",
+    "Ready!": "தயார்!",
+    "It's on its way to you.": "உங்களிடம் வந்துகொண்டிருக்கிறது.",
+    "Please collect it at the counter.": "கவுண்டரில் பெற்றுக்கொள்ளுங்கள்.",
+    "Enjoy!": "மகிழ்ந்து சுவையுங்கள்!",
+    "Thank you for coming to SEREN.": "செரெனுக்கு வந்ததற்கு நன்றி.",
+    "Order cancelled": "ஆர்டர் ரத்து செய்யப்பட்டது",
+    "Your money has been refunded.": "உங்கள் பணம் திருப்பித் தரப்பட்டது.",
+    "Nothing was charged. If you did pay, please show this at the counter.": "பணம் எடுக்கப்படவில்லை. செலுத்தியிருந்தால், இதைக் கவுண்டரில் காட்டுங்கள்.",
+    "This order has lapsed": "இந்த ஆர்டர் காலாவதியானது",
+    "It wasn't paid in time. Please order again from the menu.": "உரிய நேரத்தில் பணம் செலுத்தப்படவில்லை. மெனுவிலிருந்து மீண்டும் ஆர்டர் செய்யுங்கள்.",
+    "To pay": "செலுத்த வேண்டியது",
+    "Pay online instead": "பதிலாக ஆன்லைனில் செலுத்து",
+    "Pay at the counter instead": "பதிலாகக் கவுண்டரில் செலுத்து",
+    "Play a game while you wait": "காத்திருக்கும்போது விளையாடுங்கள்",
+    "Cancel this order": "இந்த ஆர்டரை ரத்து செய்",
+    "Tap again to cancel the order": "ரத்து செய்ய மீண்டும் தட்டுங்கள்",
+    "Online payment isn't switched on. Please pay at the counter.": "ஆன்லைன் கட்டணம் இயக்கத்தில் இல்லை. கவுண்டரில் செலுத்துங்கள்.",
+    "Online payment isn't answering right now. Please try again, or pay at the counter.": "ஆன்லைன் கட்டணம் இப்போது பதிலளிக்கவில்லை. மீண்டும் முயலுங்கள் அல்லது கவுண்டரில் செலுத்துங்கள்.",
+    "Online payment isn't working right now. Please pay at the counter.": "ஆன்லைன் கட்டணம் இப்போது வேலை செய்யவில்லை. கவுண்டரில் செலுத்துங்கள்.",
+    "The payment page didn't open. Check your internet and try again, or pay at the counter.": "கட்டணப் பக்கம் திறக்கவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள் அல்லது கவுண்டரில் செலுத்துங்கள்.",
+    "We couldn't confirm that payment. If money left your account, show this order at the counter.": "அந்தக் கட்டணத்தை உறுதிசெய்ய முடியவில்லை. பணம் எடுக்கப்பட்டிருந்தால், இந்த ஆர்டரைக் கவுண்டரில் காட்டுங்கள்.",
+    "The payment hasn't gone through yet. Please wait a moment.": "கட்டணம் இன்னும் முடியவில்லை. சற்றுக் காத்திருங்கள்.",
+    "This order is already paid": "இந்த ஆர்டருக்கு ஏற்கெனவே பணம் செலுத்தப்பட்டது",
+    "This order can't be changed now.": "இந்த ஆர்டரை இப்போது மாற்ற முடியாது.",
+    "This order can't be cancelled here any more. Please ask us at the counter.": "இந்த ஆர்டரை இங்கே இனி ரத்து செய்ய முடியாது. கவுண்டரில் கேளுங்கள்.",
+    "1 item": "1 பொருள்",
+    "Diet Coke": "டயட் கோக்",
+    "Coke": "கோக்",
+    "Sprite Zero": "ஸ்பிரைட் ஜீரோ",
     "Order copied. Paste it into a message to SEREN.": "ஆர்டர் நகலெடுக்கப்பட்டது. செரெனுக்கான செய்தியில் ஒட்டுங்கள்.",
     "Track your last order →": "கடைசி ஆர்டரைப் பின்தொடர் →",
     "Not available right now": "இப்போது கிடைக்காது",
@@ -1851,6 +1963,8 @@ window.SEREN_MENU = {
     [/^Please choose: (.+)$/, (m, name) => `தேர்ந்தெடுங்கள்: ${name(m[1])}`],
     [/^Service charge (\d+(?:\.\d+)?)%$/, (m) => `சேவைக் கட்டணம் ${m[1]}%`],
     [/^(\d+) items? · (₹[\d,.]+)$/, (m) => `${m[1]} பொருட்கள் · ${m[2]}`],
+    [/^Pay (₹[\d,.]+)$/, (m) => `${m[1]} செலுத்து`],
+    [/^(.+) isn't on today's menu\. Please remove it from your order\.$/, (m, name) => `${name(m[1])} இன்றைய மெனுவில் இல்லை. ஆர்டரிலிருந்து நீக்குங்கள்.`],
     [/^(\d+) items?$/, (m) => `${m[1]} பொருட்கள்`],
     [/^Service charge (\d+(?:\.\d+)?)% \(optional — ask staff to remove\)$/, (m) => `சேவைக் கட்டணம் ${m[1]}% (விருப்பமானது — வேண்டாமெனில் ஊழியர்களிடம் சொல்லுங்கள்)`],
     [/^(.+) added to your box$/, (m, name) => `${name(m[1])} உங்கள் பெட்டியில் சேர்க்கப்பட்டது`],
@@ -2161,7 +2275,10 @@ window.qrcode = window.qrcode || qrcode;
 /* Shared by the order box and the order page: talking to the order system and the UPI payment panel. */
 window.SerenPay = (function () {
   "use strict";
-  const API = String((window.SEREN_CONFIG || {}).api || "").replace(/\/+$/, "");
+  const CONFIG = window.SEREN_CONFIG || {};
+  const API = String(CONFIG.api || "").replace(/\/+$/, "");
+  // the phone menu and the order page always; the website's own box unless websiteOrders is false
+  const enabled = Boolean(API) && (Boolean(CONFIG.websiteOrders) || /\b(menu|order)-page\b/.test(document.body.className));
   const ORDERS_KEY = "seren-orders-v1";
   const QR_SRC = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";
   const QR_SRI = "sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1";
@@ -2227,7 +2344,7 @@ window.SerenPay = (function () {
   function forgetOrders() {
     try { localStorage.removeItem(ORDERS_KEY); } catch (e) { /* storage blocked: nothing was saved anyway */ }
   }
-  const orderUrl = (code, token) => `order.html#${encodeURIComponent(code)}.${encodeURIComponent(token)}`;
+  const orderUrl = (code, token, payNow) => `order.html${payNow ? "?pay=1" : ""}#${encodeURIComponent(code)}.${encodeURIComponent(token)}`;
   const invoiceUrl = (code, token) => `${API}/invoice/${encodeURIComponent(code)}?t=${encodeURIComponent(token)}`;
 
   let qrLoading;
@@ -2272,6 +2389,40 @@ window.SerenPay = (function () {
     const q = String(upi).split("?")[1] || "";
     const apps = [["Google Pay", `gpay://upi/pay?${q}`], ["PhonePe", `phonepe://pay?${q}`], ["Paytm", `paytmmp://pay?${q}`]];
     return `<p class="pay-apps"><span>Or open</span>${apps.map(([n, href]) => `<a class="pill" href="${esc(href)}">${esc(n)}</a>`).join("")}</p>`;
+  }
+
+  /* The payment gateway's own window (UPI, cards, netbanking, wallets). Card and bank details go to the gateway only,
+     never through SEREN. The server decides whether the order is paid; this only says "please check now". */
+  const GATEWAY_SRC = "https://checkout.razorpay.com/v1/checkout.js";
+  let gatewayLoading;
+  function loadGateway() {
+    if (window.Razorpay) return Promise.resolve();
+    gatewayLoading = gatewayLoading || new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = GATEWAY_SRC;
+      s.onload = resolve; s.onerror = () => { gatewayLoading = null; s.remove(); reject(new Error("The payment page didn't open. Check your internet and try again, or pay at the counter.")); };
+      document.head.appendChild(s);
+    });
+    return gatewayLoading;
+  }
+  // Resolves to "paid", or "closed" when the guest closes the window without paying.
+  async function gatewayPay(order, token) {
+    const base = `/api/orders/${encodeURIComponent(order.code)}`;
+    const [{ gateway }] = await Promise.all([api(`${base}/pay`, { method: "POST", body: { t: token } }), loadGateway()]);
+    if (gateway.amount !== order.total) throw new Error("Payment details look wrong — please call the shop");
+    return new Promise((resolve, reject) => {
+      const win = new window.Razorpay({
+        key: gateway.key, order_id: gateway.orderId, amount: gateway.amount, currency: gateway.currency,
+        name: gateway.name, description: `Order ${order.number || order.code}`,
+        prefill: { name: order.name || "" }, theme: { color: "#405B67" },
+        modal: { ondismiss: () => resolve("closed"), confirm_close: true },
+        handler: (r) => {
+          api(`${base}/paid`, { method: "POST", body: { t: token, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature } })
+            .then(() => resolve("paid"), reject);
+        },
+      });
+      win.open();
+    });
   }
 
   function payPanel(el, pay, onSubmitted) {
@@ -2329,7 +2480,7 @@ window.SerenPay = (function () {
     });
   }
 
-  return { enabled: Boolean(API), api, PIN_RE, tablePin, rememberPin, forgetPin, money, esc, savedOrders, rememberOrder, forgetOrders, orderUrl, invoiceUrl, payPanel };
+  return { enabled, gatewayPay, api, PIN_RE, tablePin, rememberPin, forgetPin, money, esc, savedOrders, rememberOrder, forgetOrders, orderUrl, invoiceUrl, payPanel };
 })();
 
 /* The order page: status timeline, UPI payment if still unpaid, invoice once paid. Link: order.html#CODE.TOKEN */
@@ -2346,7 +2497,11 @@ window.SerenPay = (function () {
     ["ready", "Ready"],
     ["completed", "Done"],
   ];
+  // ordered on the phone menu inside the shop: fewer steps, and the number we call out
+  const SHOP_STEPS = [["awaiting_payment", "Ordered"], ["paid", "Paid"], ["preparing", "Being made"], ["ready", "Ready"]];
   let timer;
+  let lastStatus = "";
+  let busy = false; // the payment window is open: don't redraw underneath it
 
   function parseHash() {
     let hash;
@@ -2383,8 +2538,96 @@ window.SerenPay = (function () {
     try { const u = new URL(String(url)); return u.protocol === "https:" ? u.href : ""; } catch (e) { return ""; }
   }
 
+  function renderShop(data, ref) {
+    const o = data.order;
+    const dine = o.mode === "dinein";
+    const unpaid = o.status === "awaiting_payment";
+    const over = ["cancelled", "expired", "completed"].includes(o.status);
+    const online = data.gateway ? "gateway" : data.pay ? "upi" : "";
+    const at = o.status === "payment_submitted" ? 0 : o.status === "completed" ? 9 : SHOP_STEPS.findIndex(([s]) => s === o.status);
+    const [title, text] = {
+      awaiting_payment: o.payAt === "counter" ? ["Pay at the counter", "Show this number at the counter. We start as soon as it is paid."] : ["Almost there", "We start making your order as soon as it is paid."],
+      payment_submitted: ["Checking your payment", "We have your payment reference and are checking it now."],
+      paid: ["Thank you, it's paid", dine ? "Your order is with the kitchen. We'll bring it to you." : o.collect ? "We'll have it ready for the time you chose. Show this number when you come." : "Your order is with the kitchen. We'll call your number."],
+      preparing: ["Being made", dine ? "We'll bring it to you." : "We'll call your number when it is ready."],
+      ready: ["Ready!", dine ? "It's on its way to you." : "Please collect it at the counter."],
+      completed: ["Enjoy!", "Thank you for coming to SEREN."],
+      cancelled: ["Order cancelled", o.creditNote ? "Your money has been refunded." : "Nothing was charged. If you did pay, please show this at the counter."],
+      expired: ["This order has lapsed", "It wasn't paid in time. Please order again from the menu."],
+    }[o.status] || [o.statusLabel, ""];
+    card.innerHTML = `
+      <div class="os-no ${o.status === "ready" ? "ready" : ""}"><span>Order number</span><b>${esc(Number(o.number) || 0)}</b>
+        <em><i>${esc(dine ? "Dine in" : "Takeaway")}</i>${dine && o.table ? ` · <i>${esc(`Table ${o.table}`)}</i>` : ""}${o.collect ? ` · <i>${esc(window.serenTimeLabel ? window.serenTimeLabel(o.collect) : o.collect)}</i>` : ""}</em></div>
+      <h1 class="display">${esc(title)}</h1>
+      <p class="op-msg">${esc(text)}</p>
+      ${over ? "" : `<ol class="steps four">${SHOP_STEPS.map(([, l], i) => `<li class="${i < at ? "was" : i === at ? "now" : ""}"><i></i>${esc(l)}</li>`).join("")}</ol>`}
+      ${unpaid && o.payAt === "counter" ? `<p class="os-due"><span>To pay</span><b>${esc(money(o.total))}</b></p>` : ""}
+      ${unpaid && o.payAt !== "counter" && online === "gateway" ? `<button type="button" class="pill fill os-pay" data-pay>${esc(`Pay ${money(o.total)}`)}</button><p class="op-msg os-how">UPI, card or netbanking</p>` : ""}
+      <div class="op-pay"></div>
+      <p class="err" role="alert"></p>
+      ${unpaid ? `<div class="os-alt">${o.payAt === "counter" ? (online ? `<button type="button" class="pill" data-at="online">Pay online instead</button>` : "") : `<button type="button" class="pill" data-at="counter">Pay at the counter instead</button>`}</div>` : ""}
+      ${!over && !unpaid ? `<a class="pill os-play" href="games.html">Play a game while you wait</a>` : ""}
+      <ul class="op-lines">${o.lines.map((l) => `<li><span>${esc(`${Number(l.qty) | 0} × ${l.name}`)}</span><b>${esc(money(l.amount))}</b></li>`).join("")}
+        ${(o.charges || []).map((c) => `<li><span>${esc(c.name)}</span><b>${esc(Number(c.amount) < 0 ? `−${money(-Number(c.amount))}` : money(Number(c.amount) || 0))}</b></li>`).join("")}
+        <li class="tot"><span>Total</span><b>${esc(money(o.total))}</b></li></ul>
+      ${data.canReview && o.status === "completed" ? reviewBlock(data) : ""}
+      ${o.paid ? `<a class="pill" href="${esc(P.invoiceUrl(o.code, ref.token))}" target="_blank" rel="noopener">See your bill</a>` : ""}
+      ${over ? `<a class="pill fill" href="${fromSite ? "./#today" : "menu.html"}">Back to the menu</a>` : ""}
+      ${unpaid ? `<button type="button" class="linkish os-cancel">Cancel this order</button>` : ""}
+      ${help(data.contact, o.code)}`;
+    wireReview(ref, data);
+    const err = card.querySelector(":scope > .err");
+    const post = async (what, body) => {
+      err.textContent = "";
+      try { await P.api(`/api/orders/${encodeURIComponent(ref.code)}/${what}`, { method: "POST", body: { t: ref.token, ...body } }); await load(ref); }
+      catch (ex) { err.textContent = ex.message; }
+    };
+    const alt = card.querySelector("[data-at]");
+    if (alt) alt.addEventListener("click", async () => { alt.disabled = true; const to = alt.dataset.at; await post("pay-at", { payAt: to }); alt.disabled = false; if (to === "online") pay(); });
+    const cancel = card.querySelector(".os-cancel");
+    if (cancel) cancel.addEventListener("click", () => { // two taps, so a slip doesn't cancel
+      if (cancel.dataset.sure) { post("cancel", {}); return; }
+      cancel.dataset.sure = "1"; cancel.textContent = "Tap again to cancel the order";
+      setTimeout(() => { if (cancel.isConnected) { delete cancel.dataset.sure; cancel.textContent = "Cancel this order"; } }, 4000);
+    });
+    const payBtn = card.querySelector("[data-pay]");
+    async function pay() {
+      const btn = card.querySelector("[data-pay]");
+      if (!btn || busy) return;
+      const out = card.querySelector(":scope > .err");
+      busy = true; btn.disabled = true; out.textContent = "";
+      try {
+        const how = await P.gatewayPay(o, ref.token);
+        busy = false;
+        if (how === "paid") { await load(ref); return; }
+      } catch (ex) { busy = false; out.textContent = ex.message; }
+      btn.disabled = false;
+      timer = setTimeout(() => load(ref), 4000); // paid in the UPI app but closed this window: the gateway tells the server
+    }
+    if (payBtn) payBtn.addEventListener("click", pay);
+    if (unpaid && o.payAt !== "counter" && online === "upi") P.payPanel(card.querySelector(".op-pay"), { ...data.pay, code: o.code, token: ref.token, total: o.total, expiresAt: o.expiresAt }, () => load(ref));
+    if (o.status === "ready" && lastStatus && lastStatus !== "ready" && navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    lastStatus = o.status;
+    clearTimeout(timer);
+    // don't redraw while someone is typing a UPI reference
+    if (!["completed", "cancelled"].includes(o.status) && !(unpaid && online === "upi" && o.payAt !== "counter")) timer = setTimeout(() => load(ref, true), unpaid || o.status === "paid" ? 8000 : 12000);
+    const url = new URL(location.href);
+    if (url.searchParams.has("pay")) { // came straight from "Pay online"
+      url.searchParams.delete("pay");
+      history.replaceState(null, "", url);
+      if (payBtn) pay();
+    }
+  }
+
+  // ordered from the website's box: the links on this page lead back there, not to the shop's phone menu
+  let fromSite = false;
+  try { fromSite = sessionStorage.getItem("seren-from") === "site"; } catch (e) { /* back to the menu then */ }
+
   function render(data, ref) {
     const o = data.order;
+    document.body.classList.toggle("in-shop", Boolean(o.inShop));
+    document.querySelectorAll(".op-top a").forEach((a) => { a.href = o.inShop && !fromSite ? "menu.html" : "./"; if (o.inShop && a.classList.contains("pill")) a.textContent = window.serenT ? window.serenT("Menu") : "Menu"; });
+    if (o.inShop) { renderShop(data, ref); return; }
     const stopped = o.status === "cancelled" || o.status === "expired";
     // whatever the server added on top of the items and delivery (packing, service charge, rounding to the rupee)
     const charges = Number(o.subtotal) > 0 ? o.total - (o.subtotal - (Number(o.discount) || 0)) - (Number(o.deliveryFee) || 0) : 0;
@@ -2458,10 +2701,21 @@ window.SerenPay = (function () {
     });
   }
 
-  async function load(ref) {
+  let shown = "";
+  // quiet = a check in the background: a lost connection keeps what is on screen, and nothing is redrawn unless it changed
+  async function load(ref, quiet) {
+    clearTimeout(timer);
+    if (busy) return;
+    if (quiet && document.hidden) { timer = setTimeout(() => load(ref, true), 8000); return; }
     try {
-      render(await P.api(`/api/orders/${encodeURIComponent(ref.code)}?t=${encodeURIComponent(ref.token)}`), ref);
+      const data = await P.api(`/api/orders/${encodeURIComponent(ref.code)}?t=${encodeURIComponent(ref.token)}`);
+      if (busy) return;
+      const now = JSON.stringify([ref.code, data]);
+      if (quiet && now === shown) { timer = setTimeout(() => load(ref, true), 8000); return; }
+      shown = now;
+      render(data, ref);
     } catch (e) {
+      if (quiet) { timer = setTimeout(() => load(ref, true), 8000); return; }
       card.innerHTML = `<h1 class="display">Hmm.</h1><p class="op-msg">${esc(e.message)}</p><button class="pill fill" type="button">Try again</button>`;
       card.querySelector("button").addEventListener("click", () => load(ref));
     }
@@ -2490,6 +2744,7 @@ window.SerenPay = (function () {
     mine(ref);
     if (!ref) listCard();
   });
+  document.addEventListener("visibilitychange", () => { const ref = parseHash(); if (!document.hidden && ref && document.body.classList.contains("in-shop")) load(ref, true); });
   window.addEventListener("hashchange", start);
   start();
 })();

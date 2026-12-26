@@ -17,7 +17,7 @@
   const fromCatalog = (category, keep = () => true) => window.SEREN_CATALOG
     .filter((c) => c.category === category && D.priceOf(c.id) !== null && keep(c))
     .map((c) => ({ id: c.id, name: c.name.replace(/ (illusory fruit|gelato bar|gelato|sorbet|cookie|bonbon|slab)$/, ""), desc: DESC.get(c.id), price: D.priceOf(c.id), pic: c.img, veg: c.veg }));
-  const fromPlan = (group) => D.items.filter((it) => it.group === group && !it.id).map((it) => ({ name: it.name, desc: it.note, price: it.price, pic: it.pic, veg: it.veg, on: it.on }));
+  const fromPlan = (group) => D.items.filter((it) => it.group === group && !it.id).map((it) => ({ oid: it.oid, name: it.name, desc: it.note, price: it.price, pic: it.pic, veg: it.veg, on: it.on }));
   const kitchen = M.kitchen.flatMap((g) => g.items).filter((it) => D.kitchenPrice(it.name) !== null)
     .map((it) => ({ name: it.name, price: D.kitchenPrice(it.name), pic: it.thumb || it.img, veg: it.veg, ask: true }));
   const savoury = fromPlan("Savoury");
@@ -41,6 +41,8 @@
   ].filter(([, items]) => items.length);
 
   function whenOn(it, day) {
+    const sold = window.SEREN_SHOP && window.SEREN_SHOP.prices[it.id || it.oid];
+    if (sold && (!sold.available || sold.left === 0)) return { label: "Sold out today", rank: 2 };
     if (it.ask) return { label: "Ask us today", rank: 1 };
     const next = it.on ? [0, 1, 2, 3, 4, 5, 6].find((n) => it.on[(day + n) % 7]) : undefined;
     const w = it.id ? D.when(it.id, day) : { today: next === 0, next: (day + next) % 7 };
@@ -51,9 +53,11 @@
 
   const slug = (s) => `m-${s.toLowerCase().replace(/[^a-z]+/g, "-")}`;
   const mark = (veg) => (veg === undefined || veg === null ? "" : `<span class="mark ${veg ? "veg" : "non"}" role="img" aria-label="${veg ? "Vegetarian" : "Non-vegetarian"}"></span>`);
+  // once the order system is on, the dashboard's price is the real one
+  const priceNow = (it) => { const p = window.SEREN_SHOP && window.SEREN_SHOP.prices[it.id || it.oid]; return p ? p.price / 100 : it.price; };
   const row = (it) => `<li class="w${it.when.rank}"><img class="td-pic" src="img/t-${esc(it.pic)}.webp" alt="" width="84" height="84" loading="lazy">
     <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.desc ? `<small class="mp-d">${esc(it.desc)}</small>` : ""}<em class="mp-w">${esc(it.when.label)}</em></span></span>
-    <span class="td-p">₹${it.price.toLocaleString("en-IN")}</span></li>`;
+    <span class="td-p">₹${priceNow(it).toLocaleString("en-IN")}${it.when.rank === 0 && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.id || it.oid) : ""}</span></li>`;
 
   function showEverything() {
     const day = D.dayIndex();

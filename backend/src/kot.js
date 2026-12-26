@@ -5,8 +5,8 @@ import { esc } from "./util.js";
 export function kotHtml(order, { autoprint = false, station = "", stationOf = () => "" } = {}) {
   const lines = station ? order.lines.filter((l) => stationOf(l) === station) : order.lines;
   const app = order.tax_snapshot && order.tax_snapshot.platform;
-  const where = app ? `${app.name.toUpperCase()} ${order.external_id || ""}` : order.mode === "dinein" ? `TABLE ${order.table_no}` : order.mode === "delivery" ? "DELIVERY" : order.mode === "pickup" ? "PICKUP" : "COUNTER";
-  const when = order.mode === "pickup" || order.mode === "delivery" ? `${order.slot_date} · ${order.slot_time}` : new Date(order.created_at).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+  const where = app ? `${app.name.toUpperCase()} ${order.external_id || ""}` : order.mode === "dinein" ? (order.table_no ? `TABLE ${order.table_no}` : "DINE IN") : order.mode === "delivery" ? "DELIVERY" : order.channel === "menu" ? `TAKEAWAY${order.collect_time ? ` AT ${order.collect_time}` : ""}` : order.mode === "pickup" ? "PICKUP" : "COUNTER";
+  const when = order.channel !== "menu" && (order.mode === "pickup" || order.mode === "delivery") ? `${order.slot_date} · ${order.slot_time}` : new Date(order.created_at).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KOT ${esc(order.code)}</title>
 <style>
@@ -19,7 +19,7 @@ export function kotHtml(order, { autoprint = false, station = "", stationOf = ()
   @media print{@page{size:80mm auto;margin:2mm}}
 </style></head><body><main class="t">
   <div class="c"><span>KOT · ${esc(order.code)}</span><span>${esc(when)}</span></div>
-  <div class="w">${esc(where)}</div>
+  <div class="w">${order.day_no ? `No. ${Number(order.day_no)} · ` : ""}${esc(where)}</div>
   ${order.customer_name ? `<div>${esc(order.customer_name)}</div>` : ""}
   ${station ? `<div class="c"><span>${esc(station.toUpperCase())}</span></div>` : ""}
   <ul>${lines.map((l) => `<li><b>${Number(l.qty) || 0}×</b><span>${esc(l.name)}</span></li>`).join("")}</ul>

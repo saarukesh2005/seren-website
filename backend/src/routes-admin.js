@@ -148,6 +148,18 @@ export function checkSplit(raw, due) {
 }
 const mainMethod = (parts) => [...parts].sort((a, b) => b.amount - a.amount)[0].method;
 
+// Paid after it had expired: its stock, coupon and points were given back, so take them again.
+export async function reholdExpired(env, o) {
+  if (o.status !== "expired") return;
+  await env.DB.batch([
+    ...reholdStmts(env.DB, o, await store.getPrices(env.DB)),
+    ...reholdCouponStmts(env.DB, o.id),
+    env.DB.prepare(`UPDATE customers SET points = MAX(points - (SELECT points_used FROM orders WHERE id = ?1 AND points_held = 0), 0)
+      WHERE phone = ?2 AND EXISTS (SELECT 1 FROM orders WHERE id = ?1 AND points_used > 0 AND points_held = 0)`).bind(o.id, o.customer_phone),
+    env.DB.prepare("UPDATE orders SET points_held = 1 WHERE id = ?1 AND points_used > 0").bind(o.id),
+  ]);
+}
+
 export async function confirm(c) {
   const { env, params, user } = c;
   const o = await findOrder(env, params[0]);
@@ -159,30 +171,23 @@ export async function confirm(c) {
   if (!METHODS.includes(method)) throw new HttpError(400, "Choose UPI, cash or card");
   // an online order marked as cash/card has no bank proof: a manager must agree
   let approvedBy = "";
-  if (o.source === "online" && (parts ? parts.some((p) => p.method !== "upi") : method !== "upi")) {
+  if (o.source === "online" && o.pay_at !== "counter" && (parts ? parts.some((p) => p.method !== "upi") : method !== "upi")) {
     approvedBy = await approval(env, env.DB, user, body, "Marking an online order as paid in cash or card", store);
   }
   let utr = null;
+  const settings = await store.getSettings(env.DB);
   const upiPart = parts ? parts.find((p) => p.method === "upi") : null;
-  if ((!parts && method === "upi" && (body.utr || !o.utr)) || (upiPart && upiPart.ref)) {
+  // a guest standing at the counter shows their phone: the reference is only asked for if the owner wants it
+  const refNeeded = o.pay_at !== "counter" || settings.approvals.counterUpiNeedsRef;
+  if ((!parts && method === "upi" && (body.utr || (!o.utr && refNeeded))) || (upiPart && upiPart.ref)) {
     const u = checkUtr(parts ? upiPart.ref : body.utr);
     if (u.error) throw new HttpError(400, u.error);
     utr = u.value;
   }
-  const settings = await store.getSettings(env.DB);
   const result = await store.confirmPayment(env.DB, o, { method, utr, prefix: settings.invoicePrefix, actor: user.name, payments: parts });
   if (result === "taken") throw new HttpError(409, "That UPI reference is already on another order");
   if (result === "stale") throw new HttpError(409, "Someone else just changed this order. Refresh and try again.");
-  if (o.status === "expired") {
-    // it expired before the money arrived, so its stock, coupon and points were given back: take them again
-    await env.DB.batch([
-      ...reholdStmts(env.DB, o, await store.getPrices(env.DB)),
-      ...reholdCouponStmts(env.DB, o.id),
-      env.DB.prepare(`UPDATE customers SET points = MAX(points - (SELECT points_used FROM orders WHERE id = ?1 AND points_held = 0), 0)
-        WHERE phone = ?2 AND EXISTS (SELECT 1 FROM orders WHERE id = ?1 AND points_used > 0 AND points_held = 0)`).bind(o.id, o.customer_phone),
-      env.DB.prepare("UPDATE orders SET points_held = 1 WHERE id = ?1 AND points_used > 0").bind(o.id),
-    ]);
-  }
+  await reholdExpired(env, o);
   const paid = await afterPaid(c, o.code, settings);
   await audit(env.DB, user, "confirmed payment", `${o.code} ${paid.invoice_no} ${parts ? parts.map((p) => p.method).join("+") : method}${approvedBy && approvedBy !== user.name ? ` · OK by ${approvedBy}` : ""}`, env);
   return json({ order: paid });
@@ -228,7 +233,7 @@ export async function refund({ env, params, request, user }) {
   const body = await readJson(request);
   if (!o.invoice_no) throw new HttpError(409, "Only paid orders can be refunded. Cancel it instead.");
   if (o.credit_note_no) throw new HttpError(409, "Already refunded");
-  if (![...METHODS, "store_credit", "platform"].includes(body.method)) throw new HttpError(400, "How was the money returned?");
+  if (![...METHODS, "store_credit", "platform", "gateway"].includes(body.method)) throw new HttpError(400, "How was the money returned?");
   const ref = String(body.ref || "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 40);
   const settings = await store.getSettings(env.DB);
   // points this bill earned that the customer has already spent can't be taken back: don't refund them as money too
@@ -298,7 +303,7 @@ export async function kitchen({ env }) {
   return json({
     stations: settings.stations.list,
     orders: sorted.map((o) => ({
-      code: o.code, status: o.status, mode: o.mode, table: o.table_no, name: o.customer_name, date: o.slot_date, time: o.slot_time, notes: o.notes,
+      code: o.code, status: o.status, mode: o.mode, table: o.table_no, number: o.day_no, collect: o.collect_time, name: o.customer_name, date: o.slot_date, time: o.slot_time, notes: o.notes,
       cakeMessage: o.cake_message, app: o.tax_snapshot.platform ? o.tax_snapshot.platform.name : "", appOrder: o.external_id || "",
       lines: o.lines.map((l) => ({ name: l.name, qty: l.qty, station: stationFor(settings, l.category) })),
       createdAt: o.created_at, paid: Boolean(o.invoice_no), tab: o.channel === "table",

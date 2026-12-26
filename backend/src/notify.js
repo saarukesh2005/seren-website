@@ -17,8 +17,8 @@ export async function notifyOwner(env, text) {
 }
 
 export const newOrderText = (o, adminUrl) =>
-  `New SEREN order ${o.code}: ${rupees(o.total)}\n${o.name} · ${o.mode === "dinein" ? `dine-in, table ${o.table}` : `${o.mode} ${o.date} ${o.time}`}\n` +
-  `${o.lines.map((l) => `${l.qty} × ${l.name}`).join("\n")}\nWaiting for UPI payment.\n${adminUrl}`;
+  `New SEREN order ${o.code}: ${rupees(o.total)}\n${o.name || "Guest"} · ${o.mode === "dinein" ? `dine-in${o.table ? `, table ${o.table}` : ""}` : `${o.mode} ${o.date} ${o.time}`}\n` +
+  `${o.lines.map((l) => `${l.qty} × ${l.name}`).join("\n")}\n${o.payAt === "counter" ? "Will pay at the counter." : "Waiting for online payment."}\n${adminUrl}`;
 
 export const paidClaimText = (o, utr, adminUrl) =>
   `${o.code}: customer says they paid ${rupees(o.total)} (UPI ref ${utr}). Check your bank app, then confirm.\n${adminUrl}`;

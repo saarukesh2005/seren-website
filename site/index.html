@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GRhdqMMa3Q6q5i74mz/LFfD2acNqZz3QEa8iwPU8dIE=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qtVJccrQe/Cv5Ln6SPEDn6NKTjlzmjTi/sgbdBV0KS0=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -1054,6 +1054,91 @@ html[lang="ta"].pm .ride .head p{font-size:14px;line-height:1.42}
 .pm .bonbon .bob::after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:-9%;height:22%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
 .pm :is(.cookie .disc::after,.fruit-view .shade,.h-dish .shade,.cake .plate){filter:none;background:radial-gradient(closest-side,rgba(36,51,59,.4),rgba(36,51,59,.22) 55%,transparent)}
 
+/* Ordering on the phone menu: the Add buttons, the bar at the bottom and the four-step sheet. */
+.menu-page.has-order{padding-bottom:84px}
+.td-p:has(.mo-slot){display:grid;justify-items:end;gap:6px}
+.mo-slot{display:block;min-width:92px}
+.mo-add,.mo-step{width:92px;height:40px;border-radius:999px;font:700 14px/1 var(--body);touch-action:manipulation}
+.mo-add{border:1px solid var(--plum);background:var(--white);color:var(--plum);cursor:pointer}
+.mo-add:active{background:var(--plum);color:var(--white)}
+.mo-step{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--plum);color:var(--white)}
+.mo-step b{min-width:18px;text-align:center;font-size:15px}
+.mo-step button{height:40px;border:0;background:none;color:inherit;font:400 20px/1 var(--body);cursor:pointer;touch-action:manipulation}
+.mo-bar{position:fixed;z-index:30;inset:auto 0 0;padding:10px var(--gutter-r) calc(12px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:var(--cream);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.mo-bar[hidden]{display:none}
+.mo-go{display:flex;align-items:center;gap:12px;width:100%;max-width:716px;margin:0 auto;min-height:54px;padding:0 20px 0 12px;border:0;border-radius:999px;background:var(--plum);color:var(--white);font:700 16px/1.2 var(--body);cursor:pointer}
+.mo-n{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:99px;background:var(--white);color:var(--plum);font-size:15px}
+.mo-t{margin-left:auto}
+.mo-mine{display:block;max-width:760px;margin:0 auto;padding:12px var(--gutter-r) 12px var(--gutter-l);font-weight:700;color:var(--plum);text-underline-offset:3px}
+.mo-mine[hidden]{display:none}
+
+.mo-sheet{box-sizing:border-box;width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;padding:0;border:0;border-radius:26px 26px 0 0;background:var(--cream);color:var(--ink);overflow:hidden}
+.mo-sheet[open]{animation:mo-up .32s var(--ease)}
+.mo-sheet::backdrop{background:rgba(36,51,59,.5)}
+@keyframes mo-up{from{transform:translateY(40%)}}
+.mo-in{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.mo-head{position:sticky;top:-8px;z-index:1;display:flex;align-items:center;gap:6px;margin:0 -8px;padding:12px 0 6px;background:var(--cream)}
+.mo-head h2{flex:1;margin:0 0 0 8px;font:400 27px/1.15 var(--display);color:var(--plum);outline:none}
+.menu-page .mo-head h2{font-size:clamp(21px,6.3vw,27px)}
+.mo-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--plum);font:400 25px/1 var(--body);cursor:pointer}
+.mo-dots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;list-style:none;margin:2px 0 18px;padding:0}
+.mo-dots li{height:3px;border-radius:9px;background:color-mix(in srgb,var(--plum) 22%,transparent)}
+.mo-dots li.on{background:var(--plum)}
+.mo-lines,.mo-sum{list-style:none;margin:0;padding:0}
+.mo-lines li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,transparent)}
+.mo-lines img{flex:none;object-fit:contain;border-radius:12px}
+.mo-lines li>span:nth-child(2){flex:1;min-width:0;line-height:1.35}
+.mo-lines small{display:block;color:var(--muted-dark);font-size:14px}
+.mo-link{min-height:44px;margin:6px 0 0;padding:0;border:0;background:none;color:var(--plum);font:700 15px/1.3 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mo-total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 16px;font-weight:700}
+.mo-total b{font:400 30px/1 var(--display);color:var(--plum);font-variant-numeric:lining-nums}
+.mo-sum li{display:flex;justify-content:space-between;gap:14px;padding:5px 0}
+.mo-main{display:block;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--plum);color:var(--white);font:700 16px/1.2 var(--body);cursor:pointer}
+.mo-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mo-cards>:only-child{grid-column:1/-1}
+.mo-card{display:grid;justify-items:center;align-content:start;gap:4px;padding:20px 10px 18px;border:1px solid color-mix(in srgb,var(--plum) 35%,transparent);border-radius:20px;background:var(--white);color:var(--ink);font:400 14px/1.4 var(--body);text-align:center;cursor:pointer}
+.mo-card svg{width:74px;height:56px;margin-bottom:8px;fill:none;stroke:var(--plum);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mo-card b{overflow-wrap:anywhere;font-size:17px;color:var(--plum)}
+.mo-card small{font-size:13.5px;color:var(--muted-dark)}
+.mo-card.on{border-color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
+.mo-card:active{background:#f3f1ea}
+.mo-card:disabled{opacity:.5}.mo-card.busy{opacity:1}.mo-card.busy svg{animation:mo-busy .7s infinite alternate}
+@keyframes mo-busy{to{opacity:.25}}
+.mo-form{display:grid;gap:12px;margin-top:16px}
+.mo-form label,.mo-note{display:grid;gap:6px;font-weight:700;font-size:14.5px}
+.mo-in :is(.mo-form,.mo-note) i{font-style:normal;font-weight:400;color:var(--muted-dark)}
+.mo-form :is(input:not([type=checkbox]),select),.mo-note input{box-sizing:border-box;width:100%;min-height:50px;padding:0 16px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:14px;background:var(--white);color:var(--ink);font:400 16px/1.2 var(--body)}
+.mo-note{margin-top:16px}
+.mo-form .mo-tick{grid-template-columns:auto 1fr;align-items:center;gap:12px;font-weight:400}
+.mo-tick input{width:24px;height:24px;margin:0;accent-color:var(--plum)}
+.mo-in input::placeholder{color:#71797d}
+.mo-form .mo-small{margin:0}
+.mo-opts{margin:0 0 14px;padding:0;border:0}
+.mo-opts legend{padding:0;font-weight:700}
+.mo-opts label{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,transparent);cursor:pointer}
+.mo-opts input{width:22px;height:22px;margin:0;accent-color:var(--plum)}
+.mo-opts b{margin-left:auto}
+.mo-err{margin:0;color:#8f2f2a;font-weight:700}
+.mo-err:not(:empty){margin:10px 0}
+.mo-small{margin:14px 0 0;font-size:14px;color:var(--muted-dark);text-align:center}
+.mo-toast{position:fixed;z-index:60;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 40px);margin:0;padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--white);font-weight:700;font-size:14.5px;translate:-50% 12px;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+.mo-toast.on{opacity:1;translate:-50% 0}
+html[lang="ta"] .mo-head h2{font-size:21px;line-height:1.35}
+html[lang="ta"] .mo-add{font-size:13px}
+html[lang="ta"] .mo-card b{font-size:15px}
+html[lang="ta"] .menu-page .td-n{overflow-wrap:anywhere;font-size:15px}
+@media (max-width:380px){.menu-page .td-g li{gap:10px}.menu-page .td-pic{flex-basis:64px;width:64px;height:64px}.mo-slot{min-width:82px}.mo-add,.menu-page .td-p .mo-step{width:82px}}
+html[lang="ta"] .menu-page .td-pic{flex-basis:64px;width:64px;height:64px}
+/* on a computer the steps stand in the middle of the screen */
+@media (min-width:760px) and (min-height:600px){.mo-sheet{margin:auto;border-radius:26px}.mo-in{padding:14px 32px 30px}}
+.mo-slot button:not([disabled]):hover,.mo-card:hover{border-color:var(--plum)}
+.mo-slot :focus-visible,.mo-sheet :focus-visible{outline:3px solid color-mix(in srgb,var(--plum) 55%,transparent);outline-offset:2px}
+.mo-head h2:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.mo-sheet[open],.mo-card.busy svg{animation:none}}
+/* the website's box: what is in it matters more than the suggestions when the screen is short */
+.also .addw>:not(.add,.step){display:none}
+@media (max-height:820px){.drawer:has(#boxList li:nth-child(2)) #boxAlso{display:none}}
+
 </style>
 
 </head>
@@ -1325,6 +1410,8 @@ window.SEREN_CONFIG = {
   hours: "",                   // e.g. "Tue–Sun · 11am–11pm"
   currency: "₹",
   api: "",                     // the order system's web address (Cloudflare Worker). Empty = orders go by WhatsApp / copy.
+  websiteOrders: "today",      // how the website's own box (index.html) orders once api is set: "today" = today's items, dine in or takeaway, like the phone menu;
+                               // true = the longer checkout with delivery and later days; false = only the phone menu takes orders
   hideUnpriced: true,          // true = cards for products missing from the price list (src/daily.js) stay off the page. Ignored once ordering is on: the dashboard decides then.
   palette: "SEREN Elevated",    // the site's colours: any name from palettes.js
   showPalettePicker: false,    // preview tool; set true to try colours, false for customers
@@ -1617,6 +1704,94 @@ window.SEREN_MENU = {
     "Close your box": "பெட்டியை மூடு",
     "Send order on WhatsApp": "வாட்ஸ்அப்பில் ஆர்டர் அனுப்பு",
     "Copy order": "ஆர்டரை நகலெடு",
+    // ordering on the phone menu
+    "We'll have it ready for the time you chose. Show this number when you come.": "நீங்கள் தேர்ந்தெடுத்த நேரத்திற்குத் தயாராக இருக்கும். வரும்போது இந்த எண்ணைக் காட்டுங்கள்.",
+    "View box →": "பெட்டியைப் பார் →",
+    "When will you collect it?": "எப்போது பெற்றுக்கொள்வீர்கள்?",
+    "As soon as it's ready": "தயாரானவுடன்",
+    "Not on today's menu": "இன்றைய மெனுவில் இல்லை",
+    "Your details": "உங்கள் விவரங்கள்",
+    "Email": "மின்னஞ்சல்",
+    "Birthday": "பிறந்தநாள்",
+    "(optional, day and month)": "(விருப்பம், நாள் மற்றும் மாதம்)",
+    "Send me SEREN's offers and birthday wishes on WhatsApp": "செரெனின் சலுகைகளையும் பிறந்தநாள் வாழ்த்துகளையும் வாட்ஸ்அப்பில் அனுப்புங்கள்",
+    "Continue to payment": "கட்டணத்திற்குத் தொடர்க",
+    "Used for your order and your bill. We never sell or share it.": "உங்கள் ஆர்டருக்கும் பில்லுக்கும் மட்டுமே. இதை நாங்கள் விற்பதோ பகிர்வதோ இல்லை.",
+    "Please check the email address": "மின்னஞ்சல் முகவரியைச் சரிபாருங்கள்",
+    "Please check the birthday (day and month)": "பிறந்தநாளைச் சரிபாருங்கள் (நாள் மற்றும் மாதம்)",
+    "Allergies, less sugar\u2026": "ஒவ்வாமை, குறைந்த சர்க்கரை…",
+    "Menu": "மெனு",
+    "Add": "சேர்",
+    "One less": "ஒன்று குறை",
+    "One more": "ஒன்று கூட்டு",
+    "View order": "ஆர்டரைப் பார்",
+    "Your order": "உங்கள் ஆர்டர்",
+    "Dine in or takeaway?": "இங்கே சாப்பிடவா, பார்சலா?",
+    "How would you like to pay?": "எப்படிப் பணம் செலுத்துகிறீர்கள்?",
+    "Add something more": "இன்னும் சேர்க்க",
+    "Continue": "தொடர்க",
+    "Dine in": "இங்கே சாப்பிட",
+    "We bring it to you": "உங்களிடம் கொண்டு வருவோம்",
+    "Takeaway": "பார்சல்",
+    "Packed for you to take": "எடுத்துச் செல்லப் பொதி செய்து தருவோம்",
+    "(leave empty if you aren't seated yet)": "(இன்னும் அமரவில்லை என்றால் காலியாக விடுங்கள்)",
+    "Pay online": "ஆன்லைனில் செலுத்து",
+    "UPI, card or netbanking": "UPI, கார்டு அல்லது நெட்பேங்கிங்",
+    "Any UPI app": "எந்த UPI செயலியும்",
+    "Pay at the counter": "கவுண்டரில் செலுத்துங்கள்",
+    "Cash, UPI or card": "பணம், UPI அல்லது கார்டு",
+    "We start making your order as soon as it is paid.": "பணம் செலுத்தியதும் உங்கள் ஆர்டரைத் தயாரிக்கத் தொடங்குவோம்.",
+    "Add to order": "ஆர்டரில் சேர்",
+    "Please choose one": "ஒன்றைத் தேர்ந்தெடுங்கள்",
+    "Drink": "பானம்",
+    "Back": "பின்செல்",
+    "That's all we have left today": "இன்று இவ்வளவுதான் மீதம் உள்ளது",
+    "For larger orders, please ask us at the counter": "பெரிய ஆர்டர்களுக்குக் கவுண்டரில் கேளுங்கள்",
+    "no longer available today": "இன்று இனி கிடைக்காது",
+    "Please tell us your name, so we can call you": "அழைப்பதற்கு உங்கள் பெயரைச் சொல்லுங்கள்",
+    "Please check the table number": "மேசை எண்ணைச் சரிபாருங்கள்",
+    "See your order and its status": "உங்கள் ஆர்டரின் நிலையைப் பார்",
+    "Ordered": "ஆர்டர்",
+    "Paid": "செலுத்தியது",
+    "Order number": "ஆர்டர் எண்",
+    "Almost there": "இன்னும் ஒரு படி",
+    "Show this number at the counter. We start as soon as it is paid.": "இந்த எண்ணைக் கவுண்டரில் காட்டுங்கள். பணம் செலுத்தியதும் தயாரிக்கத் தொடங்குவோம்.",
+    "Checking your payment": "கட்டணத்தைச் சரிபார்க்கிறோம்",
+    "We have your payment reference and are checking it now.": "உங்கள் கட்டண எண் கிடைத்தது; இப்போது சரிபார்க்கிறோம்.",
+    "Thank you, it's paid": "நன்றி, கட்டணம் கிடைத்தது",
+    "Your order is with the kitchen. We'll bring it to you.": "உங்கள் ஆர்டர் சமையலறையில் உள்ளது. உங்களிடம் கொண்டு வருவோம்.",
+    "Your order is with the kitchen. We'll call your number.": "உங்கள் ஆர்டர் சமையலறையில் உள்ளது. உங்கள் எண்ணை அழைப்போம்.",
+    "We'll bring it to you.": "உங்களிடம் கொண்டு வருவோம்.",
+    "We'll call your number when it is ready.": "தயாரானதும் உங்கள் எண்ணை அழைப்போம்.",
+    "Ready!": "தயார்!",
+    "It's on its way to you.": "உங்களிடம் வந்துகொண்டிருக்கிறது.",
+    "Please collect it at the counter.": "கவுண்டரில் பெற்றுக்கொள்ளுங்கள்.",
+    "Enjoy!": "மகிழ்ந்து சுவையுங்கள்!",
+    "Thank you for coming to SEREN.": "செரெனுக்கு வந்ததற்கு நன்றி.",
+    "Order cancelled": "ஆர்டர் ரத்து செய்யப்பட்டது",
+    "Your money has been refunded.": "உங்கள் பணம் திருப்பித் தரப்பட்டது.",
+    "Nothing was charged. If you did pay, please show this at the counter.": "பணம் எடுக்கப்படவில்லை. செலுத்தியிருந்தால், இதைக் கவுண்டரில் காட்டுங்கள்.",
+    "This order has lapsed": "இந்த ஆர்டர் காலாவதியானது",
+    "It wasn't paid in time. Please order again from the menu.": "உரிய நேரத்தில் பணம் செலுத்தப்படவில்லை. மெனுவிலிருந்து மீண்டும் ஆர்டர் செய்யுங்கள்.",
+    "To pay": "செலுத்த வேண்டியது",
+    "Pay online instead": "பதிலாக ஆன்லைனில் செலுத்து",
+    "Pay at the counter instead": "பதிலாகக் கவுண்டரில் செலுத்து",
+    "Play a game while you wait": "காத்திருக்கும்போது விளையாடுங்கள்",
+    "Cancel this order": "இந்த ஆர்டரை ரத்து செய்",
+    "Tap again to cancel the order": "ரத்து செய்ய மீண்டும் தட்டுங்கள்",
+    "Online payment isn't switched on. Please pay at the counter.": "ஆன்லைன் கட்டணம் இயக்கத்தில் இல்லை. கவுண்டரில் செலுத்துங்கள்.",
+    "Online payment isn't answering right now. Please try again, or pay at the counter.": "ஆன்லைன் கட்டணம் இப்போது பதிலளிக்கவில்லை. மீண்டும் முயலுங்கள் அல்லது கவுண்டரில் செலுத்துங்கள்.",
+    "Online payment isn't working right now. Please pay at the counter.": "ஆன்லைன் கட்டணம் இப்போது வேலை செய்யவில்லை. கவுண்டரில் செலுத்துங்கள்.",
+    "The payment page didn't open. Check your internet and try again, or pay at the counter.": "கட்டணப் பக்கம் திறக்கவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள் அல்லது கவுண்டரில் செலுத்துங்கள்.",
+    "We couldn't confirm that payment. If money left your account, show this order at the counter.": "அந்தக் கட்டணத்தை உறுதிசெய்ய முடியவில்லை. பணம் எடுக்கப்பட்டிருந்தால், இந்த ஆர்டரைக் கவுண்டரில் காட்டுங்கள்.",
+    "The payment hasn't gone through yet. Please wait a moment.": "கட்டணம் இன்னும் முடியவில்லை. சற்றுக் காத்திருங்கள்.",
+    "This order is already paid": "இந்த ஆர்டருக்கு ஏற்கெனவே பணம் செலுத்தப்பட்டது",
+    "This order can't be changed now.": "இந்த ஆர்டரை இப்போது மாற்ற முடியாது.",
+    "This order can't be cancelled here any more. Please ask us at the counter.": "இந்த ஆர்டரை இங்கே இனி ரத்து செய்ய முடியாது. கவுண்டரில் கேளுங்கள்.",
+    "1 item": "1 பொருள்",
+    "Diet Coke": "டயட் கோக்",
+    "Coke": "கோக்",
+    "Sprite Zero": "ஸ்பிரைட் ஜீரோ",
     "Order copied. Paste it into a message to SEREN.": "ஆர்டர் நகலெடுக்கப்பட்டது. செரெனுக்கான செய்தியில் ஒட்டுங்கள்.",
     "Track your last order →": "கடைசி ஆர்டரைப் பின்தொடர் →",
     "Not available right now": "இப்போது கிடைக்காது",
@@ -2217,6 +2392,8 @@ window.SEREN_MENU = {
     [/^Please choose: (.+)$/, (m, name) => `தேர்ந்தெடுங்கள்: ${name(m[1])}`],
     [/^Service charge (\d+(?:\.\d+)?)%$/, (m) => `சேவைக் கட்டணம் ${m[1]}%`],
     [/^(\d+) items? · (₹[\d,.]+)$/, (m) => `${m[1]} பொருட்கள் · ${m[2]}`],
+    [/^Pay (₹[\d,.]+)$/, (m) => `${m[1]} செலுத்து`],
+    [/^(.+) isn't on today's menu\. Please remove it from your order\.$/, (m, name) => `${name(m[1])} இன்றைய மெனுவில் இல்லை. ஆர்டரிலிருந்து நீக்குங்கள்.`],
     [/^(\d+) items?$/, (m) => `${m[1]} பொருட்கள்`],
     [/^Service charge (\d+(?:\.\d+)?)% \(optional — ask staff to remove\)$/, (m) => `சேவைக் கட்டணம் ${m[1]}% (விருப்பமானது — வேண்டாமெனில் ஊழியர்களிடம் சொல்லுங்கள்)`],
     [/^(.+) added to your box$/, (m, name) => `${name(m[1])} உங்கள் பெட்டியில் சேர்க்கப்பட்டது`],
@@ -2494,6 +2671,7 @@ window.SEREN_MENU = {
   const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
   // name, price in rupees (GST included), days; then, when they apply:
+  // choose = a choice the guest must make when ordering (its name, then the choices),
   // id = the same product's card further down the page, note = size, pic = its picture (src/img/t-<pic>.webp) when it has no card, veg = true / false (only where it is confirmed)
   const GROUPS = [
     { group: "Showpiece desserts", items: [
@@ -2565,7 +2743,7 @@ window.SEREN_MENU = {
       { name: "Peach Iced Tea", price: 200, days: "Mon Tue Wed Thu", pic: "peach-tea" },
       { name: "Lychee Lemonade", price: 270, days: "Tue Wed Thu", pic: "lychee-lemonade" },
       { name: "Mango Passion Cooler", price: 390, days: "Fri Sat Sun Mon", pic: "mango-passion" },
-      { name: "Soft Drink", note: "Coke, Diet Coke or Sprite Zero", price: 110, days: "daily", pic: "soft-drink" },
+      { name: "Soft Drink", note: "Coke, Diet Coke or Sprite Zero", choose: ["Drink", "Coke", "Diet Coke", "Sprite Zero"], price: 110, days: "daily", pic: "soft-drink" },
     ] },
   ];
 
@@ -2629,7 +2807,7 @@ window.SEREN_MENU = {
     if (bad !== undefined) throw new Error(`${item.name}: "${bad}" is not a day (use ${DAYS.join(" ")})`);
     return DAYS.map((d) => list.includes(d));
   };
-  const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, on: daysOf(it) })) }));
+  const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, oid: it.id || `day-${it.pic}`, on: daysOf(it) })) }));
   const all = plan.flatMap((g) => g.items.map((it) => ({ ...it, group: g.group })));
   const byId = new Map(all.filter((it) => it.id).map((it) => [it.id, it]));
 
@@ -2657,7 +2835,24 @@ window.SEREN_MENU = {
   const priceOf = (id) => (byId.has(id) ? byId.get(id).price : Object.hasOwn(PRICES, id) ? PRICES[id] : null);
   const kitchenPrice = (name) => (Object.hasOwn(KITCHEN_PRICES, name) ? KITCHEN_PRICES[name] : null);
 
-  root.SEREN_DAILY = { DAYS, DAY_NAMES, THEMES, PRICES, KITCHEN_PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, kitchenPrice };
+  /* What the order system must know besides the product cards (src/catalog.js): the items that have no card, every
+     price and the days. backend/tools/export-catalog.mjs reads it, so the phone menu, the counter and the server agree. */
+  const SECTIONS = { "Trifles & warm desserts": "trifles", "Savoury": "savoury", "Pizza": "pizza", "Chocolates": "chocolates", "Hot chocolate": "hot", "Cold drinks": "cold" };
+  const slug = (v) => v.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function orderData() {
+    const extra = all.filter((it) => !it.id).map((it) => ({ id: it.oid, name: it.name, category: SECTIONS[it.group], img: it.pic || null, veg: it.veg === undefined ? null : it.veg,
+      ...(it.choose ? { options: [{ id: slug(it.choose[0]), name: it.choose[0], pick: "one", required: true, choices: it.choose.slice(1).map((n) => ({ id: slug(n), name: n, price: 0 })) }] } : {}) }));
+    const kitchen = Object.keys(KITCHEN_PRICES).filter((n) => !/^Mushroom Arancini/.test(n)) // already in the daily plan
+      .map((n) => ({ id: `kit-${slug(n).slice(0, 40).replace(/-$/, "")}`, name: n, category: "kitchen", img: null, veg: null }));
+    const prices = { ...PRICES };
+    all.forEach((it) => { prices[it.oid] = it.price; });
+    kitchen.forEach((k) => { prices[k.id] = KITCHEN_PRICES[k.name]; });
+    const units = Object.fromEntries(all.filter((it) => it.note && !it.choose).map((it) => [it.oid, it.note]));
+    return { items: [...extra, ...kitchen], prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
+      categories: { trifles: "Trifles", savoury: "Savoury", pizza: "Pizza", hot: "Hot chocolate", cold: "Cold drinks", kitchen: "Kitchen" } };
+  }
+
+  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, KITCHEN_PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, kitchenPrice };
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* Written by tools/small_pictures.py: name: [width, height, width of the s- copy (0: none), has a t- thumbnail]. */
@@ -2745,7 +2940,7 @@ window.SEREN_PALETTES = [
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const img = (name) => (name ? `img/${name}.webp` : "");
   const PICTURES = window.SEREN_PICTURES || {};
-  const thumb = (name) => ((PICTURES[name] || [])[3] ? `img/t-${name}.webp` : img(name));
+  const thumb = (name) => (!PICTURES[name] || PICTURES[name][3] ? `img/t-${name}.webp` : img(name)); // the daily items without a card have only the small picture
   // A dessert picture that keeps its place before it loads; the browser picks the small copy where that is sharp enough.
   // sizes: how wide it is shown.
   const pic = (name, sizes, alt, attrs = 'loading="lazy"') => {
@@ -2754,7 +2949,7 @@ window.SEREN_PALETTES = [
   };
   const STORE_KEY = "seren-box-v1";
   const MAX_QTY = 99;
-  const CAT = new Map((window.SEREN_CATALOG || []).map((c) => [c.id, c]));
+  const CAT = new Map([...(window.SEREN_CATALOG || []), ...DAILY.orderData().items].map((c) => [c.id, c])); // the product cards, then the daily items that have none
   const money = (paise) => `₹${(paise / 100).toLocaleString("en-IN", { minimumFractionDigits: paise % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
   // The menu without the products SEREN has no current price for. The catalog itself keeps them, so ids stay stable.
@@ -2829,6 +3024,14 @@ window.SEREN_PALETTES = [
     if (!box[key]) return;
     if (qty <= 0) { const { [key]: _gone, ...rest } = box; saveBox(rest); return; }
     saveBox({ ...box, [key]: { ...box[key], qty: Math.min(MAX_QTY, qty) } });
+  }
+  // The whole box at once, from the ordering steps (menu-order.js): [{ id, opts, qty }]
+  function putLines(lines) {
+    saveBox(Object.fromEntries(lines.filter((l) => CAT.has(l.id)).map((l) => {
+      const item = CAT.get(l.id);
+      const key = lineKey(l.id, l.opts);
+      return [key, { id: l.id, key, name: item.name, img: item.img || null, ...(item.photo ? { photo: item.photo } : {}), opts: l.opts, labels: resolveOpts(l.id, l.opts).names, qty: Math.min(MAX_QTY, l.qty) }];
+    })));
   }
   const count = () => Object.values(box).reduce((n, i) => n + i.qty, 0);
   const qtyOf = (id) => Object.values(box).reduce((n, i) => n + (i.id === id ? i.qty : 0), 0);
@@ -3091,7 +3294,7 @@ window.SEREN_PALETTES = [
         const label = esc(b.closest("[data-pid]")?.querySelector("h3")?.textContent || "");
         st.innerHTML = `<button type="button" data-q="${esc(key)}" data-d="-1" aria-label="One fewer ${label}">−</button><b aria-live="polite">${esc(Number(step.qty) | 0)}</b><button type="button" data-q="${esc(key)}" data-d="1" aria-label="One more ${label}" ${step.qty >= MAX_QTY ? "disabled" : ""}>+</button>`;
       } else if (st) st.remove();
-      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : listPrice(id) !== null ? `+ Add · ${money(listPrice(id))}` : "+ Add to box";
+      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p && p.notToday ? "Not on today's menu" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : listPrice(id) !== null ? `+ Add · ${money(listPrice(id))}` : "+ Add to box";
     });
     document.dispatchEvent(new CustomEvent("seren:box"));
   }
@@ -3325,7 +3528,7 @@ window.SEREN_PALETTES = [
   showFssai();
 
   // the online-ordering scripts (checkout.js, products.js) use these
-  window.SEREN_BOX = { items: () => Object.values(box), clear: () => saveBox({}), rerender: renderBox, refreshDays, addBtn, updateItem, photoUrl, unitPrice, lineText, groupsOf };
+  window.SEREN_BOX = { items: () => Object.values(box), clear: () => saveBox({}), putLines, reload: () => { box = loadBox(); renderBox(); }, rerender: renderBox, refreshDays, addBtn, updateItem, photoUrl, unitPrice, lineText, groupsOf };
 
   drips(); marquee(); bomboloni(); cookies(); fruit(); entremets(); pastry(); gelato("signature"); chocolates(); kitchen(); counts(); visit();
   wire(); renderBox();
@@ -3350,7 +3553,7 @@ window.SEREN_PALETTES = [
   // Once the order system is on, its price and sold-out state win for the products it knows.
   function live(it) {
     const shop = window.SEREN_SHOP;
-    const p = shop && it.id ? shop.prices[it.id] : null;
+    const p = shop ? shop.prices[it.oid] : null;
     if (!p) return { price: it.price, soldOut: false };
     return { price: p.price / 100, soldOut: shown === today && (!p.available || p.left === 0) };
   }
@@ -3363,7 +3566,7 @@ window.SEREN_PALETTES = [
     const src = pic && `t-${pic}`; // the small copy
     return `<li class="${soldOut ? "out" : ""}">${src ? `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">` : ""}
       <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
-      <span class="td-p">${esc(rupees(price))}</span></li>`;
+      <span class="td-p">${esc(rupees(price))}${shown === today && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.oid) : ""}</span></li>`;
   }
 
   function render() {
@@ -4125,7 +4328,10 @@ window.qrcode = window.qrcode || qrcode;
 /* Shared by the order box and the order page: talking to the order system and the UPI payment panel. */
 window.SerenPay = (function () {
   "use strict";
-  const API = String((window.SEREN_CONFIG || {}).api || "").replace(/\/+$/, "");
+  const CONFIG = window.SEREN_CONFIG || {};
+  const API = String(CONFIG.api || "").replace(/\/+$/, "");
+  // the phone menu and the order page always; the website's own box unless websiteOrders is false
+  const enabled = Boolean(API) && (Boolean(CONFIG.websiteOrders) || /\b(menu|order)-page\b/.test(document.body.className));
   const ORDERS_KEY = "seren-orders-v1";
   const QR_SRC = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";
   const QR_SRI = "sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1";
@@ -4191,7 +4397,7 @@ window.SerenPay = (function () {
   function forgetOrders() {
     try { localStorage.removeItem(ORDERS_KEY); } catch (e) { /* storage blocked: nothing was saved anyway */ }
   }
-  const orderUrl = (code, token) => `order.html#${encodeURIComponent(code)}.${encodeURIComponent(token)}`;
+  const orderUrl = (code, token, payNow) => `order.html${payNow ? "?pay=1" : ""}#${encodeURIComponent(code)}.${encodeURIComponent(token)}`;
   const invoiceUrl = (code, token) => `${API}/invoice/${encodeURIComponent(code)}?t=${encodeURIComponent(token)}`;
 
   let qrLoading;
@@ -4236,6 +4442,40 @@ window.SerenPay = (function () {
     const q = String(upi).split("?")[1] || "";
     const apps = [["Google Pay", `gpay://upi/pay?${q}`], ["PhonePe", `phonepe://pay?${q}`], ["Paytm", `paytmmp://pay?${q}`]];
     return `<p class="pay-apps"><span>Or open</span>${apps.map(([n, href]) => `<a class="pill" href="${esc(href)}">${esc(n)}</a>`).join("")}</p>`;
+  }
+
+  /* The payment gateway's own window (UPI, cards, netbanking, wallets). Card and bank details go to the gateway only,
+     never through SEREN. The server decides whether the order is paid; this only says "please check now". */
+  const GATEWAY_SRC = "https://checkout.razorpay.com/v1/checkout.js";
+  let gatewayLoading;
+  function loadGateway() {
+    if (window.Razorpay) return Promise.resolve();
+    gatewayLoading = gatewayLoading || new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = GATEWAY_SRC;
+      s.onload = resolve; s.onerror = () => { gatewayLoading = null; s.remove(); reject(new Error("The payment page didn't open. Check your internet and try again, or pay at the counter.")); };
+      document.head.appendChild(s);
+    });
+    return gatewayLoading;
+  }
+  // Resolves to "paid", or "closed" when the guest closes the window without paying.
+  async function gatewayPay(order, token) {
+    const base = `/api/orders/${encodeURIComponent(order.code)}`;
+    const [{ gateway }] = await Promise.all([api(`${base}/pay`, { method: "POST", body: { t: token } }), loadGateway()]);
+    if (gateway.amount !== order.total) throw new Error("Payment details look wrong — please call the shop");
+    return new Promise((resolve, reject) => {
+      const win = new window.Razorpay({
+        key: gateway.key, order_id: gateway.orderId, amount: gateway.amount, currency: gateway.currency,
+        name: gateway.name, description: `Order ${order.number || order.code}`,
+        prefill: { name: order.name || "" }, theme: { color: "#405B67" },
+        modal: { ondismiss: () => resolve("closed"), confirm_close: true },
+        handler: (r) => {
+          api(`${base}/paid`, { method: "POST", body: { t: token, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature } })
+            .then(() => resolve("paid"), reject);
+        },
+      });
+      win.open();
+    });
   }
 
   function payPanel(el, pay, onSubmitted) {
@@ -4293,7 +4533,329 @@ window.SerenPay = (function () {
     });
   }
 
-  return { enabled: Boolean(API), api, PIN_RE, tablePin, rememberPin, forgetPin, money, esc, savedOrders, rememberOrder, forgetOrders, orderUrl, invoiceUrl, payPanel };
+  return { enabled, gatewayPay, api, PIN_RE, tablePin, rememberPin, forgetPin, money, esc, savedOrders, rememberOrder, forgetOrders, orderUrl, invoiceUrl, payPanel };
+})();
+
+/* Ordering today's items, on the phone menu (menu.html) and from the website's box (index.html): tap Add, then short steps —
+   your order → dine in or takeaway → your details → pay online or at the counter. The order page (order.html) takes the payment.
+   Shows nothing at all until the order system is switched on (SEREN_CONFIG.api), so the menu works without it. */
+(function () {
+  "use strict";
+  const P = window.SerenPay;
+  if (!P || !P.enabled) return;
+  if (document.body.className.includes("order-page")) return;
+  const { esc, money } = P;
+  const BOX = window.SEREN_BOX; // only the website has it: there the box is the order list, and these steps start after it
+  const D = window.SEREN_DAILY;
+  const T = (s) => (window.serenT ? window.serenT(s) : s);
+  const $ = (s, r = document) => r.querySelector(s);
+  const BOX_KEY = "seren-box-v1"; // the same box on the menu and on the website: what is added on one is there on the other
+  const MAX = 20;
+  const NAMES = new Map([...window.SEREN_CATALOG, ...D.orderData().items].map((c) => [c.id, c]));
+  D.items.forEach((it) => NAMES.set(it.oid, { ...(NAMES.get(it.oid) || {}), id: it.oid, name: it.name })); // the menu's own wording
+  const picture = (id) => { const it = D.items.find((x) => x.oid === id); const c = NAMES.get(id); return (it && it.pic) || (c && c.img); };
+  let shop = null;               // { settings, prices, options }
+  let tray = readTray();         // [{ id, opts: [], qty }]
+  let step = "order";            // order | where | details | pay
+  const GUEST = { name: 60, phone: 14, email: 120, birthday: 5 }; // the longest each detail can be
+  const form = { mode: "", table: tableFromLink(), collect: "", notes: "", ...readGuest() };
+  let times = [];                // when a takeaway from the website can be collected today
+  let sending = false;
+
+  // A table's QR code opens the menu as ...?table=5
+  function tableFromLink() {
+    const t = new URLSearchParams(location.search).get("table") || "";
+    return /^[A-Za-z0-9][A-Za-z0-9 -]{0,9}$/.test(t) ? t : "";
+  }
+  if (form.table) form.mode = "dinein";
+  // Regulars don't type everything again: kept on their own phone only.
+  function readGuest() {
+    let v = {};
+    try { v = JSON.parse(localStorage.getItem("seren-guest-v1") || "{}") || {}; } catch (e) { /* nothing kept */ }
+    return { ...Object.fromEntries(Object.entries(GUEST).map(([k, max]) => [k, typeof v[k] === "string" ? v[k].slice(0, max) : ""])), optIn: v.optIn === true };
+  }
+  function saveGuest() { try { localStorage.setItem("seren-guest-v1", JSON.stringify({ ...Object.fromEntries(Object.keys(GUEST).map((k) => [k, form[k]])), optIn: form.optIn })); } catch (e) { /* typed again next time */ } }
+  function readTray() {
+    let list = [];
+    if (BOX) list = BOX.items();
+    else try { list = Object.values(JSON.parse(localStorage.getItem(BOX_KEY) || "{}") || {}); } catch (e) { /* storage blocked: an empty order */ }
+    return list.filter((l) => l && NAMES.has(l.id) && Number.isInteger(l.qty) && l.qty > 0 && (l.opts === undefined || (Array.isArray(l.opts) && l.opts.every((o) => typeof o === "string"))))
+      .map((l) => ({ id: l.id, opts: l.opts || [], qty: Math.min(MAX, l.qty) }));
+  }
+  function saveTray() {
+    if (BOX) { BOX.putLines(tray); return; }
+    const lines = tray.map((l) => { const key = l.opts.length ? `${l.id}|${l.opts.join(",")}` : l.id; return [key, { ...l, key, labels: chosen(l).map((c) => c.name) }]; });
+    try { localStorage.setItem(BOX_KEY, JSON.stringify(Object.fromEntries(lines))); } catch (e) { /* private mode: the order stays until the page closes */ }
+  }
+
+  /* ---------- what can be ordered now ---------- */
+  const onToday = (id) => { const it = D.items.find((x) => x.oid === id); return Boolean(it && it.on[D.dayIndex()]); };
+  const priceNow = (id) => { const p = shop && shop.prices[id]; return p && p.available && p.left !== 0 ? p : null; };
+  const groupsOf = (id) => (shop && shop.options.get(id)) || [];
+  const chosen = (l) => groupsOf(l.id).flatMap((g) => g.choices.filter((c) => l.opts.includes(`${g.id}-${c.id}`)));
+  const canOrder = (id) => Boolean(shop && onToday(id) && priceNow(id));
+  const unit = (l) => priceNow(l.id).price + chosen(l).reduce((n, c) => n + c.price, 0);
+  const label = (l) => { const c = chosen(l); return NAMES.get(l.id).name + (c.length ? ` (${c.map((x) => x.name).join(", ")})` : ""); };
+  const countOf = (id) => tray.filter((l) => l.id === id).reduce((n, l) => n + l.qty, 0);
+  const count = () => tray.reduce((n, l) => n + l.qty, 0);
+  const total = () => tray.reduce((n, l) => n + unit(l) * l.qty, 0);
+  const packing = () => (form.mode === "pickup" ? Number(shop.settings.charges.packing) || 0 : 0);
+  function due() { // what the server will charge: items, packing for takeaway, the service charge if the shop has one, whole rupees
+    const service = form.mode === "dinein" ? Math.round((total() * (Number(shop.settings.charges.servicePercent) || 0)) / 100) : 0;
+    const exact = total() + packing() + service;
+    return { service, total: shop.settings.charges.roundOff ? Math.round(exact / 100) * 100 : exact };
+  }
+
+  function change(id, opts, by) {
+    const key = opts.join();
+    const line = tray.find((l) => l.id === id && l.opts.join() === key);
+    const room = Math.min(MAX, priceNow(id) && priceNow(id).left !== undefined ? priceNow(id).left : MAX) - countOf(id);
+    if (by > 0 && room < by) { say(priceNow(id) && priceNow(id).left !== undefined ? "That's all we have left today" : "For larger orders, please ask us at the counter"); return; }
+    if (line) line.qty += by; else if (by > 0) tray.push({ id, opts, qty: by });
+    tray = tray.filter((l) => l.qty > 0);
+    saveTray();
+    refresh();
+  }
+
+  /* ---------- the Add button on each row ---------- */
+  function slotInner(id) {
+    const n = countOf(id);
+    const name = NAMES.get(id).name;
+    if (!n) return `<button type="button" class="mo-add" data-add="${esc(id)}" aria-label="${esc(`${T("Add")} ${T(name)}`)}">Add</button>`;
+    return `<span class="mo-step"><button type="button" data-less="${esc(id)}" aria-label="One less">−</button><b aria-live="polite">${n}</b><button type="button" data-add="${esc(id)}" aria-label="One more">+</button></span>`;
+  }
+  window.SEREN_ORDER = {
+    onToday: (id) => onToday(id) || /^x-/.test(id), // products the owner added in the dashboard aren't in the weekly plan
+    setShop, open: () => { tray = readTray(); if (tray.length) { step = STEPS[0]; draw(); if (!sheet.open) sheet.showModal(); askTimes(); } },
+    slot: (id) => (id && canOrder(id) ? `<span class="mo-slot" data-slot="${esc(id)}">${slotInner(id)}</span>` : ""),
+  };
+
+  const bar = document.createElement("div");
+  bar.className = "mo-bar"; bar.hidden = true;
+  bar.innerHTML = `<button type="button" class="mo-go"><span class="mo-n"></span><span>View order</span><b class="mo-t"></b></button>`;
+  const sheet = document.createElement("dialog");
+  sheet.className = "mo-sheet"; sheet.setAttribute("aria-labelledby", "moTitle"); sheet.setAttribute("data-lenis-prevent", "");
+  const note = document.createElement("p");
+  note.className = "mo-toast"; note.setAttribute("role", "status");
+  document.body.append(sheet, note);
+  if (!BOX) document.body.append(bar); // the website has its own bar for the box
+
+  let noteTimer;
+  function say(text) {
+    (sheet.open ? sheet : document.body).append(note);
+    note.textContent = text; note.classList.add("on");
+    clearTimeout(noteTimer); noteTimer = setTimeout(() => note.classList.remove("on"), 2600);
+  }
+
+  function drawSlots() {
+    document.querySelectorAll("[data-slot]").forEach((el) => {
+      const html = slotInner(el.dataset.slot);
+      if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }
+    });
+  }
+  function refresh() {
+    const gone = shop ? tray.filter((l) => !canOrder(l.id) || groupsOf(l.id).some((g) => g.required && !chosen(l).some((c) => g.choices.includes(c)))) : [];
+    if (gone.length && BOX) { if (sheet.open && step !== "choose") sheet.close(); drawSlots(); return; } // the box itself says what to take out
+    if (gone.length) { tray = tray.filter((l) => !gone.includes(l)); saveTray(); say(`${T(NAMES.get(gone[0].id).name)}: ${T("no longer available today")}`); }
+    drawSlots();
+    const n = shop ? count() : 0;
+    bar.hidden = !n;
+    document.body.classList.toggle("has-order", !BOX && n > 0);
+    if (n) { $(".mo-n", bar).textContent = n; $(".mo-t", bar).textContent = money(total()); }
+    if (sheet.open) { if (n) draw(); else sheet.close(); }
+  }
+
+  /* ---------- choices (which soft drink, a size, add-ons) ---------- */
+  function askChoices(id) {
+    const groups = groupsOf(id);
+    step = "choose";
+    sheet.innerHTML = `<form class="mo-in" novalidate>${head(NAMES.get(id).name)}
+      ${groups.map((g) => `<fieldset class="mo-opts"><legend>${esc(g.name)}</legend>${g.choices.map((c) => `<label><input type="${g.pick === "many" ? "checkbox" : "radio"}" name="${esc(g.id)}" value="${esc(`${g.id}-${c.id}`)}"><span>${esc(c.name)}</span>${c.price ? `<b>+${esc(money(c.price))}</b>` : ""}</label>`).join("")}</fieldset>`).join("")}
+      <p class="mo-err" role="alert"></p><button type="submit" class="mo-main">Add to order</button></form>`;
+    if (!sheet.open) sheet.showModal();
+    $("form", sheet).addEventListener("submit", (e) => {
+      e.preventDefault();
+      const picked = [...sheet.querySelectorAll("input:checked")].map((i) => i.value);
+      const missing = groups.find((g) => g.required && !g.choices.some((c) => picked.includes(`${g.id}-${c.id}`)));
+      if (missing) { $(".mo-err", sheet).textContent = "Please choose one"; return; }
+      sheet.close();
+      change(id, picked.sort(), 1);
+    });
+  }
+
+  function add(id) { if (groupsOf(id).length) askChoices(id); else change(id, [], 1); }
+  // less from the menu row: the line added last goes first
+  function less(id) { const l = tray.filter((x) => x.id === id).pop(); if (l) change(id, l.opts, -1); }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-slot] :is([data-add],[data-less])");
+    if (!b || !shop) return;
+    if (b.dataset.add) add(b.dataset.add); else less(b.dataset.less);
+  });
+
+  /* ---------- the steps ---------- */
+  const STEPS = BOX ? ["where", "details", "pay"] : ["order", "where", "details", "pay"];
+  const TITLES = { order: "Your order", where: "Dine in or takeaway?", details: "Your details", pay: "How would you like to pay?" };
+  const head = (title, back) => `<header class="mo-head">${back ? `<button type="button" class="mo-x" data-back aria-label="Back">←</button>` : ""}<h2 id="moTitle">${esc(title)}</h2><button type="button" class="mo-x" data-close aria-label="Close">×</button></header>`;
+  const dots = () => `<ol class="mo-dots" aria-hidden="true">${STEPS.map((s) => `<li class="${STEPS.indexOf(s) <= STEPS.indexOf(step) ? "on" : ""}"></li>`).join("")}</ol>`;
+  const ICON = {
+    dinein: `<svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="32" cy="24" r="15"/><circle cx="32" cy="24" r="9"/><path d="M8 6v12a3 3 0 0 0 6 0V6M11 6v36M54 42V6c-5 3-6 9-6 16h6"/></svg>`,
+    pickup: `<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M16 15h32l3 29H13zM24 20v-7a8 8 0 0 1 16 0v7"/><path d="M22 32c5-5 15-5 20 0"/></svg>`,
+    online: `<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="20" y="3" width="24" height="42" rx="4"/><path d="M28 39h8M27 21l4 4 7-8"/></svg>`,
+    counter: `<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 28h48v16H8zM14 28v-6h22v6M42 28V12h12v16M45 17h6"/></svg>`,
+  };
+  const card = (name, value, title, text, on) => `<button type="button" class="mo-card ${on ? "on" : ""}" data-pick="${name}" data-value="${value}" aria-pressed="${Boolean(on)}">${ICON[value]}<b>${esc(title)}</b><small>${esc(text)}</small></button>`;
+
+  const noteField = () => `<label class="mo-note"><span>Anything we should know? <i>(optional)</i></span><input name="notes" autocomplete="off" maxlength="200" placeholder="Allergies, less sugar…" value="${esc(form.notes)}"></label>`;
+  async function askTimes() {
+    if (!BOX || !shop.settings.pickup) return;
+    try { const [day] = (await P.api("/api/slots?notice=0")).days; times = day && day.date === dayKey() ? day.times : []; } catch (e) { times = []; }
+    if (sheet.open && step === "where") { readForm(); draw(); }
+  }
+  const dayKey = () => new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); // today's date in India
+
+  function draw() {
+    if (step === "choose") return;
+    const s = shop.settings;
+    let body = "";
+    if (step === "order") {
+      body = `<ul class="mo-lines">${tray.map((l, i) => `<li><img src="img/t-${esc(picture(l.id))}.webp" alt="" width="56" height="56"><span><b>${esc(label(l))}</b><small>${esc(money(unit(l) * l.qty))}</small></span>
+          <span class="mo-step"><button type="button" data-line="${i}" data-by="-1" aria-label="One less">−</button><b>${l.qty}</b><button type="button" data-line="${i}" data-by="1" aria-label="One more">+</button></span></li>`).join("")}</ul>
+        ${noteField()}
+        <button type="button" class="mo-link" data-close>Add something more</button>
+        <p class="mo-total"><span>Total</span><b>${esc(money(total()))}</b></p>
+        <button type="button" class="mo-main" data-next="where">Continue</button>`;
+    } else if (step === "where") {
+      body = `<div class="mo-cards">${s.dineIn ? card("mode", "dinein", "Dine in", "We bring it to you", form.mode === "dinein") : ""}${s.pickup ? card("mode", "pickup", "Takeaway", "Packed for you to take", form.mode === "pickup") : ""}</div>
+        ${form.mode === "dinein" ? `<form class="mo-form" novalidate>
+          <label><span>Table number <i>(leave empty if you aren't seated yet)</i></span><input name="table" autocomplete="off" maxlength="10" value="${esc(form.table)}"></label>
+          <p class="mo-err" role="alert"></p><button type="submit" class="mo-main">Continue</button></form>` : ""}
+        ${form.mode === "pickup" && BOX ? `<form class="mo-form" novalidate>
+          <label><span>When will you collect it?</span><select name="collect"><option value="">As soon as it's ready</option>${times.map((t) => `<option value="${esc(t)}" ${t === form.collect ? "selected" : ""}>${esc(window.serenTimeLabel ? window.serenTimeLabel(t) : t)}</option>`).join("")}</select></label>
+          <p class="mo-err" role="alert"></p><button type="submit" class="mo-main">Continue</button></form>` : ""}`;
+    } else if (step === "details") {
+      body = `<form class="mo-form" novalidate>
+          <label><span>Your name</span><input name="name" autocomplete="name" maxlength="60" value="${esc(form.name)}"></label>
+          <label><span>Mobile number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="14" placeholder="10-digit mobile" value="${esc(form.phone)}"></label>
+          <label><span>Email <i>(optional)</i></span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="120" placeholder="name@gmail.com" value="${esc(form.email)}"></label>
+          <label><span>Birthday <i>(optional, day and month)</i></span><input name="birthday" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="DD/MM" value="${esc(form.birthday)}"></label>
+          ${BOX ? noteField() : ""}
+          <label class="mo-tick"><input type="checkbox" name="optIn" ${form.optIn ? "checked" : ""}><span>Send me SEREN's offers and birthday wishes on WhatsApp</span></label>
+          <p class="mo-err" role="alert"></p><button type="submit" class="mo-main">Continue to payment</button>
+          <p class="mo-small">Used for your order and your bill. We never sell or share it.</p></form>`;
+    } else {
+      const d = due();
+      body = `<ul class="mo-sum"><li><span>${esc(count() === 1 ? "1 item" : `${count()} items`)}</span><b>${esc(money(total()))}</b></li>
+          ${packing() ? `<li><span>Packing</span><b>${esc(money(packing()))}</b></li>` : ""}${d.service ? `<li><span>Service charge ${esc(s.charges.servicePercent)}% (optional — ask staff to remove)</span><b>${esc(money(d.service))}</b></li>` : ""}</ul>
+        <p class="mo-total"><span>${form.mode === "dinein" ? "Dine in" : "Takeaway"}</span><b>${esc(money(d.total))}</b></p>
+        <div class="mo-cards">${s.payOnline ? card("pay", "online", "Pay online", s.payOnline === "gateway" ? "UPI, card or netbanking" : "Any UPI app") : ""}${card("pay", "counter", "Pay at the counter", "Cash, UPI or card")}</div>
+        <p class="mo-err" role="alert"></p><p class="mo-small">We start making your order as soon as it is paid.</p>`;
+    }
+    const keep = document.activeElement && sheet.contains(document.activeElement) ? document.activeElement.dataset : null;
+    sheet.innerHTML = `<div class="mo-in">${head(TITLES[step], step !== STEPS[0])}${dots()}${body}</div>`;
+    const again = keep && keep.line !== undefined && sheet.querySelector(`[data-line="${keep.line}"][data-by="${keep.by}"]`);
+    if (again) again.focus();
+  }
+  function go(next) { step = next; draw(); $(".mo-in", sheet).scrollTop = 0; $("h2", sheet).tabIndex = -1; $("h2", sheet).focus({ preventScroll: true }); }
+
+  function readForm() {
+    sheet.querySelectorAll("input[name],select[name]").forEach((i) => { if (i.name in form) form[i.name] = i.type === "checkbox" ? i.checked : i.value.trim(); });
+  }
+  const mobile = () => form.phone.replace(/[\s-]/g, "").replace(/^(\+?91|0)(?=\d{10}$)/, "");
+  function birthday() { // "4/3" or "04/03" -> "03-04"; null when it isn't a day of the year
+    if (!form.birthday) return "";
+    const m = form.birthday.match(/^(\d{1,2})[/. -](\d{1,2})$/) || form.birthday.match(/^(\d{2})(\d{2})$/);
+    const last = m && [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m[2] - 1];
+    return last && Number(m[1]) >= 1 && Number(m[1]) <= last ? `${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : null;
+  }
+  function formProblem() {
+    if (step === "where") return form.table && !/^[A-Za-z0-9][A-Za-z0-9 -]{0,9}$/.test(form.table) ? ["table", "Please check the table number"] : null;
+    if (form.name.length < 2) return ["name", "Please tell us your name"];
+    if (!/^[6-9]\d{9}$/.test(mobile())) return ["phone", "Please enter a 10-digit mobile number"];
+    if (form.email && !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(form.email)) return ["email", "Please check the email address"];
+    if (birthday() === null) return ["birthday", "Please check the birthday (day and month)"];
+    return null;
+  }
+
+  bar.addEventListener("click", () => { step = "order"; draw(); sheet.showModal(); loadShop(); });
+  sheet.addEventListener("submit", (e) => {
+    if (!e.target.classList.contains("mo-form")) return;
+    e.preventDefault(); readForm();
+    const bad = formProblem();
+    if (bad) { $(".mo-err", sheet).textContent = bad[1]; e.target.elements.namedItem(bad[0]).focus(); return; }
+    if (step === "details") saveGuest();
+    go(STEPS[STEPS.indexOf(step) + 1]);
+  });
+  sheet.addEventListener("input", () => { const er = $(".mo-err", sheet); if (er) er.textContent = ""; });
+  sheet.addEventListener("click", (e) => {
+    if (e.target === sheet && !sending) { readForm(); sheet.close(); return; } // tapped beside the sheet
+    const b = e.target.closest("button");
+    if (!b || sending) return;
+    const d = b.dataset;
+    if (d.close !== undefined) { readForm(); sheet.close(); }
+    else if (d.back !== undefined) { readForm(); go(STEPS[STEPS.indexOf(step) - 1]); }
+    else if (d.next) { readForm(); go(d.next); }
+    else if (d.line !== undefined) { const l = tray[Number(d.line)]; readForm(); if (l) change(l.id, l.opts, Number(d.by)); }
+    else if (d.pick === "mode") { form.mode = d.value; if (d.value === "pickup" && !BOX) go("details"); else { draw(); $("input[name=table],select", sheet).focus({ preventScroll: true }); } }
+    else if (d.pick === "pay") place(d.value, b);
+  });
+  sheet.addEventListener("cancel", (e) => { if (sending) e.preventDefault(); });
+
+  async function place(payAt, button) {
+    const err = $(".mo-err", sheet);
+    sending = true; err.textContent = "";
+    sheet.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+    button.classList.add("busy");
+    try {
+      const res = await P.api("/api/orders", { method: "POST", body: { shop: true, payAt, mode: form.mode, name: form.name, table: form.mode === "dinein" ? form.table : "", phone: form.phone, email: form.email, birthday: birthday() || "", optIn: form.optIn, notes: form.notes, collect: BOX && form.mode === "pickup" ? form.collect : "",
+        items: tray.map((l) => ({ id: l.id, qty: l.qty, ...(l.opts.length ? { opts: l.opts } : {}) })) } });
+      P.rememberOrder(res.code, res.token);
+      tray = []; saveTray();
+      try { if (BOX) sessionStorage.setItem("seren-from", "site"); else sessionStorage.removeItem("seren-from"); } catch (e) { /* the order page then leads back to the menu */ }
+      location.href = P.orderUrl(res.code, res.token, payAt === "online");
+    } catch (ex) {
+      sending = false;
+      sheet.querySelectorAll("button").forEach((b) => { b.disabled = false; });
+      button.classList.remove("busy");
+      err.textContent = ex.message;
+      if (ex.status === 409) { if (BOX) document.dispatchEvent(new Event("visibilitychange")); else loadShop(); } // something sold out: fresh prices, and the order list drops it
+    }
+  }
+  // back from the order page with the phone's Back button: start clean
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { sending = false; if (sheet.open) sheet.close(); if (BOX) BOX.reload(); else { tray = readTray(); loadShop(); lastOrder(); } } });
+
+  /* ---------- the order placed last, one tap away ---------- */
+  const mine = document.createElement("a");
+  mine.className = "mo-mine"; mine.hidden = true;
+  if (!BOX) $(".mp-tabs").after(mine);
+  function lastOrder() {
+    const o = P.savedOrders()[0];
+    mine.hidden = !o || Date.now() - o.at > 4 * 3600000;
+    if (!mine.hidden) { mine.href = P.orderUrl(o.code, o.token); mine.textContent = "See your order and its status"; }
+  }
+
+  function setShop(data) {
+    shop = data ? { settings: data.settings, prices: data.prices, options: new Map((data.products || []).filter((p) => (p.options || []).length && !p.hidden).map((p) => [p.id, p.options])) } : null;
+    if (data) (data.products || []).filter((p) => p.custom && !p.hidden).forEach((p) => NAMES.set(p.id, { id: p.id, name: p.name }));
+    if (BOX) refresh();
+  }
+  let last = "";
+  async function loadShop() {
+    try {
+      const data = await P.api("/api/menu");
+      const open = Boolean(data.settings.phoneOrders && (data.settings.dineIn || data.settings.pickup));
+      setShop(open ? data : null);
+      window.SEREN_SHOP = { prices: data.prices };
+      const now = JSON.stringify([open, data.prices]);
+      if (now !== last) { last = now; document.dispatchEvent(new CustomEvent("seren:shop")); } // the lists redraw with live prices and Add buttons
+      refresh();
+    } catch (e) { if (!shop) refresh(); /* the menu itself still works */ }
+  }
+  document.addEventListener("seren:today", () => refresh());
+  if (BOX) { document.addEventListener("seren:box", () => { tray = readTray(); refresh(); }); return; } // checkout.js asks the shop for the website
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadShop(); });
+  setInterval(() => { if (!document.hidden) loadShop(); }, 60000);
+  lastOrder();
+  loadShop();
 })();
 
 /* Online ordering inside the order box: live prices, checkout form, UPI payment.
@@ -4304,6 +4866,10 @@ window.SerenPay = (function () {
   const BOX = window.SEREN_BOX;
   const CAT = new Map((window.SEREN_CATALOG || []).map((c) => [c.id, c]));
   const $ = (s, r = document) => r.querySelector(s);
+  // "today": the box continues in the same steps as the phone menu (menu-order.js), and only today's items can be ordered
+  const O = window.SEREN_ORDER;
+  const TODAY = Boolean(O) && window.SEREN_CONFIG.websiteOrders === "today";
+  let last = "";
   const { esc, money } = P;
   let shop = null;      // { live, settings, prices }
   let view = "box";     // box | form | pay | done
@@ -4331,7 +4897,16 @@ window.SerenPay = (function () {
     if (!P.enabled) return;
     try {
       const data = await P.api("/api/menu");
-      shop = { live: Boolean(data.settings.acceptingOrders), settings: data.settings, prices: data.prices, products: data.products };
+      const s = data.settings;
+      shop = { live: Boolean(s.acceptingOrders), settings: s, prices: data.prices, products: data.products };
+      if (TODAY) {
+        shop.live = Boolean(s.phoneOrders && (s.dineIn || s.pickup));
+        for (const [id, p] of Object.entries(shop.prices)) if (!O.onToday(id)) Object.assign(p, { available: false, notToday: true });
+        O.setShop(shop.live ? data : null);
+        const now = JSON.stringify([shop.live, shop.prices]);
+        if (now === last) return; // nothing changed: leave the page alone
+        last = now;
+      }
     } catch (e) {
       shop = null; // fall back to WhatsApp / copy
     }
@@ -4363,7 +4938,7 @@ window.SerenPay = (function () {
     if (!live) return;
     const { total, problems } = boxTotals(items);
     sum.innerHTML = problems.length
-      ? `<span class="warn">Not available online right now: ${esc(problems.join(", "))}. Remove ${problems.length > 1 ? "them" : "it"} to check out.</span>`
+      ? `<span class="warn">${TODAY ? "Not on today's menu, or sold out:" : "Not available online right now:"} ${esc(problems.join(", "))}. Remove ${problems.length > 1 ? "them" : "it"} to check out.</span>`
       : `<span>Subtotal</span><b>${esc(money(total))}</b>`;
     btn.disabled = problems.length > 0;
     btn.textContent = `Checkout · ${money(total)}`;
@@ -4650,7 +5225,11 @@ window.SerenPay = (function () {
 
   document.addEventListener("seren:box", () => { if (shop) updateFooter(); lastOrderLink(); });
   document.addEventListener("seren:shop", () => { BOX.rerender(); });
-  $("#checkoutBtn").addEventListener("click", () => show("form"));
+  $("#checkoutBtn").addEventListener("click", () => { if (TODAY && !payLaterOk()) O.open(); else show("form"); }); // a table that pays at the end keeps its own form
+  if (TODAY) {
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) loadShop(); });
+    setInterval(() => { if (!document.hidden) loadShop(); }, 60000);
+  }
   // re-opening the drawer after paying shows the box again
   document.addEventListener("seren:drawer", (e) => { if (e.detail.open && view === "done") { placed = null; show("box"); } });
   loadShop();

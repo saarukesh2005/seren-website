@@ -1,7 +1,10 @@
 /* Shared by the order box and the order page: talking to the order system and the UPI payment panel. */
 window.SerenPay = (function () {
   "use strict";
-  const API = String((window.SEREN_CONFIG || {}).api || "").replace(/\/+$/, "");
+  const CONFIG = window.SEREN_CONFIG || {};
+  const API = String(CONFIG.api || "").replace(/\/+$/, "");
+  // the phone menu and the order page always; the website's own box unless websiteOrders is false
+  const enabled = Boolean(API) && (Boolean(CONFIG.websiteOrders) || /\b(menu|order)-page\b/.test(document.body.className));
   const ORDERS_KEY = "seren-orders-v1";
   const QR_SRC = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";
   const QR_SRI = "sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1";
@@ -67,7 +70,7 @@ window.SerenPay = (function () {
   function forgetOrders() {
     try { localStorage.removeItem(ORDERS_KEY); } catch (e) { /* storage blocked: nothing was saved anyway */ }
   }
-  const orderUrl = (code, token) => `order.html#${encodeURIComponent(code)}.${encodeURIComponent(token)}`;
+  const orderUrl = (code, token, payNow) => `order.html${payNow ? "?pay=1" : ""}#${encodeURIComponent(code)}.${encodeURIComponent(token)}`;
   const invoiceUrl = (code, token) => `${API}/invoice/${encodeURIComponent(code)}?t=${encodeURIComponent(token)}`;
 
   let qrLoading;
@@ -112,6 +115,40 @@ window.SerenPay = (function () {
     const q = String(upi).split("?")[1] || "";
     const apps = [["Google Pay", `gpay://upi/pay?${q}`], ["PhonePe", `phonepe://pay?${q}`], ["Paytm", `paytmmp://pay?${q}`]];
     return `<p class="pay-apps"><span>Or open</span>${apps.map(([n, href]) => `<a class="pill" href="${esc(href)}">${esc(n)}</a>`).join("")}</p>`;
+  }
+
+  /* The payment gateway's own window (UPI, cards, netbanking, wallets). Card and bank details go to the gateway only,
+     never through SEREN. The server decides whether the order is paid; this only says "please check now". */
+  const GATEWAY_SRC = "https://checkout.razorpay.com/v1/checkout.js";
+  let gatewayLoading;
+  function loadGateway() {
+    if (window.Razorpay) return Promise.resolve();
+    gatewayLoading = gatewayLoading || new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = GATEWAY_SRC;
+      s.onload = resolve; s.onerror = () => { gatewayLoading = null; s.remove(); reject(new Error("The payment page didn't open. Check your internet and try again, or pay at the counter.")); };
+      document.head.appendChild(s);
+    });
+    return gatewayLoading;
+  }
+  // Resolves to "paid", or "closed" when the guest closes the window without paying.
+  async function gatewayPay(order, token) {
+    const base = `/api/orders/${encodeURIComponent(order.code)}`;
+    const [{ gateway }] = await Promise.all([api(`${base}/pay`, { method: "POST", body: { t: token } }), loadGateway()]);
+    if (gateway.amount !== order.total) throw new Error("Payment details look wrong — please call the shop");
+    return new Promise((resolve, reject) => {
+      const win = new window.Razorpay({
+        key: gateway.key, order_id: gateway.orderId, amount: gateway.amount, currency: gateway.currency,
+        name: gateway.name, description: `Order ${order.number || order.code}`,
+        prefill: { name: order.name || "" }, theme: { color: "#405B67" },
+        modal: { ondismiss: () => resolve("closed"), confirm_close: true },
+        handler: (r) => {
+          api(`${base}/paid`, { method: "POST", body: { t: token, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature } })
+            .then(() => resolve("paid"), reject);
+        },
+      });
+      win.open();
+    });
   }
 
   function payPanel(el, pay, onSubmitted) {
@@ -169,5 +206,5 @@ window.SerenPay = (function () {
     });
   }
 
-  return { enabled: Boolean(API), api, PIN_RE, tablePin, rememberPin, forgetPin, money, esc, savedOrders, rememberOrder, forgetOrders, orderUrl, invoiceUrl, payPanel };
+  return { enabled, gatewayPay, api, PIN_RE, tablePin, rememberPin, forgetPin, money, esc, savedOrders, rememberOrder, forgetOrders, orderUrl, invoiceUrl, payPanel };
 })();

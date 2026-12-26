@@ -39,3 +39,25 @@ body.order-page{background:var(--plum);min-height:100vh}
 .op-mine .linkish{display:block;color:var(--butter);margin-top:12px;font-size:13px}
 @media (max-width:480px){.steps{font-size:9.5px}.op-card{padding:22px 16px}}
 @media (prefers-reduced-motion:reduce){.op-card,.steps .now i::after{animation:none}}
+/* ordered in the shop: the number to call out comes first */
+.in-shop .op-card{text-align:center;justify-items:center}
+.in-shop .op-card h1{font-size:clamp(32px,8.6vw,46px);margin:0}
+.os-no{display:grid;justify-items:center;gap:2px;width:100%;box-sizing:border-box;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--plum) 10%,var(--cream));color:var(--plum)}
+.os-no span{font-weight:700;font-size:14px}
+.os-no b{font:400 92px/1 var(--display);font-variant-numeric:lining-nums}
+.os-no em,.os-no i{font-style:normal;font-weight:700}
+.os-no.ready{background:var(--plum);color:var(--white)}
+.steps.four{grid-template-columns:repeat(4,1fr);width:100%;font-size:12.5px}
+.os-due{display:flex;align-items:baseline;gap:12px;margin:0;font-weight:700}
+.os-due b{font:400 38px/1 var(--display);color:var(--plum);font-variant-numeric:lining-nums}
+.in-shop .op-card .pill{width:100%;box-sizing:border-box;min-height:52px;justify-content:center;font-size:16px}
+.os-how{margin-top:-6px}
+.os-alt{width:100%}.os-alt:empty{display:none}
+.in-shop .op-lines{width:100%;text-align:left}
+.in-shop .op-pay{width:100%;box-sizing:border-box}
+.os-cancel{min-height:44px}
+.in-shop .err:empty{display:none}
+.in-shop .err{margin:0;color:#8f2f2a;font-weight:700}
+html[lang="ta"] .in-shop .op-card h1{font-size:clamp(24px,6.6vw,34px);line-height:1.3}
+html[lang="ta"] .op-top{gap:8px}html[lang="ta"] .op-top .pill{padding:8px 11px;font-size:12px;white-space:nowrap}
+@media (max-width:420px){html[lang="ta"] .op-top .logo{font-size:19px}}

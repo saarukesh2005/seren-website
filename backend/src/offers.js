@@ -122,12 +122,13 @@ export async function getCustomer(db, phone) {
 export function paidCustomerStmts(db, order, earned) {
   const at = now();
   const stmts = [
-    db.prepare(`INSERT INTO customers (phone, name, first_at, last_at, orders, spent, points, opt_in, opt_in_at)
-      VALUES (?1, ?2, ?3, ?3, 1, ?4, ?5, ?6, CASE WHEN ?6 = 1 THEN ?3 END)
+    db.prepare(`INSERT INTO customers (phone, name, first_at, last_at, orders, spent, points, opt_in, opt_in_at, email, birthday)
+      VALUES (?1, ?2, ?3, ?3, 1, ?4, ?5, ?6, CASE WHEN ?6 = 1 THEN ?3 END, ?7, ?8)
       ON CONFLICT (phone) DO UPDATE SET name = CASE WHEN excluded.name != '' THEN excluded.name ELSE name END, last_at = excluded.last_at,
         orders = orders + 1, spent = spent + excluded.spent, points = points + excluded.points,
-        opt_in = MAX(opt_in, excluded.opt_in), opt_in_at = COALESCE(opt_in_at, excluded.opt_in_at)`)
-      .bind(order.customer_phone, order.customer_name, at, order.total, earned, order.opt_in ? 1 : 0),
+        opt_in = MAX(opt_in, excluded.opt_in), opt_in_at = COALESCE(opt_in_at, excluded.opt_in_at),
+        email = CASE WHEN excluded.email != '' THEN excluded.email ELSE email END, birthday = CASE WHEN birthday = '' THEN excluded.birthday ELSE birthday END`)
+      .bind(order.customer_phone, order.customer_name, at, order.total, earned, order.opt_in ? 1 : 0, order.customer_email || "", order.customer_birthday || ""),
     db.prepare("UPDATE orders SET points_earned = ?1 WHERE id = ?2").bind(earned, order.id),
   ];
   if (earned) stmts.push(db.prepare("INSERT INTO points_log (phone, order_id, delta, reason, at) VALUES (?1, ?2, ?3, 'earned', ?4)").bind(order.customer_phone, order.id, earned, at));

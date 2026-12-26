@@ -32,7 +32,7 @@
 
   function card(o) {
     const lines = forStation(o);
-    const where = o.app ? `${o.app} ${o.appOrder}` : o.mode === "dinein" ? `Table ${o.table}` : o.mode === "delivery" ? "Delivery" : o.mode === "pickup" ? "Pickup" : "Counter";
+    const where = o.app ? `${o.app} ${o.appOrder}` : o.number ? `No. ${o.number} · ${o.mode === "dinein" ? (o.table ? `Table ${o.table}` : "Dine in") : `Takeaway${o.collect ? ` at ${time12(o.collect)}` : ""}`}` : o.mode === "dinein" ? `Table ${o.table}` : o.mode === "delivery" ? "Delivery" : o.mode === "pickup" ? "Pickup" : "Counter";
     const when = o.mode === "pickup" || o.mode === "delivery" ? `${o.date === today() ? "" : `${o.date} · `}${time12(o.time)}` : `${minsAgo(o.createdAt)} min ago`;
     const late = (o.mode === "dinein" || o.mode === "counter") && minsAgo(o.createdAt) >= 20 && o.status !== "ready";
     const next = o.status === "ready" || o.status === "booked" ? null : o.status === "preparing" ? ["ready", "Ready ✓"] : ["preparing", "Start"];

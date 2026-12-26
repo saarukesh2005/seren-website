@@ -11,11 +11,11 @@ GAMES = ["melt", "chess-engine", "chess", "pairs", "match", "roll", "pour", "rus
 
 PAGES = {
     # page: (template, stylesheets, scripts)
-    "index.html": ("index.html", ["styles.css", "today.css", "effects.css", "checkout.css", "brand.css", "i18n.css", "phone.css"],
-                   ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "pictures.js", "palettes.js", "render.js", "today.js", "hero.js", "phone.js", "motion.js", "interactions.js", "vendor-qrcode.js", "pay.js", "checkout.js", "products.js", "table.js"]),
+    "index.html": ("index.html", ["styles.css", "today.css", "effects.css", "checkout.css", "brand.css", "i18n.css", "phone.css", "menu-order.css"],
+                   ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "pictures.js", "palettes.js", "render.js", "today.js", "hero.js", "phone.js", "motion.js", "interactions.js", "vendor-qrcode.js", "pay.js", "menu-order.js", "checkout.js", "products.js", "table.js"]),
     # the phone menu, for the shop's QR codes and NFC tags (address: …/menu)
-    "menu.html": ("menu.html", ["styles.css", "today.css", "brand.css", "i18n.css", "menu-page.css"],
-                  ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "today.js", "menu-page.js"]),
+    "menu.html": ("menu.html", ["styles.css", "today.css", "brand.css", "i18n.css", "menu-page.css", "menu-order.css"],
+                  ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "vendor-qrcode.js", "pay.js", "today.js", "menu-page.js", "menu-order.js"]),
     # the games: a page of its own, so that the website and the menu load nothing of it
     "games.html": ("games/page.html", ["styles.css", "brand.css", "i18n.css", "games/games.css"],
                    ["menu.js", "i18n-ta.js", "games/ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "games/kit.js"] + [f"games/{g}.js" for g in GAMES] + ["games/open.js"]),
@@ -27,7 +27,8 @@ PAGES = {
 API_PATTERN = re.compile(r"https://[A-Za-z0-9.-]+(:\d+)?|http://(127\.0\.0\.1|localhost)(:\d+)?")
 
 def api_address():
-    api = os.environ.get("SEREN_API", "").strip()
+    """SEREN_API while testing, otherwise the address written in menu.js: the security policy must allow the same one."""
+    api = os.environ.get("SEREN_API", "").strip() or re.search(r'^  api: "([^"]*)",', read("menu.js"), re.M)[1].strip().rstrip("/")
     if api and not API_PATTERN.fullmatch(api):
         raise ValueError("SEREN_API must look like https://name.workers.dev (http:// only for 127.0.0.1 or localhost)")
     return api
@@ -35,8 +36,10 @@ def api_address():
 def config_js():
     """menu.js, with the order-system address swapped in when SEREN_API is set (used for local testing)."""
     js = read("menu.js")
-    api = api_address()
+    api = os.environ.get("SEREN_API", "").strip() and api_address()
     if api:
+        if os.environ.get("SEREN_CHECKOUT") == "full":  # the longer checkout, for tools/ordertest.cjs
+            js = js.replace('websiteOrders: "today",', "websiteOrders: true,")
         marker = 'api: "",'
         if marker not in js:
             raise ValueError("menu.js has no empty api setting to replace")
@@ -63,7 +66,7 @@ def bundle(name):
     page = page.replace("<!--SCRIPTS-->", f"<script>\n{js}\n</script>")
     return page
 
-def content_security_policy(page):
+def content_security_policy(page, pays=False):
     """A Content-Security-Policy that lets only this page's own inline script (by hash), the pinned CDN
     libraries and the order system run. Inline event handlers (onclick=...) are not allowed by it."""
     markup = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", "", page, flags=re.S | re.I)
@@ -74,19 +77,21 @@ def content_security_policy(page):
         raise ValueError("no inline script found to allow in the security policy")
     hashes = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(js.encode("utf-8")).digest()).decode() + "'" for js in scripts)
     api = api_address()
-    return "; ".join([
+    gateway = "https://*.razorpay.com" if pays and api else ""  # the payment window, on the order page only
+    return "; ".join([p.strip() for p in [
         "default-src 'none'",
-        f"script-src {hashes} https://cdnjs.cloudflare.com https://cdn.jsdelivr.net",
+        f"script-src {hashes} https://cdnjs.cloudflare.com https://cdn.jsdelivr.net {gateway}",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src https://fonts.gstatic.com",
-        ("img-src 'self' data: blob: " + api).strip(),
-        ("connect-src 'self' " + api).strip(),
+        f"img-src 'self' data: blob: {api} {gateway}".rstrip(),
+        f"connect-src 'self' {api} {gateway}".rstrip(),
+        f"frame-src {gateway}" if gateway else "",
         "base-uri 'none'", "form-action 'none'", "object-src 'none'", "manifest-src 'self'",
-    ])
+    ] if p])
 
-def standalone(page, body_attrs=""):
+def standalone(page, body_attrs="", pays=False):
     head = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-            f'<meta http-equiv="Content-Security-Policy" content="{content_security_policy(page)}">\n'
+            f'<meta http-equiv="Content-Security-Policy" content="{content_security_policy(page, pays)}">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
             '<meta property="og:title" content="SEREN · Elevated Desserts">\n'
@@ -110,7 +115,7 @@ def main():
     with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as f:
         f.write(standalone(page))
     with open(os.path.join(SITE, "order.html"), "w", encoding="utf-8") as f:
-        f.write(standalone(bundle("order.html"), ' class="order-page"'))
+        f.write(standalone(bundle("order.html"), ' class="order-page"', pays=True))
     with open(os.path.join(SITE, "menu.html"), "w", encoding="utf-8") as f:
         f.write(standalone(bundle("menu.html"), ' class="menu-page"'))
     with open(os.path.join(SITE, "games.html"), "w", encoding="utf-8") as f:

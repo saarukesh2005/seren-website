@@ -6,7 +6,7 @@ SA.money = (function () {
   const $ = (s) => document.querySelector(s);
   const CATEGORIES = ["Milk & dairy", "Groceries", "Packaging", "Gas", "Electricity", "Rent", "Salaries", "Repairs", "Other"];
   const METHODS = [["cash", "Cash"], ["upi", "UPI"], ["card", "Card"], ["bank", "Bank transfer"]];
-  const METHOD_LABEL = { cash: "Cash", upi: "UPI", card: "Card", bank: "Bank", platform: "Delivery apps", store_credit: "Store credit" };
+  const METHOD_LABEL = { cash: "Cash", upi: "UPI", card: "Card", bank: "Bank", platform: "Delivery apps", gateway: "Online (gateway)", store_credit: "Store credit" };
   let ready = false;
   let shift = null;      // the open drawer, or null
   let blind = true;      // true = this login may not see how much cash is expected

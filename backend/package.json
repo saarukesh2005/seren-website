@@ -8,6 +8,8 @@
     "dev": "npm run catalog && wrangler dev --port 8790",
     "db:local": "wrangler d1 migrations apply seren-orders --local",
     "db:remote": "wrangler d1 migrations apply seren-orders --remote",
+    "prices:local": "wrangler d1 execute seren-orders --local --file seed-prices.sql",
+    "prices:remote": "wrangler d1 execute seren-orders --remote --file seed-prices.sql",
     "test": "node --test test/*.test.js",
     "deploy": "npm run catalog && wrangler deploy"
   },

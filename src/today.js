@@ -17,7 +17,7 @@
   // Once the order system is on, its price and sold-out state win for the products it knows.
   function live(it) {
     const shop = window.SEREN_SHOP;
-    const p = shop && it.id ? shop.prices[it.id] : null;
+    const p = shop ? shop.prices[it.oid] : null;
     if (!p) return { price: it.price, soldOut: false };
     return { price: p.price / 100, soldOut: shown === today && (!p.available || p.left === 0) };
   }
@@ -30,7 +30,7 @@
     const src = pic && `t-${pic}`; // the small copy
     return `<li class="${soldOut ? "out" : ""}">${src ? `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">` : ""}
       <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
-      <span class="td-p">${esc(rupees(price))}</span></li>`;
+      <span class="td-p">${esc(rupees(price))}${shown === today && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.oid) : ""}</span></li>`;
   }
 
   function render() {

@@ -6,6 +6,10 @@
   const BOX = window.SEREN_BOX;
   const CAT = new Map((window.SEREN_CATALOG || []).map((c) => [c.id, c]));
   const $ = (s, r = document) => r.querySelector(s);
+  // "today": the box continues in the same steps as the phone menu (menu-order.js), and only today's items can be ordered
+  const O = window.SEREN_ORDER;
+  const TODAY = Boolean(O) && window.SEREN_CONFIG.websiteOrders === "today";
+  let last = "";
   const { esc, money } = P;
   let shop = null;      // { live, settings, prices }
   let view = "box";     // box | form | pay | done
@@ -33,7 +37,16 @@
     if (!P.enabled) return;
     try {
       const data = await P.api("/api/menu");
-      shop = { live: Boolean(data.settings.acceptingOrders), settings: data.settings, prices: data.prices, products: data.products };
+      const s = data.settings;
+      shop = { live: Boolean(s.acceptingOrders), settings: s, prices: data.prices, products: data.products };
+      if (TODAY) {
+        shop.live = Boolean(s.phoneOrders && (s.dineIn || s.pickup));
+        for (const [id, p] of Object.entries(shop.prices)) if (!O.onToday(id)) Object.assign(p, { available: false, notToday: true });
+        O.setShop(shop.live ? data : null);
+        const now = JSON.stringify([shop.live, shop.prices]);
+        if (now === last) return; // nothing changed: leave the page alone
+        last = now;
+      }
     } catch (e) {
       shop = null; // fall back to WhatsApp / copy
     }
@@ -65,7 +78,7 @@
     if (!live) return;
     const { total, problems } = boxTotals(items);
     sum.innerHTML = problems.length
-      ? `<span class="warn">Not available online right now: ${esc(problems.join(", "))}. Remove ${problems.length > 1 ? "them" : "it"} to check out.</span>`
+      ? `<span class="warn">${TODAY ? "Not on today's menu, or sold out:" : "Not available online right now:"} ${esc(problems.join(", "))}. Remove ${problems.length > 1 ? "them" : "it"} to check out.</span>`
       : `<span>Subtotal</span><b>${esc(money(total))}</b>`;
     btn.disabled = problems.length > 0;
     btn.textContent = `Checkout · ${money(total)}`;
@@ -352,7 +365,11 @@
 
   document.addEventListener("seren:box", () => { if (shop) updateFooter(); lastOrderLink(); });
   document.addEventListener("seren:shop", () => { BOX.rerender(); });
-  $("#checkoutBtn").addEventListener("click", () => show("form"));
+  $("#checkoutBtn").addEventListener("click", () => { if (TODAY && !payLaterOk()) O.open(); else show("form"); }); // a table that pays at the end keeps its own form
+  if (TODAY) {
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) loadShop(); });
+    setInterval(() => { if (!document.hidden) loadShop(); }, 60000);
+  }
   // re-opening the drawer after paying shows the box again
   document.addEventListener("seren:drawer", (e) => { if (e.detail.open && view === "done") { placed = null; show("box"); } });
   loadShop();

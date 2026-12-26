@@ -42,6 +42,7 @@ SA.orders = (function () {
   const itemsText = (o) => o.lines.map((l) => `${l.qty}× ${l.name}`).join(", ");
   const whenText = (o) => {
     if (o.mode === "counter") return "Counter";
+    if (o.channel === "menu") return `No. ${o.day_no} · ${o.mode === "dinein" ? `Dine in${o.table_no ? ` · Table ${o.table_no}` : ""}` : o.collect_time ? "Takeaway, collecting" : "Takeaway"} · ${time12(o.slot_time)}`;
     if (o.mode === "dinein") return `Dine-in · Table ${o.table_no} · ${time12(o.slot_time)}`;
     return `${o.mode === "delivery" ? "Delivery" : "Pickup"} · ${day(o.slot_date)} ${time12(o.slot_time)}`;
   };
@@ -51,7 +52,7 @@ SA.orders = (function () {
     $("#orderList").innerHTML = list.map((o) => `
       <li class="ocard ${o.status === "payment_submitted" ? "check" : ""}" tabindex="0" data-code="${esc(o.code)}">
         <div class="row"><span class="who">${o.table_no ? `<span class="tablechip">T${esc(o.table_no)}</span> ` : ""}${esc(o.customer_name || "Walk-in")}</span><span class="amt">${esc(money(o.total))}</span></div>
-        <div class="row"><span class="badge ${esc(o.status)}">${esc(statuses[o.status] || o.status)}</span><span class="meta">${esc(o.code)} · ${esc(ago(o.created_at))}</span></div>
+        <div class="row"><span class="badge ${esc(o.status)}">${esc(o.status === "awaiting_payment" && o.pay_at === "counter" ? "Will pay at the counter" : statuses[o.status] || o.status)}</span><span class="meta">${esc(o.code)} · ${esc(ago(o.created_at))}</span></div>
         <div class="meta">${esc(whenText(o))}${o.invoice_no ? ` · Bill ${esc(o.invoice_no)}` : ""}${o.channel === "table" ? " · pays at the end" : ""}${o.channel === "whatsapp" ? " · via WhatsApp" : ""}${o.credit_note_no ? ` · refunded (${esc(o.credit_note_no)})` : ""}</div>
         <div class="items">${esc(itemsText(o))}</div>
         ${o.status === "payment_submitted" ? `<div class="meta">Customer says they paid. UPI ref <b>${esc(o.utr)}</b>. Check your bank app for ${esc(money(o.total))}.</div>
@@ -104,7 +105,7 @@ SA.orders = (function () {
     return phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : "";
   }
 
-  const METHOD = { cash: "Cash", upi: "UPI", card: "Card", platform: "Delivery app", store_credit: "Store credit" };
+  const METHOD = { cash: "Cash", upi: "UPI", card: "Card", platform: "Delivery app", gateway: "Online (gateway)", store_credit: "Store credit" };
 
   function sheet(o, events, payments) {
     const d = $("#orderSheet");
@@ -123,7 +124,7 @@ SA.orders = (function () {
         <p class="meta">${o.utr ? `Customer's UPI ref: <b>${esc(o.utr)}</b>. Find this amount and ref in your bank / UPI business app first.` : "Only confirm once the money is in your account."}</p>
         <fieldset class="seg"><legend>Paid by</legend>${["upi", "cash", "card", "split"].map((m, i) => `<label><input type="radio" name="method" value="${m}" ${i === 0 ? "checked" : ""}><span>${m === "split" ? "Split" : m.toUpperCase()}</span></label>`).join("")}</fieldset>
         <div class="split-rows" id="splitRows" hidden>${["cash", "upi"].map((m, i) => `<div class="row"><select aria-label="Part ${i + 1}">${["cash", "upi", "card"].map((x) => `<option value="${x}" ${x === m ? "selected" : ""}>${x.toUpperCase()}</option>`).join("")}</select><input inputmode="decimal" aria-label="Part ${i + 1} in rupees" placeholder="₹"></div>`).join("")}</div>
-        ${o.utr ? "" : `<label>UPI ref (12 digits)<input name="utr" inputmode="numeric" maxlength="14"></label>`}
+        ${o.utr ? "" : `<label>UPI ref (12 digits${o.pay_at === "counter" ? ", optional" : ""})<input name="utr" inputmode="numeric" maxlength="14"></label>`}
         <button class="btn ok" type="submit">Money received ✓ (issues the bill)</button></form>` : ""}
       <div class="box"><h3>Items</h3><ul class="lines">${o.lines.map((l) => `<li><span>${Number(l.qty) || 0} × ${esc(l.name)}${l.unit ? ` <span class="opt">${esc(l.unit)}</span>` : ""}</span><b>${esc(money(l.gross))}</b></li>`).join("")}
         ${o.delivery_fee ? `<li><span>Delivery</span><b>${esc(money(o.delivery_fee))}</b></li>` : ""}
@@ -133,6 +134,7 @@ SA.orders = (function () {
         ${payments.length ? `<h3>Money</h3><ul class="pay-list">${payments.map((p) => `<li><span>${esc({ advance: "Advance", payment: "Paid", refund: "Refunded" }[p.kind] || p.kind)} · ${esc(METHOD[p.method] || p.method)}${p.ref ? ` · ${esc(p.ref)}` : ""} <span class="opt">${esc(new Date(p.at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))}${p.actor ? ` · ${esc(p.actor)}` : ""}</span></span><b>${esc(money(p.amount))}</b></li>`).join("")}</ul>` : ""}</div>
       <div class="box"><dl class="kv">
         <dt>Customer</dt><dd>${esc(o.customer_name || "Walk-in")}${o.customer_phone ? ` · <a href="tel:+91${esc(o.customer_phone)}">${esc(o.customer_phone)}</a>` : ""}</dd>
+        ${o.customer_email ? `<dt>Email</dt><dd><a href="mailto:${esc(o.customer_email)}">${esc(o.customer_email)}</a></dd>` : ""}
         <dt>When</dt><dd>${esc(whenText(o))}</dd>
         ${o.address ? `<dt>Address</dt><dd>${esc(o.address)} ${esc(o.pincode)}</dd>` : ""}
         ${o.notes ? `<dt>Note</dt><dd><b>${esc(o.notes)}</b></dd>` : ""}
@@ -154,7 +156,7 @@ SA.orders = (function () {
         <p class="meta">Opens WhatsApp with the message written for you, including their order link. You press send.</p></div>` : ""}
       ${refundable ? `<details class="box"><summary><b>Refund this order</b></summary><form id="refundForm" class="refund">
         <p class="meta">Cancels the order and makes a numbered credit note for your accounts. Return the money first.</p>
-        <fieldset class="seg"><legend>Money returned by</legend>${[...(app ? ["platform"] : []), "upi", "cash", "card", "store_credit"].map((m, i) => `<label><input type="radio" name="method" value="${m}" ${i === 0 ? "checked" : ""}><span>${m === "store_credit" ? "Credit" : m === "platform" ? "App refunds" : m.toUpperCase()}</span></label>`).join("")}</fieldset>
+        <fieldset class="seg"><legend>Money returned by</legend>${[...(app ? ["platform"] : payments.some((p) => p.method === "gateway") ? ["gateway"] : []), "upi", "cash", "card", "store_credit"].map((m, i) => `<label><input type="radio" name="method" value="${m}" ${i === 0 ? "checked" : ""}><span>${m === "store_credit" ? "Credit" : m === "gateway" ? "Gateway" : m === "platform" ? "App refunds" : m.toUpperCase()}</span></label>`).join("")}</fieldset>
         <label>Refund reference <span class="opt">(optional)</span><input name="ref" maxlength="40"></label>
         <button class="btn" type="submit">Refund ${esc(money(o.total))} &amp; make credit note</button></form></details>` : ""}
       <form class="box" id="noteForm"><label>Private note (only you see this)<textarea name="note" rows="2" maxlength="500">${esc(o.admin_note)}</textarea></label><button class="btn ghost small" type="submit">Save note</button></form>

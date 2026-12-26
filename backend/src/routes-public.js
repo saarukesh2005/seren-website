@@ -1,10 +1,12 @@
 // What the public website calls: menu, slots, coupons, placing an order, paying, tracking, feedback, tables.
 // Every handler gets c = { request, env, ctx, url, params }.
 import { HttpError, clientIp, json, readJson } from "./http.js";
+import { gatewayOn } from "./gateway.js";
 import { invoiceHtml } from "./invoice.js";
 import { newOrderText, notifyOwner, paidClaimText } from "./notify.js";
 import { couponAmount, usableCoupon, useCouponStmt } from "./offers.js";
 import { checkCart, priceOrder } from "./pricing.js";
+import { MENU_NAMES, PLAN } from "./plan.js";
 import { imageResponse, loadCatalog, orderable } from "./products.js";
 import { checkSlot, needsNotice, slotDays } from "./schedule.js";
 import { TABLE, publicSettings } from "./settings.js";
@@ -31,7 +33,7 @@ export function ipKey(ip) {
 }
 
 // Shop-wide caps per action (10 minutes), so many addresses together can't flood the shop either.
-const GLOBAL = { order: 300, coupon: 400, utr: 300, call: 200, feedback: 200 };
+const GLOBAL = { order: 300, coupon: 400, utr: 300, call: 200, feedback: 200, pay: 600 };
 
 // The shop-wide cap is checked first and only read, so once it is full a flood from new addresses
 // costs no database writes at all.
@@ -57,9 +59,9 @@ export async function menu({ env }) {
     visible[c.id] = { price: p.price, unit: p.unit, available: Boolean(p.available), ...(left.has(c.id) ? { left: left.get(c.id) } : {}) };
   }
   // dashboard edits to the website's products, and products added in the dashboard
-  const products = catalog.filter((c) => c.custom || c.edited)
+  const products = catalog.filter((c) => c.custom || c.edited || c.options.length)
     .map((c) => ({ id: c.id, name: c.name, category: c.category, description: c.description, photo: c.photo, veg: c.veg, hidden: c.hidden, custom: c.custom, nameTa: c.nameTa, descriptionTa: c.descriptionTa, options: c.options }));
-  return json({ settings: publicSettings(settings), prices: visible, products }, 200, { "Cache-Control": "public, max-age=30" });
+  return json({ settings: { ...publicSettings(settings), payOnline: gatewayOn(env) ? "gateway" : settings.upiId ? "upi" : "" }, prices: visible, products }, 200, { "Cache-Control": "public, max-age=30" });
 }
 
 export async function slots({ env, url }) {
@@ -87,11 +89,16 @@ export async function placeOrder({ request, env, ctx }) {
   await limit(env, request, "order", 20, 600); // guests on the shop Wi-Fi share one address
   const body = await readJson(request);
   const settings = await store.getSettings(env.DB);
-  if (!settings.acceptingOrders || !settings.upiId) throw new HttpError(503, "Online orders are paused right now. Please message us instead.");
+  // from the phone menu inside the shop: today's items, made now, paid online or at the counter
+  const inShop = body.shop === true;
+  const atCounter = inShop && body.payAt === "counter";
+  const online = Boolean(settings.upiId) || (inShop && gatewayOn(env));
+  if (inShop && settings.acceptingOrders && !atCounter && !online) throw new HttpError(409, "Online payment isn't switched on. Please pay at the counter.");
+  if (!settings.acceptingOrders || (!atCounter && !online)) throw new HttpError(503, "Online orders are paused right now. Please message us instead.");
 
   const cart = checkCart(body.items);
   if (cart.error) throw new HttpError(400, cart.error);
-  const customer = checkCustomer(body, settings);
+  const customer = checkCustomer(body, settings, { inShop });
   if (customer.error) throw new HttpError(400, customer.error);
   const c = customer.value;
   // fake-order floods: a few unpaid orders per phone number, and a high shop-wide brake
@@ -114,13 +121,20 @@ export async function placeOrder({ request, env, ctx }) {
 
   const [prices, catalog] = await Promise.all([store.getPrices(env.DB), loadCatalog(env.DB)]);
   const roundSettings = payLater ? { ...settings, charges: { ...settings.charges, roundOff: false } } : settings; // a tab's charges go on its one bill
-  const priced = priceOrder(cart.value, orderable(catalog), prices, roundSettings, c.mode, { ...(coupon ? { coupon: (t) => couponAmount(coupon, t) } : {}), ...(payLater ? { service: false } : {}) });
+  const priced = priceOrder(cart.value, orderable(inShop ? catalog.map((i) => (MENU_NAMES[i.id] && !i.edited ? { ...i, name: MENU_NAMES[i.id] } : i)) : catalog), prices, roundSettings, c.mode, { ...(coupon ? { coupon: (t) => couponAmount(coupon, t) } : {}), ...(payLater ? { service: false } : {}) });
   if (priced.error === "minOrder") throw new HttpError(400, `Delivery orders start at ${rupees(priced.minOrder)}`);
   if (priced.error) throw new HttpError(409, priced.error);
   if (coupon && !priced.value.couponDiscount) throw new HttpError(400, `This code works on orders of ${rupees(coupon.min_order)} or more`);
   // dine-in is for right now (during opening hours, nothing made-to-order); pickup and delivery need a chosen slot
-  const notice = needsNotice(priced.value.lines, settings);
-  const slot = c.mode === "dinein" ? dineInSlot(settings, notice) : checkSlot(body.date, body.time, settings, notice);
+  if (inShop) {
+    const day = (istParts().weekday + 6) % 7; // Monday first, like the plan; products added in the dashboard (x-…) have no days
+    const off = priced.value.lines.find((l) => !/^x-/.test(l.id) && (!PLAN[l.id] || PLAN[l.id][day] !== "1"));
+    if (off) throw new HttpError(409, `${off.name} isn't on today's menu. Please remove it from your order.`);
+  }
+  const notice = !inShop && needsNotice(priced.value.lines, settings);
+  // ordered from home on the website: a takeaway can wait for a time later today
+  const later = inShop && c.mode === "pickup" && body.collect;
+  const slot = later ? checkSlot(istParts().date, body.collect, settings, false) : inShop || c.mode === "dinein" ? dineInSlot(settings, notice) : checkSlot(body.date, body.time, settings, notice);
   if (slot.error) throw new HttpError(400, slot.error);
 
   const tab = payLater ? await tabForOrder(env.DB, c.table, body.pin, store) : null;
@@ -141,9 +155,12 @@ export async function placeOrder({ request, env, ctx }) {
     total: priced.value.total,
     taxSnapshot: snapshot(settings, priced.value),
     optIn: body.optIn === true && Boolean(c.phone),
-    channel: payLater ? "table" : body.channel === "whatsapp" ? "whatsapp" : "web",
+    channel: inShop ? "menu" : payLater ? "table" : body.channel === "whatsapp" ? "whatsapp" : "web",
     tabId: tab ? tab.id : null,
-    expiresAt: payLater ? null : new Date(Date.now() + settings.paymentMinutes * 60000).toISOString(),
+    payAt: atCounter ? "counter" : "",
+    dayNumber: inShop,
+    collectTime: later ? slot.value.time : "",
+    expiresAt: payLater ? null : atCounter ? counterExpiry(settings, later ? slot.value : null) : new Date(Date.now() + settings.paymentMinutes * 60000).toISOString(),
   };
   const extra = [...reserveStmts(env.DB, code, priced.value.lines, slot.value.date, prices), ...(coupon ? [useCouponStmt(env.DB, coupon.code)] : [])];
   const saved = await store.createOrder(env.DB, order, extra);
@@ -153,9 +170,13 @@ export async function placeOrder({ request, env, ctx }) {
   ctx.waitUntil(notifyOwner(env, newOrderText(order, adminLink(request, code))));
   return json({
     code, token, total: order.total, discount: order.discount, onTab: payLater, expiresAt: order.expiresAt,
-    ...(payLater ? {} : { upi: upiLink(settings, order.total, code), upiId: settings.upiId, upiName: settings.upiName }),
+    ...(payLater || !settings.upiId ? {} : { upi: upiLink(settings, order.total, code), upiId: settings.upiId, upiName: settings.upiName }),
   }, 201);
 }
+
+// A guest who pays at the counter may have to queue: give them at least an hour before the order lapses.
+// One collected later today is kept until an hour after the chosen time.
+export const counterExpiry = (settings, collect = null) => new Date(Math.max(Date.now() + Math.max(settings.paymentMinutes, 60) * 60000, collect ? Date.parse(`${collect.date}T${collect.time}:00+05:30`) + 3600000 : 0)).toISOString();
 
 function dineInSlot(settings, notice) {
   if (notice) return { error: "Entremets are made to order, so they can't be ordered at the table. Ask us, or pre-order for pickup." };
@@ -183,7 +204,7 @@ export function snapshot(settings, priced) {
 
 const adminLink = (request, code) => `${new URL(request.url).origin}/admin/#${code}`;
 
-async function ownOrder(env, code, token) {
+export async function ownOrder(env, code, token) {
   if (!ORDER_CODE.test(code) || !TOKEN.test(String(token || ""))) throw new HttpError(404, "Order not found");
   const order = await store.getOrderForToken(env.DB, code, token);
   if (!order) throw new HttpError(404, "Order not found");
@@ -203,11 +224,15 @@ export async function viewOrder({ env, params, url }) {
     order: {
       code: order.code,
       status: order.status,
-      statusLabel: STATUS[order.status],
+      statusLabel: order.status === "awaiting_payment" && order.pay_at === "counter" ? "Pay at the counter" : STATUS[order.status],
+      number: order.day_no,
+      payAt: order.pay_at,
+      inShop: order.channel === "menu",
       mode: order.mode,
       table: order.table_no,
       date: order.slot_date,
       time: order.slot_time,
+      collect: order.collect_time,
       name: order.customer_name,
       lines: order.lines.map((l) => ({ name: l.name, qty: l.qty, unit: l.unit, amount: l.listAmount ?? l.gross })),
       subtotal: order.subtotal,
@@ -227,7 +252,8 @@ export async function viewOrder({ env, params, url }) {
       expiresAt: order.expires_at,
       events: events.map((e) => ({ status: e.status, label: STATUS[e.status], at: e.at })),
     },
-    pay: waiting && settings.upiId ? { upi: upiLink(settings, order.total, order.code), upiId: settings.upiId, upiName: settings.upiName } : null,
+    gateway: waiting && gatewayOn(env),
+    pay: waiting && settings.upiId && !(gatewayOn(env) && order.channel === "menu") ? { upi: upiLink(settings, order.total, order.code), upiId: settings.upiId, upiName: settings.upiName } : null,
     feedback: fb || null,
     canReview: Boolean(order.invoice_no) && order.status !== "cancelled",
     googleReviewUrl: settings.googleReviewUrl,

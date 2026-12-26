@@ -1,5 +1,5 @@
 // Full online-order journey on a phone-sized screen: box -> checkout -> UPI pay -> owner confirms -> bill.
-// Needs: site built with SEREN_API=http://127.0.0.1:8790, preview on :4321, backend `npm run dev` in backend/.
+// Needs: site built with SEREN_CHECKOUT=full SEREN_API=http://127.0.0.1:8790, preview on :4321, backend `npm run dev` in backend/.
 // Usage: node tools/ordertest.cjs <outDir>
 const fs = require("fs");
 const path = require("path");

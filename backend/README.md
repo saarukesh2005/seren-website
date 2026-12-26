@@ -115,16 +115,36 @@ node test/admin-ui2.cjs /tmp             # the newer dashboard screens and the k
 node test/final.mjs                      # options, charges, manager OK, split, cake advances, app orders, table PINs, security
 node test/money.mjs                      # cash drawer, expenses, GST pack, day closing
 node test/inventory.mjs                  # raw-material stock, recipes, purchases
+node test/phone.mjs                      # orders from the phone menu and the website, with a pretend payment gateway
 ```
 
 Website against the local backend:
 
 ```bash
-SEREN_API=http://127.0.0.1:8790 python3 -I tools/build.py
+SEREN_CHECKOUT=full SEREN_API=http://127.0.0.1:8790 python3 -I tools/build.py
 node tools/ordertest.cjs /tmp
 ```
 
 Build again **without** `SEREN_API` before pushing.
+
+## Orders from the phone menu and the website
+
+Guests add today's items on `menu.html` or to the box on `index.html` (it is one box for both), choose dine in or takeaway,
+give their name and mobile number (email, birthday and offers are optional), then pay online or at the counter.
+Every order gets a number for the day (1, 2, 3 …) and a code (`SRN-…`) that never repeats.
+
+To switch it on:
+
+1. Prices and items: `npm run prices:remote` once after the first deploy. Later price changes are made in the dashboard.
+2. Dashboard → Settings: turn on "Taking online orders", then dine in and pickup (takeaway), the opening hours and, if you like, the list of tables.
+3. Online payment, either
+   - **Razorpay** (UPI, cards, netbanking, wallets; confirmed by itself): `npx wrangler secret put RAZORPAY_KEY_ID`, then `RAZORPAY_KEY_SECRET`
+     and `RAZORPAY_WEBHOOK_SECRET`. In Razorpay add the webhook `https://<your-worker>.workers.dev/api/hooks/razorpay`
+     with the events `payment.captured` and `order.paid`. Try it with the `rzp_test_…` keys first; or
+   - **your UPI ID** in Settings: free, but the guest types the payment reference and staff check each payment.
+4. Put the worker's address in `api` in `src/menu.js`, build and push. While `api` is empty the menu and the website show no order buttons.
+
+An order goes to the kitchen only when it is paid. Unpaid online orders lapse after the payment time; orders to be paid at the counter after an hour.
 
 ## Notes
 

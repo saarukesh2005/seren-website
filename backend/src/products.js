@@ -16,8 +16,8 @@ export async function loadCatalog(db) {
   const base = CATALOG.map((c) => {
     const e = edits.get(c.id);
     return e
-      ? { ...c, name: e.name, description: e.description, photo: e.img, veg: e.veg === null ? c.veg : Boolean(e.veg), hidden: Boolean(e.hidden), custom: false, edited: true, nameTa: e.name_ta, descriptionTa: e.description_ta, options: readOptions(e.options), tax: readTax(e.tax) }
-      : { ...c, description: "", photo: null, hidden: false, custom: false, edited: false, nameTa: "", descriptionTa: "", options: [], tax: null };
+      ? { ...c, name: e.name, description: e.description, photo: e.img, veg: e.veg === null ? c.veg : Boolean(e.veg), hidden: Boolean(e.hidden), custom: false, edited: true, nameTa: e.name_ta, descriptionTa: e.description_ta, options: e.options ? readOptions(e.options) : c.options || [], tax: readTax(e.tax) }
+      : { ...c, description: "", photo: null, hidden: false, custom: false, edited: false, nameTa: "", descriptionTa: "", options: c.options || [], tax: null };
   });
   const extra = results.filter((r) => r.custom).map((r) => ({
     id: r.id, name: r.name, category: r.category, img: null, photo: r.img, veg: r.veg === null ? null : Boolean(r.veg),

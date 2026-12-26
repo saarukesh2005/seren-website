@@ -10,6 +10,7 @@
   const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
   // name, price in rupees (GST included), days; then, when they apply:
+  // choose = a choice the guest must make when ordering (its name, then the choices),
   // id = the same product's card further down the page, note = size, pic = its picture (src/img/t-<pic>.webp) when it has no card, veg = true / false (only where it is confirmed)
   const GROUPS = [
     { group: "Showpiece desserts", items: [
@@ -81,7 +82,7 @@
       { name: "Peach Iced Tea", price: 200, days: "Mon Tue Wed Thu", pic: "peach-tea" },
       { name: "Lychee Lemonade", price: 270, days: "Tue Wed Thu", pic: "lychee-lemonade" },
       { name: "Mango Passion Cooler", price: 390, days: "Fri Sat Sun Mon", pic: "mango-passion" },
-      { name: "Soft Drink", note: "Coke, Diet Coke or Sprite Zero", price: 110, days: "daily", pic: "soft-drink" },
+      { name: "Soft Drink", note: "Coke, Diet Coke or Sprite Zero", choose: ["Drink", "Coke", "Diet Coke", "Sprite Zero"], price: 110, days: "daily", pic: "soft-drink" },
     ] },
   ];
 
@@ -145,7 +146,7 @@
     if (bad !== undefined) throw new Error(`${item.name}: "${bad}" is not a day (use ${DAYS.join(" ")})`);
     return DAYS.map((d) => list.includes(d));
   };
-  const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, on: daysOf(it) })) }));
+  const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, oid: it.id || `day-${it.pic}`, on: daysOf(it) })) }));
   const all = plan.flatMap((g) => g.items.map((it) => ({ ...it, group: g.group })));
   const byId = new Map(all.filter((it) => it.id).map((it) => [it.id, it]));
 
@@ -173,5 +174,22 @@
   const priceOf = (id) => (byId.has(id) ? byId.get(id).price : Object.hasOwn(PRICES, id) ? PRICES[id] : null);
   const kitchenPrice = (name) => (Object.hasOwn(KITCHEN_PRICES, name) ? KITCHEN_PRICES[name] : null);
 
-  root.SEREN_DAILY = { DAYS, DAY_NAMES, THEMES, PRICES, KITCHEN_PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, kitchenPrice };
+  /* What the order system must know besides the product cards (src/catalog.js): the items that have no card, every
+     price and the days. backend/tools/export-catalog.mjs reads it, so the phone menu, the counter and the server agree. */
+  const SECTIONS = { "Trifles & warm desserts": "trifles", "Savoury": "savoury", "Pizza": "pizza", "Chocolates": "chocolates", "Hot chocolate": "hot", "Cold drinks": "cold" };
+  const slug = (v) => v.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function orderData() {
+    const extra = all.filter((it) => !it.id).map((it) => ({ id: it.oid, name: it.name, category: SECTIONS[it.group], img: it.pic || null, veg: it.veg === undefined ? null : it.veg,
+      ...(it.choose ? { options: [{ id: slug(it.choose[0]), name: it.choose[0], pick: "one", required: true, choices: it.choose.slice(1).map((n) => ({ id: slug(n), name: n, price: 0 })) }] } : {}) }));
+    const kitchen = Object.keys(KITCHEN_PRICES).filter((n) => !/^Mushroom Arancini/.test(n)) // already in the daily plan
+      .map((n) => ({ id: `kit-${slug(n).slice(0, 40).replace(/-$/, "")}`, name: n, category: "kitchen", img: null, veg: null }));
+    const prices = { ...PRICES };
+    all.forEach((it) => { prices[it.oid] = it.price; });
+    kitchen.forEach((k) => { prices[k.id] = KITCHEN_PRICES[k.name]; });
+    const units = Object.fromEntries(all.filter((it) => it.note && !it.choose).map((it) => [it.oid, it.note]));
+    return { items: [...extra, ...kitchen], prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
+      categories: { trifles: "Trifles", savoury: "Savoury", pizza: "Pizza", hot: "Hot chocolate", cold: "Cold drinks", kitchen: "Kitchen" } };
+  }
+
+  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, KITCHEN_PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, kitchenPrice };
 })(typeof window !== "undefined" ? window : globalThis);

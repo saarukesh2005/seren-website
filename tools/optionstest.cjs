@@ -1,5 +1,5 @@
 // Item choices (size, add-ons), packing / service / round-off at checkout, and the dine-in table PIN.
-// Needs: site built with SEREN_API=http://127.0.0.1:8790, preview on :4321, backend `npm run dev` in backend/.
+// Needs: site built with SEREN_CHECKOUT=full SEREN_API=http://127.0.0.1:8790, preview on :4321, backend `npm run dev` in backend/.
 // Clear rate limits first (from backend/): npx wrangler d1 execute seren-orders --local --command "DELETE FROM rate_hits"
 // Leaves the shop's settings and the Tiramisu's choices as they were found (no choices, no charges).
 // Usage: node tools/optionstest.cjs <outDir>

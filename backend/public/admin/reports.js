@@ -48,7 +48,7 @@ SA.reports = (function () {
 
   const dayShort = (ymd) => new Date(`${ymd}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
   const hourLabel = (h) => `${((h + 11) % 12) + 1}${h < 12 ? "am" : "pm"}`;
-  const NAMES = { upi: "UPI", cash: "Cash", card: "Card", platform: "Delivery apps", store_credit: "Store credit", pickup: "Pickup", delivery: "Delivery", dinein: "Dine-in", counter: "Counter", web: "Website", whatsapp: "WhatsApp", table: "Table QR", tab: "Table bills" };
+  const NAMES = { upi: "UPI", cash: "Cash", card: "Card", platform: "Delivery apps", gateway: "Online (gateway)", menu: "Phone menu", store_credit: "Store credit", pickup: "Pickup", delivery: "Delivery", dinein: "Dine-in", counter: "Counter", web: "Website", whatsapp: "WhatsApp", table: "Table QR", tab: "Table bills" };
 
   function split(title, rows, total) {
     return `<section class="box"><h3>${esc(title)}</h3>${rows.length ? `<ul class="split">${rows.map((r) => `<li><span>${esc(NAMES[r.k] || r.k)}</span>

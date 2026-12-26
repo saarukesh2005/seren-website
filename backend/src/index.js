@@ -10,6 +10,7 @@ import * as people from "./routes-admin-people.js";
 import * as money from "./routes-admin-money.js";
 import * as reports from "./routes-admin-reports.js";
 import * as tablesApi from "./routes-admin-tables.js";
+import * as payApi from "./routes-pay.js";
 import * as pub from "./routes-public.js";
 import { ipKey } from "./routes-public.js";
 import { expireUnpaid } from "./store.js";
@@ -26,6 +27,11 @@ const PUBLIC = [
   ["POST", "/api/orders", pub.placeOrder],
   ["GET", `/api/orders/${CODE}`, pub.viewOrder],
   ["POST", `/api/orders/${CODE}/payment`, pub.submitPayment],
+  ["POST", `/api/orders/${CODE}/pay`, payApi.startPayment],
+  ["POST", `/api/orders/${CODE}/paid`, payApi.finishPayment],
+  ["POST", `/api/orders/${CODE}/pay-at`, payApi.changePayAt],
+  ["POST", `/api/orders/${CODE}/cancel`, payApi.cancelOwn],
+  ["POST", "/api/hooks/razorpay", payApi.gatewayHook],
   ["POST", `/api/orders/${CODE}/feedback`, pub.feedback],
   ["GET", `/api/tables/${TABLE}`, pub.tableView],
   ["POST", `/api/tables/${TABLE}/call`, pub.tableCall],

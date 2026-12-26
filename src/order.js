@@ -12,7 +12,11 @@
     ["ready", "Ready"],
     ["completed", "Done"],
   ];
+  // ordered on the phone menu inside the shop: fewer steps, and the number we call out
+  const SHOP_STEPS = [["awaiting_payment", "Ordered"], ["paid", "Paid"], ["preparing", "Being made"], ["ready", "Ready"]];
   let timer;
+  let lastStatus = "";
+  let busy = false; // the payment window is open: don't redraw underneath it
 
   function parseHash() {
     let hash;
@@ -49,8 +53,96 @@
     try { const u = new URL(String(url)); return u.protocol === "https:" ? u.href : ""; } catch (e) { return ""; }
   }
 
+  function renderShop(data, ref) {
+    const o = data.order;
+    const dine = o.mode === "dinein";
+    const unpaid = o.status === "awaiting_payment";
+    const over = ["cancelled", "expired", "completed"].includes(o.status);
+    const online = data.gateway ? "gateway" : data.pay ? "upi" : "";
+    const at = o.status === "payment_submitted" ? 0 : o.status === "completed" ? 9 : SHOP_STEPS.findIndex(([s]) => s === o.status);
+    const [title, text] = {
+      awaiting_payment: o.payAt === "counter" ? ["Pay at the counter", "Show this number at the counter. We start as soon as it is paid."] : ["Almost there", "We start making your order as soon as it is paid."],
+      payment_submitted: ["Checking your payment", "We have your payment reference and are checking it now."],
+      paid: ["Thank you, it's paid", dine ? "Your order is with the kitchen. We'll bring it to you." : o.collect ? "We'll have it ready for the time you chose. Show this number when you come." : "Your order is with the kitchen. We'll call your number."],
+      preparing: ["Being made", dine ? "We'll bring it to you." : "We'll call your number when it is ready."],
+      ready: ["Ready!", dine ? "It's on its way to you." : "Please collect it at the counter."],
+      completed: ["Enjoy!", "Thank you for coming to SEREN."],
+      cancelled: ["Order cancelled", o.creditNote ? "Your money has been refunded." : "Nothing was charged. If you did pay, please show this at the counter."],
+      expired: ["This order has lapsed", "It wasn't paid in time. Please order again from the menu."],
+    }[o.status] || [o.statusLabel, ""];
+    card.innerHTML = `
+      <div class="os-no ${o.status === "ready" ? "ready" : ""}"><span>Order number</span><b>${esc(Number(o.number) || 0)}</b>
+        <em><i>${esc(dine ? "Dine in" : "Takeaway")}</i>${dine && o.table ? ` · <i>${esc(`Table ${o.table}`)}</i>` : ""}${o.collect ? ` · <i>${esc(window.serenTimeLabel ? window.serenTimeLabel(o.collect) : o.collect)}</i>` : ""}</em></div>
+      <h1 class="display">${esc(title)}</h1>
+      <p class="op-msg">${esc(text)}</p>
+      ${over ? "" : `<ol class="steps four">${SHOP_STEPS.map(([, l], i) => `<li class="${i < at ? "was" : i === at ? "now" : ""}"><i></i>${esc(l)}</li>`).join("")}</ol>`}
+      ${unpaid && o.payAt === "counter" ? `<p class="os-due"><span>To pay</span><b>${esc(money(o.total))}</b></p>` : ""}
+      ${unpaid && o.payAt !== "counter" && online === "gateway" ? `<button type="button" class="pill fill os-pay" data-pay>${esc(`Pay ${money(o.total)}`)}</button><p class="op-msg os-how">UPI, card or netbanking</p>` : ""}
+      <div class="op-pay"></div>
+      <p class="err" role="alert"></p>
+      ${unpaid ? `<div class="os-alt">${o.payAt === "counter" ? (online ? `<button type="button" class="pill" data-at="online">Pay online instead</button>` : "") : `<button type="button" class="pill" data-at="counter">Pay at the counter instead</button>`}</div>` : ""}
+      ${!over && !unpaid ? `<a class="pill os-play" href="games.html">Play a game while you wait</a>` : ""}
+      <ul class="op-lines">${o.lines.map((l) => `<li><span>${esc(`${Number(l.qty) | 0} × ${l.name}`)}</span><b>${esc(money(l.amount))}</b></li>`).join("")}
+        ${(o.charges || []).map((c) => `<li><span>${esc(c.name)}</span><b>${esc(Number(c.amount) < 0 ? `−${money(-Number(c.amount))}` : money(Number(c.amount) || 0))}</b></li>`).join("")}
+        <li class="tot"><span>Total</span><b>${esc(money(o.total))}</b></li></ul>
+      ${data.canReview && o.status === "completed" ? reviewBlock(data) : ""}
+      ${o.paid ? `<a class="pill" href="${esc(P.invoiceUrl(o.code, ref.token))}" target="_blank" rel="noopener">See your bill</a>` : ""}
+      ${over ? `<a class="pill fill" href="${fromSite ? "./#today" : "menu.html"}">Back to the menu</a>` : ""}
+      ${unpaid ? `<button type="button" class="linkish os-cancel">Cancel this order</button>` : ""}
+      ${help(data.contact, o.code)}`;
+    wireReview(ref, data);
+    const err = card.querySelector(":scope > .err");
+    const post = async (what, body) => {
+      err.textContent = "";
+      try { await P.api(`/api/orders/${encodeURIComponent(ref.code)}/${what}`, { method: "POST", body: { t: ref.token, ...body } }); await load(ref); }
+      catch (ex) { err.textContent = ex.message; }
+    };
+    const alt = card.querySelector("[data-at]");
+    if (alt) alt.addEventListener("click", async () => { alt.disabled = true; const to = alt.dataset.at; await post("pay-at", { payAt: to }); alt.disabled = false; if (to === "online") pay(); });
+    const cancel = card.querySelector(".os-cancel");
+    if (cancel) cancel.addEventListener("click", () => { // two taps, so a slip doesn't cancel
+      if (cancel.dataset.sure) { post("cancel", {}); return; }
+      cancel.dataset.sure = "1"; cancel.textContent = "Tap again to cancel the order";
+      setTimeout(() => { if (cancel.isConnected) { delete cancel.dataset.sure; cancel.textContent = "Cancel this order"; } }, 4000);
+    });
+    const payBtn = card.querySelector("[data-pay]");
+    async function pay() {
+      const btn = card.querySelector("[data-pay]");
+      if (!btn || busy) return;
+      const out = card.querySelector(":scope > .err");
+      busy = true; btn.disabled = true; out.textContent = "";
+      try {
+        const how = await P.gatewayPay(o, ref.token);
+        busy = false;
+        if (how === "paid") { await load(ref); return; }
+      } catch (ex) { busy = false; out.textContent = ex.message; }
+      btn.disabled = false;
+      timer = setTimeout(() => load(ref), 4000); // paid in the UPI app but closed this window: the gateway tells the server
+    }
+    if (payBtn) payBtn.addEventListener("click", pay);
+    if (unpaid && o.payAt !== "counter" && online === "upi") P.payPanel(card.querySelector(".op-pay"), { ...data.pay, code: o.code, token: ref.token, total: o.total, expiresAt: o.expiresAt }, () => load(ref));
+    if (o.status === "ready" && lastStatus && lastStatus !== "ready" && navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    lastStatus = o.status;
+    clearTimeout(timer);
+    // don't redraw while someone is typing a UPI reference
+    if (!["completed", "cancelled"].includes(o.status) && !(unpaid && online === "upi" && o.payAt !== "counter")) timer = setTimeout(() => load(ref, true), unpaid || o.status === "paid" ? 8000 : 12000);
+    const url = new URL(location.href);
+    if (url.searchParams.has("pay")) { // came straight from "Pay online"
+      url.searchParams.delete("pay");
+      history.replaceState(null, "", url);
+      if (payBtn) pay();
+    }
+  }
+
+  // ordered from the website's box: the links on this page lead back there, not to the shop's phone menu
+  let fromSite = false;
+  try { fromSite = sessionStorage.getItem("seren-from") === "site"; } catch (e) { /* back to the menu then */ }
+
   function render(data, ref) {
     const o = data.order;
+    document.body.classList.toggle("in-shop", Boolean(o.inShop));
+    document.querySelectorAll(".op-top a").forEach((a) => { a.href = o.inShop && !fromSite ? "menu.html" : "./"; if (o.inShop && a.classList.contains("pill")) a.textContent = window.serenT ? window.serenT("Menu") : "Menu"; });
+    if (o.inShop) { renderShop(data, ref); return; }
     const stopped = o.status === "cancelled" || o.status === "expired";
     // whatever the server added on top of the items and delivery (packing, service charge, rounding to the rupee)
     const charges = Number(o.subtotal) > 0 ? o.total - (o.subtotal - (Number(o.discount) || 0)) - (Number(o.deliveryFee) || 0) : 0;
@@ -124,10 +216,21 @@
     });
   }
 
-  async function load(ref) {
+  let shown = "";
+  // quiet = a check in the background: a lost connection keeps what is on screen, and nothing is redrawn unless it changed
+  async function load(ref, quiet) {
+    clearTimeout(timer);
+    if (busy) return;
+    if (quiet && document.hidden) { timer = setTimeout(() => load(ref, true), 8000); return; }
     try {
-      render(await P.api(`/api/orders/${encodeURIComponent(ref.code)}?t=${encodeURIComponent(ref.token)}`), ref);
+      const data = await P.api(`/api/orders/${encodeURIComponent(ref.code)}?t=${encodeURIComponent(ref.token)}`);
+      if (busy) return;
+      const now = JSON.stringify([ref.code, data]);
+      if (quiet && now === shown) { timer = setTimeout(() => load(ref, true), 8000); return; }
+      shown = now;
+      render(data, ref);
     } catch (e) {
+      if (quiet) { timer = setTimeout(() => load(ref, true), 8000); return; }
       card.innerHTML = `<h1 class="display">Hmm.</h1><p class="op-msg">${esc(e.message)}</p><button class="pill fill" type="button">Try again</button>`;
       card.querySelector("button").addEventListener("click", () => load(ref));
     }
@@ -156,6 +259,7 @@
     mine(ref);
     if (!ref) listCard();
   });
+  document.addEventListener("visibilitychange", () => { const ref = parseHash(); if (!document.hidden && ref && document.body.classList.contains("in-shop")) load(ref, true); });
   window.addEventListener("hashchange", start);
   start();
 })();
