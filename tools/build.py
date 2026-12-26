@@ -7,6 +7,8 @@ def read(p):
     with open(os.path.join(SRC, p), encoding="utf-8") as f:
         return f.read()
 
+GAMES = ["melt", "chess-engine", "chess", "pairs", "match", "roll", "pour", "rush", "recipe", "guess", "bounce", "slice", "merge"]  # the order on the games page
+
 PAGES = {
     # page: (template, stylesheets, scripts)
     "index.html": ("index.html", ["styles.css", "today.css", "effects.css", "checkout.css", "brand.css", "i18n.css", "phone.css"],
@@ -14,6 +16,9 @@ PAGES = {
     # the phone menu, for the shop's QR codes and NFC tags (address: …/menu)
     "menu.html": ("menu.html", ["styles.css", "today.css", "brand.css", "i18n.css", "menu-page.css"],
                   ["menu.js", "i18n-ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "today.js", "menu-page.js"]),
+    # the games: a page of its own, so that the website and the menu load nothing of it
+    "games.html": ("games/page.html", ["styles.css", "brand.css", "i18n.css", "games/games.css"],
+                   ["menu.js", "i18n-ta.js", "games/ta.js", "i18n.js", "catalog.js", "daily.js", "palettes.js", "games/kit.js"] + [f"games/{g}.js" for g in GAMES] + ["games/open.js"]),
     "order.html": ("order.html", ["styles.css", "effects.css", "checkout.css", "order.css", "brand.css", "i18n.css"],
                    ["menu.js", "i18n-ta.js", "i18n.js", "palettes.js", "vendor-qrcode.js", "pay.js", "order.js"]),
 }
@@ -108,6 +113,8 @@ def main():
         f.write(standalone(bundle("order.html"), ' class="order-page"'))
     with open(os.path.join(SITE, "menu.html"), "w", encoding="utf-8") as f:
         f.write(standalone(bundle("menu.html"), ' class="menu-page"'))
+    with open(os.path.join(SITE, "games.html"), "w", encoding="utf-8") as f:
+        f.write(standalone(bundle("games.html"), ' class="games-page"'))
     print("built", len(page) // 1024, "KB page")
 
 if __name__ == "__main__":

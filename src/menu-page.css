@@ -3,8 +3,10 @@
 .mp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--plum);padding:calc(12px + env(safe-area-inset-top,0px)) var(--gutter-r) 12px var(--gutter-l)}
 .mp-top .logo{font-size:26px;color:var(--plum)}
 .mp-top .lang-btn{margin:0}
-.mp-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cream);padding:4px var(--gutter-r) 10px var(--gutter-l)}
-.mp-tabs button{min-height:46px;border:0;border-radius:999px;background:var(--white);color:var(--plum);font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.mp-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--cream);padding:4px var(--gutter-r) 10px var(--gutter-l)}
+.mp-tabs [role=tablist]{display:contents}
+.mp-tabs a{display:grid;place-items:center;text-decoration:none}
+.mp-tabs :is(button,a){min-height:46px;border:0;border-radius:999px;background:var(--white);color:var(--plum);font-weight:600;cursor:pointer;transition:background .25s,color .25s}
 .mp-tabs button[aria-selected="true"]{background:var(--plum);color:var(--white)}
 .menu-page main{max-width:760px;margin:0 auto}
 .menu-page .today{padding:22px var(--gutter-r) 10px var(--gutter-l)}
@@ -38,3 +40,4 @@ html[lang="ta"] .mp-hero h1,html[lang="ta"] .menu-page h2{font-size:clamp(27px,7
 .mp-hero img,.menu-page .td-pic{border-radius:18px}
 .mp-top .pill{padding:8px 14px;font-size:14px;color:var(--plum);border-width:1px}
 .mp-top .lang-btn{margin-left:auto}
+html[lang="ta"] .mp-tabs :is(button,a){font-size:13.5px;padding:0 4px}

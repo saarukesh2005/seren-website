@@ -1,0 +1,53 @@
+<title>SEREN games</title>
+<meta name="description" content="Play while your dessert is being made at SEREN.">
+<meta name="theme-color" content="#EFEDE7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Serif+Display:wght@400;500&family=Noto+Serif:ital,wght@0,500;0,600;1,400&display=swap">
+<!--STYLES-->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!--SPRITE--></svg>
+<!-- The games. The list is filled from src/games/*.js; each game plays in the one frame below (src/games/kit.js). -->
+<header class="op-top gm-top">
+  <a class="logo" href="./" aria-label="SEREN website"><!--MARK--><!--WORDMARK--></a>
+  <a class="pill light" id="gmBack" href="menu.html">Menu</a>
+</header>
+<main>
+  <section class="gl" id="games" aria-labelledby="gamesTitle">
+    <span class="eyebrow">While you wait</span>
+    <h1 class="display" id="gamesTitle">Games</h1>
+    <p>Your dessert is being made by hand. Pick a game and it will be here before you know it.</p>
+    <ul id="gameList"></ul>
+  </section>
+  <section class="gm" id="play" data-state="ready" aria-labelledby="gmName" hidden>
+    <div class="gm-stage" id="gmStage"></div>
+    <div class="gm-hud">
+      <p class="gm-count" id="gmCount"><b>0</b><span></span></p>
+      <p class="gm-lives" id="gmLives" role="img"></p>
+      <p class="gm-time" id="gmTime"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25"/><circle cx="30" cy="30" r="25" pathLength="100"/></svg><b></b></p>
+    </div>
+    <p class="gm-say" id="gmSay" aria-hidden="true"></p>
+    <p class="gm-tell" id="gmTell" aria-hidden="true"></p>
+    <div class="gm-card" id="gmStart">
+      <span class="eyebrow" id="gmBest"></span>
+      <h2 class="display" id="gmName"></h2>
+      <p id="gmHow"></p>
+      <div class="gm-extra" id="gmExtra"></div>
+      <div class="gm-do" id="gmPlay"></div>
+    </div>
+    <div class="gm-card gm-end" id="gmEnd" hidden>
+      <span class="eyebrow" id="gmRank"></span>
+      <h2 class="display" id="gmScore" tabindex="-1"></h2>
+      <p id="gmNote"></p>
+      <div class="gm-today" id="gmToday"></div>
+      <div class="gm-do"><button class="pill fill" id="gmAgain" type="button">Play again</button><button class="pill" id="gmShare" type="button">Share my score</button></div>
+      <a class="gm-all" href="#">All games</a>
+    </div>
+    <div class="gm-pic" id="gmPic" role="dialog" aria-modal="true" aria-label="Your picture" hidden>
+      <img id="gmPhoto" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Your score as a picture">
+      <p>Press and hold the picture to save it.</p>
+      <div class="gm-do"><button class="pill fill" id="gmSend" type="button">Share</button><a class="pill" id="gmSave" download="seren-game.jpg">Save</a><button class="pill" id="gmClose" type="button">Close</button></div>
+    </div>
+  </section>
+</main>
+<!--SCRIPTS-->

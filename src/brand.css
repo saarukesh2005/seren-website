@@ -264,3 +264,10 @@ footer .base{border-top:1px solid color-mix(in srgb,var(--slate) 50%,transparent
   .pcard h3{font-size:18px}
   .pcard p{padding:0;font-size:13px;line-height:1.45;align-self:start}
 }
+
+/* ---------- games ---------- */
+.play{background:color-mix(in srgb,#90ADCB 30%,var(--cream));padding-block:clamp(72px,10vw,130px)}
+.play-row{display:flex;align-items:flex-end;justify-content:center;gap:clamp(0px,1.4vw,22px);margin:clamp(10px,3vw,34px) 0 26px}
+.play-row img{width:19%;max-width:190px;height:auto}
+.play-row img:nth-child(3){width:25%;max-width:240px}
+.play .pill{display:table;margin:0 auto}

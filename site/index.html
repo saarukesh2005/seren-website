@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xt+qdmCXUZ14IpqeD/20YYJgRyW/A6HjLIgwnHvvcxc=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GRhdqMMa3Q6q5i74mz/LFfD2acNqZz3QEa8iwPU8dIE=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -860,6 +860,13 @@ footer .base{border-top:1px solid color-mix(in srgb,var(--slate) 50%,transparent
   .pcard p{padding:0;font-size:13px;line-height:1.45;align-self:start}
 }
 
+/* ---------- games ---------- */
+.play{background:color-mix(in srgb,#90ADCB 30%,var(--cream));padding-block:clamp(72px,10vw,130px)}
+.play-row{display:flex;align-items:flex-end;justify-content:center;gap:clamp(0px,1.4vw,22px);margin:clamp(10px,3vw,34px) 0 26px}
+.play-row img{width:19%;max-width:190px;height:auto}
+.play-row img:nth-child(3){width:25%;max-width:240px}
+.play .pill{display:table;margin:0 auto}
+
 /* ---------- English / தமிழ் switch ---------- */
 .lang-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;
   color:inherit;border-radius:999px;padding:4px 12px 4px 4px;font:600 13px/1 var(--body);cursor:pointer;pointer-events:auto;white-space:nowrap;
@@ -933,6 +940,8 @@ footer .big.wordmark-ta{font-size:clamp(44px,8vw,110px);line-height:1.25}
   html[lang="ta"] .links{display:none}
   html[lang="ta"] .modes{flex-wrap:wrap}
 }
+@media (max-width:420px){html[lang="ta"] .op-top .logo{font-size:21px}html[lang="ta"] .op-top .pill{padding:8px 12px;font-size:12.5px;white-space:nowrap}}
+@media (min-width:1181px) and (max-width:1420px){html[lang="ta"] .nav .links{gap:11px;font-size:12px;white-space:nowrap}html[lang="ta"] .nav .lb-b{display:none}}
 
 /* Phones and tablets: every animation of the computer version, built only from movement, turning, size and fading, which the
    graphics chip plays without the page's script. src/phone.js adds "pm" to <html>, marks what arrives and measures distances.
@@ -1061,7 +1070,7 @@ html[lang="ta"].pm .ride .head p{font-size:14px;line-height:1.42}
     <a class="logo" href="#top" aria-label="SEREN home"><svg class="mark-s" viewBox="0 0 345 352" aria-hidden="true"><use href="#mark"/></svg><span><svg class="wl" viewBox="0 0 747 790" aria-hidden="true"><use href="#wl-s"/></svg></span><span><svg class="wl" viewBox="0 0 755 790" aria-hidden="true"><use href="#wl-e"/></svg></span><span><svg class="wl" viewBox="0 0 870 790" aria-hidden="true"><use href="#wl-r"/></svg></span><span><svg class="wl" viewBox="0 0 755 790" aria-hidden="true"><use href="#wl-e"/></svg></span><span><svg class="wl" viewBox="0 0 775 790" aria-hidden="true"><use href="#wl-n"/></svg></span></a>
     <div class="links">
       <a href="#today">Today</a><a href="#bomboloni">Bomboloni</a><a href="#cookies">Cookies</a><a href="#illusory-fruit">Illusory fruit</a>
-      <a href="#entremets">Entremets</a><a href="#gelato">Gelato</a><a href="#chocolates">Chocolates</a><a href="#kitchen">Kitchen</a>
+      <a href="#entremets">Entremets</a><a href="#gelato">Gelato</a><a href="#chocolates">Chocolates</a><a href="#kitchen">Kitchen</a><a href="games.html">Games</a>
     </div>
     <button class="box-btn" id="boxBtn" type="button" aria-haspopup="dialog">Your box <b id="boxCount">0</b></button>
   </div>
@@ -1242,6 +1251,18 @@ html[lang="ta"].pm .ride .head p{font-size:14px;line-height:1.42}
       <div class="slabs" id="slabs"></div>
       <div class="kmenu" id="kmenu"></div>
       <p class="kitchen-note">Not every dish is on every day. <a href="#today">See today's menu</a></p>
+    </div>
+  </section>
+
+  <!-- GAMES: twelve small games for the wait, on their own page (src/games) -->
+  <section class="slab play" id="games" aria-labelledby="playTitle">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="hand">While you wait</span><h2 class="display" id="playTitle">Games</h2></div>
+        <p>Twelve small games made from our desserts. Stack gelato up to a cookie moon, or play chess with pieces poured like candles.</p>
+      </div>
+      <a class="play-row" href="games.html" aria-label="Play the games"><img src="img/ch-wK.webp" alt="" width="340" height="480" loading="lazy"><img src="img/ch-bN.webp" alt="" width="340" height="480" loading="lazy"><img src="img/gelato-strawberry.webp" alt="" width="560" height="734" loading="lazy"><img src="img/ch-wN.webp" alt="" width="340" height="480" loading="lazy"><img src="img/ch-bQ.webp" alt="" width="340" height="480" loading="lazy"></a>
+      <a class="pill fill" href="games.html">Play a game</a>
     </div>
   </section>
 
@@ -1467,6 +1488,9 @@ window.SEREN_MENU = {
 (function () {
   "use strict";
   const words = {
+    /* games: the links to them. The games themselves are in src/games/ta.js */
+    "Games": "விளையாட்டுகள்", "While you wait": "காத்திருக்கும் நேரத்தில்", "Play a game": "விளையாடுங்கள்", "Play the games": "விளையாடுங்கள்",
+    "Twelve small games made from our desserts. Stack gelato up to a cookie moon, or play chess with pieces poured like candles.": "எங்கள் இனிப்புகளைக் கொண்டு பன்னிரண்டு சிறு விளையாட்டுகள். குக்கீ நிலா வரை ஜெலாட்டோவை அடுக்குங்கள், அல்லது மெழுகுபோல் வார்த்த காய்களுடன் சதுரங்கம் ஆடுங்கள்.",
     /* page */
     "SEREN · Elevated Desserts": "செரென் · உயர்தர இனிப்புகள்",
     "Elevated desserts": "உயர்தர இனிப்புகள்",

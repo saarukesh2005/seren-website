@@ -71,3 +71,5 @@ footer .big.wordmark-ta{font-size:clamp(44px,8vw,110px);line-height:1.25}
   html[lang="ta"] .links{display:none}
   html[lang="ta"] .modes{flex-wrap:wrap}
 }
+@media (max-width:420px){html[lang="ta"] .op-top .logo{font-size:21px}html[lang="ta"] .op-top .pill{padding:8px 12px;font-size:12.5px;white-space:nowrap}}
+@media (min-width:1181px) and (max-width:1420px){html[lang="ta"] .nav .links{gap:11px;font-size:12px;white-space:nowrap}html[lang="ta"] .nav .lb-b{display:none}}

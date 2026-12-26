@@ -3,6 +3,9 @@
 (function () {
   "use strict";
   const words = {
+    /* games: the links to them. The games themselves are in src/games/ta.js */
+    "Games": "விளையாட்டுகள்", "While you wait": "காத்திருக்கும் நேரத்தில்", "Play a game": "விளையாடுங்கள்", "Play the games": "விளையாடுங்கள்",
+    "Twelve small games made from our desserts. Stack gelato up to a cookie moon, or play chess with pieces poured like candles.": "எங்கள் இனிப்புகளைக் கொண்டு பன்னிரண்டு சிறு விளையாட்டுகள். குக்கீ நிலா வரை ஜெலாட்டோவை அடுக்குங்கள், அல்லது மெழுகுபோல் வார்த்த காய்களுடன் சதுரங்கம் ஆடுங்கள்.",
     /* page */
     "SEREN · Elevated Desserts": "செரென் · உயர்தர இனிப்புகள்",
     "Elevated desserts": "உயர்தர இனிப்புகள்",
