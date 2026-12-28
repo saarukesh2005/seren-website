@@ -29,5 +29,7 @@
 
   root.SEREN_CATEGORIES = CATEGORIES;
   root.SEREN_CATALOG = buildCatalog(root.SEREN_MENU);
+  // "Contains cashew": what a dish has in it that its name doesn't say (SEREN_CONTAINS in menu.js), or ""
+  root.serenContains = (id) => { const all = root.SEREN_CONTAINS || {}; return Object.prototype.hasOwnProperty.call(all, id) ? `Contains ${all[id]}` : ""; };
   root.serenGelatoId = (kind, name) => `gelato-${kind}-${slug(name)}`;
 })(typeof window !== "undefined" ? window : globalThis);

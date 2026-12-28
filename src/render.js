@@ -151,7 +151,7 @@
   const addBtn = (id) => {
     const item = CAT.get(id);
     if (!item) throw new Error(`Product ${id} is missing from the catalog`);
-    return `<span class="addw">${availTag(id)}<button class="add" type="button" data-add='${esc(JSON.stringify({ id: item.id, name: item.name, img: item.img, photo: item.photo || null }))}'>+ Add to box</button></span>`;
+    return `<span class="addw">${window.serenContains(id) ? `<small class="has">${esc(window.serenContains(id))}</small>` : ""}${availTag(id)}<button class="add" type="button" data-add='${esc(JSON.stringify({ id: item.id, name: item.name, img: item.img, photo: item.photo || null }))}'>+ Add to box</button></span>`;
   };
 
   // "On today's menu" / "Back on Thursday" above the Add button, from the weekly plan in daily.js.
@@ -284,12 +284,14 @@
 
   const mark = (veg) => (veg === null || veg === undefined ? `<span class="mark-gap"></span>` : `<span class="mark ${veg ? "veg" : "non"}" role="img" aria-label="${veg ? "Vegetarian" : "Non-vegetarian"}"></span>`);
 
+  // the lists without cards go by name
+  const contains = (name) => { const it = DAILY.items.find((x) => x.name === name); const text = it ? window.serenContains(it.oid) : ""; return text ? `<small class="has">${esc(text)}</small>` : ""; };
   function kitchen() {
     $("#slabs").innerHTML = MENU.focaccia.map((s) => `
       <article class="slab-card" data-pid="${esc(s.id)}"><div class="ph">${pic(s.img, "(max-width:760px) 48vw, 400px", s.name)}</div>
       <div class="body"><h3>${mark(s.veg)}${esc(s.name)}</h3><p>${esc(s.desc)}</p>${addBtn(s.id)}</div></article>`).join("");
     $("#kmenu").innerHTML = MENU.kitchen.map((g) => `
-      <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${it.thumb || it.img ? `<img class="kt" src="${img(`t-${it.thumb || it.img}`)}" alt="" loading="lazy" width="52" height="52">` : ""}${mark(it.veg)}<span>${esc(it.name)}</span>${DAILY.kitchenPrice(it.name) === null ? "" : `<b class="kp">${esc(money(DAILY.kitchenPrice(it.name) * 100))}</b>`}</li>`).join("")}</ul></div>`).join("");
+      <div><h3>${esc(g.group)}</h3><ul>${g.items.map((it) => `<li ${it.img ? `data-img="${img(it.img)}"` : ""}>${it.thumb || it.img ? `<img class="kt" src="${img(`t-${it.thumb || it.img}`)}" alt="" loading="lazy" width="52" height="52">` : ""}${mark(it.veg)}<span>${esc(it.name)}${contains(it.name)}</span>${DAILY.kitchenPrice(it.name) === null ? "" : `<b class="kp">${esc(money(DAILY.kitchenPrice(it.name) * 100))}</b>`}</li>`).join("")}</ul></div>`).join("");
     peekImages();
   }
 
@@ -526,6 +528,7 @@
     };
     dlg.innerHTML = `<form class="ts-in os-form" novalidate>
       <div class="ts-head"><h2>${esc(item.name)}</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+      ${window.serenContains(item.id) ? `<small class="has">${esc(window.serenContains(item.id))}</small>` : ""}
       ${groups.map(group).join("")}
       <p class="err" role="alert"></p>
       <button class="pill fill os-go" type="submit"></button>

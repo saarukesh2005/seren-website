@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jkTH17iz3o381HXc+IF+GUiQI4E1UKxoqPjv/9MGIyU=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zi0/pQ9oDte2OGPV37aDPMna64DhJKtQkslOWOAT4Ww=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -914,6 +914,12 @@ html[lang="ta"] .menu-page .td-pic{flex-basis:64px;width:64px;height:64px}
 .cup-note span{display:block;font-weight:400}
 .os-note{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--muted-dark)}
 
+/* ---------- what is in it ---------- */
+.has,.td-n .has{display:block;margin:2px 0;font-size:13px;line-height:1.4;font-weight:700;color:inherit}
+.kmenu .has{font-weight:600}
+.allergy{font-size:13px;line-height:1.5}
+footer .allergy.wrap{margin-top:0;margin-bottom:18px}
+
 </style>
 
 </head>
@@ -955,6 +961,7 @@ html[lang="ta"] .menu-page .td-pic{flex-basis:64px;width:64px;height:64px}
   </section>
 </main>
 <footer class="mp-foot">
+  <p class="allergy"><strong>Allergies?</strong> Our kitchen uses nuts, peanuts, milk, eggs, wheat and fish, so any item may carry traces. Please ask us before you order.</p>
   <p>Prices include GST. Made in small batches, so an item can finish before closing.</p>
   <p><span class="mark veg" aria-hidden="true"></span> vegetarian &nbsp; <span class="mark non" aria-hidden="true"></span> non-vegetarian</p>
   <a href="./">Visit the SEREN website</a>
@@ -1063,7 +1070,7 @@ window.SEREN_MENU = {
       ["Coconut", "#f6f1e7", "#d9cbb3", "gelato-coconut"], ["Pistachio", "#a9c46c", "#e9efd0", "gelato-pistachio"], ["Fior di Latte", "#fbf7ee", "#eae0cc", "gelato-fior-di-latte"],
       ["Hazelnut", "#b88a5e", "#e9d3b7", "gelato-hazelnut"], ["Vanilla Bean", "#f5e7c4", "#3b2a1e", "gelato-vanilla-bean"],
       ["Sapota (Chikoo)", "#a8774f", "#e2c4a1", "gelato-chikoo"], ["Strawberry", "#f08aa0", "#c4264a", "gelato-strawberry"],
-      ["Dark Chocolate (sugar-free)", "#33201b", "#5d3a2c", "gelato-dark-chocolate"],
+      ["Dark Chocolate", "#33201b", "#5d3a2c", "gelato-dark-chocolate"],
     ],
     sorbet: [
       ["Mango", "#f7a928", "#ffd36b", "gelato-sorbet-mango"], ["Peach", "#f7b089", "#f4885c", "gelato-sorbet-peach"], ["Strawberry Mint", "#e8475f", "#7cc48a", "gelato-sorbet-strawberry-mint"],
@@ -1079,7 +1086,7 @@ window.SEREN_MENU = {
   chocolates: {
     truffles: [
       { id: "truffle-classic", name: "Traditional Chocolate Truffle", desc: "Silky ganache, cocoa-dusted, flaky salt.", img: "truffle-classic" },
-      { id: "truffle-praline", name: "Praline Feuilletine Truffle", desc: "Hazelnut praline with crisp feuilletine.", img: "truffle-praline" },
+      { id: "truffle-praline", name: "Praline Feuilletine Truffle", desc: "Nut praline with crisp feuilletine.", img: "truffle-praline" },
     ],
     bonbons: [
       { id: "bonbon-caramel", name: "Sea Salt Caramel", desc: "Fleur de sel caramel in a dark shell.", img: "bonbon-caramel" },
@@ -1102,7 +1109,7 @@ window.SEREN_MENU = {
   // Everything without a product card, listed by name. Names, prices and days come from src/daily.js, so they must match it.
   kitchen: [
     { group: "Starters", items: [
-      { name: "Mushroom Arancini, Aioli", veg: true, img: "arancini" },
+      { name: "Mushroom Arancini, Aioli", veg: false, img: "arancini" },
       { name: "French Onion Mousse & Potato Chips", img: "onion-mousse", thumb: "onion-dip" },
     ]},
     { group: "Whole focaccia slabs", items: [
@@ -1130,6 +1137,19 @@ window.SEREN_MENU = {
       { name: "Hazelnut Praline Hot Chocolate", thumb: "hazelnut-choc" },
     ]},
   ],
+};
+
+/* Nuts, egg and fish that a dish's name and description don't mention, from SEREN's own recipe cards (28 Dec 2026).
+   Shown as "Contains …" on the cards, in the menu lists and when choosing a size. If a recipe changes, change it here too.
+   "nuts" = which nut is still to be settled (the truffle and the chocolate madeleine: almond or hazelnut), or several kinds. */
+window.SEREN_CONTAINS = {
+  "gelato-signature-lychee-raspberry": "pistachio", "gelato-classic-sapota-chikoo": "cashew", "gelato-signature-jackfruit": "cashew",
+  "gelato-signature-salted-caramel-charcoal": "peanut",
+  "fruit-mango": "cashew", "fruit-pear": "almond", "fruit-blueberry": "almond", "fruit-banana": "hazelnut", "fruit-coffee": "hazelnut", "fruit-raspberry": "hazelnut",
+  "ent-tiramisu": "almond", "madeleine-doree": "almond", "madeleine-chocolate": "nuts",
+  "fleurs-vanilla": "almond", "fleurs-pistachio": "pistachio and almond", "fleurs-chocolate": "hazelnut and almond",
+  "trifle-white": "almond", "truffle-praline": "nuts", "day-bonbon-box": "nuts",
+  "sando-chicken": "cashew", "day-arancini": "egg, milk and wheat", "day-pizza-lamb": "egg and fish",
 };
 
 /* The desserts that can be looked into: picture -> its cut-open picture (img/<name>.webp), used by inside.js.
@@ -1211,7 +1231,7 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     "Craquelin-topped choux, tarts with crisp shells and a tiramisù that's mostly mascarpone. Hover the choux to cut one open.": "மேலே கிராக்லின் கொண்ட ஷூ, மொறுமொறு ஓடுடைய டார்ட்கள், பெரும்பாலும் மஸ்கார்போனே நிறைந்த டிராமிசு. ஷூவை வெட்டிப் பார்க்க அதன் மேல் வையுங்கள்.",
     "Made the Italian way": "இத்தாலிய முறையில் தயாரிப்பு",
     "Gelato & sorbet": "ஜெலாட்டோ & சார்பே",
-    "Denser and silkier than ice cream: more milk, less cream, less air. Signature flavours you won't find anywhere else, the classics done right, and dairy-free sorbets.": "ஐஸ்கிரீமை விட அடர்த்தியானது, மென்மையானது: அதிக பால், குறைந்த க்ரீம், குறைந்த காற்று. வேறெங்கும் கிடைக்காத சிறப்புச் சுவைகள், சரியாகச் செய்த பாரம்பரியச் சுவைகள், பால் இல்லாத சார்பே.",
+    "Denser and silkier than ice cream: more milk, less cream, less air. Signature flavours you won't find anywhere else, the classics done right, and dairy-free fruit sorbets.": "ஐஸ்கிரீமை விட அடர்த்தியானது, மென்மையானது: அதிக பால், குறைந்த க்ரீம், குறைந்த காற்று. வேறெங்கும் கிடைக்காத சிறப்புச் சுவைகள், சரியாகச் செய்த பாரம்பரியச் சுவைகள், பால் இல்லாத பழ சார்பே.",
     "Gelato range": "ஜெலாட்டோ வகைகள்",
     "Signature": "சிறப்பு",
     "Classic": "பாரம்பரியம்",
@@ -1697,7 +1717,7 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     "Hazelnut Praline": "ஹேசல்நட் பிராலின்",
     "Coffee Espresso": "காபி எஸ்பிரெசோ",
     "Silky ganache, cocoa-dusted, flaky salt.": "மென்மையான கனாஷ், கோகோ தூவல், உப்புத் துகள்கள்.",
-    "Hazelnut praline with crisp feuilletine.": "மொறுமொறு ஃபுயேட்டினுடன் ஹேசல்நட் பிராலின்.",
+    "Nut praline with crisp feuilletine.": "மொறுமொறு ஃபுயேட்டினுடன் நட்ஸ் பிராலின்.",
     "Fleur de sel caramel in a dark shell.": "டார்க் ஓட்டுக்குள் கடல் உப்பு கேரமல்.",
     "Roasted almond praline, amber shell.": "வறுத்த பாதாம் பிராலின், அம்பர் நிற ஓடு.",
     "Toasted coconut ganache, white shell.": "வறுத்த தேங்காய் கனாஷ், வெள்ளை ஓடு.",
@@ -1883,7 +1903,7 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     "Salted Caramel Trifle": "உப்பு கேரமல் ட்ரைஃபிள்",
     "Toasted White Chocolate & Sea Salt Trifle": "வறுத்த வெள்ளை சாக்லேட் & கடல் உப்பு ட்ரைஃபிள்",
     "Cookies & Cream Trifle": "குக்கீஸ் & க்ரீம் ட்ரைஃபிள்",
-    "Dark Chocolate (sugar-free)": "டார்க் சாக்லேட் (சர்க்கரை இல்லாதது)",
+    "Dark Chocolate": "டார்க் சாக்லேட்",
     "Mango Sorbet": "மாம்பழ சார்பே",
     "Website": "இணையதளம்",
     "Full menu": "முழு மெனு",
@@ -1898,6 +1918,18 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     "Large: one or two flavours. With two, the dearer flavour's price applies.": "பெரியது: ஒன்று அல்லது இரண்டு சுவைகள். இரண்டு என்றால், விலை அதிகமான சுவையின் விலை பொருந்தும்.",
     "Large: one or two flavours. With two, the dearer flavour's price applies. Tell us at the counter.": "பெரியது: ஒன்று அல்லது இரண்டு சுவைகள். இரண்டு என்றால், விலை அதிகமான சுவையின் விலை பொருந்தும். கவுண்டரில் சொல்லுங்கள்.",
     "Pistachio, Mango & Cream Cheese and Filter Coffee also come in a Family tub to take home.": "பிஸ்தா, மாம்பழம் & க்ரீம் சீஸ், ஃபில்டர் காபி ஆகியவை வீட்டுக்கு எடுத்துச் செல்ல குடும்ப டப்பாவிலும் கிடைக்கும்.",
+    "Contains pistachio": "பிஸ்தா உள்ளது",
+    "Contains cashew": "முந்திரி உள்ளது",
+    "Contains almond": "பாதாம் உள்ளது",
+    "Contains hazelnut": "ஹேசல்நட் உள்ளது",
+    "Contains pistachio and almond": "பிஸ்தா, பாதாம் உள்ளது",
+    "Contains hazelnut and almond": "ஹேசல்நட், பாதாம் உள்ளது",
+    "Contains nuts": "நட்ஸ் உள்ளது",
+    "Contains peanut": "வேர்க்கடலை உள்ளது",
+    "Contains egg and fish": "முட்டை, மீன் உள்ளது",
+    "Contains egg, milk and wheat": "முட்டை, பால், கோதுமை உள்ளது",
+    "Allergies?": "ஒவ்வாமை உள்ளதா?",
+    "Our kitchen uses nuts, peanuts, milk, eggs, wheat and fish, so any item may carry traces. Please ask us before you order.": "எங்கள் சமையலறையில் நட்ஸ், வேர்க்கடலை, பால், முட்டை, கோதுமை, மீன் பயன்படுத்தப்படுவதால், எந்த உணவிலும் அவற்றின் சிறு தடயங்கள் இருக்கலாம். ஆர்டர் செய்வதற்கு முன் எங்களிடம் கேளுங்கள்.",
     "Family tub": "குடும்ப டப்பா",
     "3 pieces": "3 துண்டுகள்",
     "6 pieces": "6 துண்டுகள்",
@@ -2259,6 +2291,8 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
 
   root.SEREN_CATEGORIES = CATEGORIES;
   root.SEREN_CATALOG = buildCatalog(root.SEREN_MENU);
+  // "Contains cashew": what a dish has in it that its name doesn't say (SEREN_CONTAINS in menu.js), or ""
+  root.serenContains = (id) => { const all = root.SEREN_CONTAINS || {}; return Object.prototype.hasOwnProperty.call(all, id) ? `Contains ${all[id]}` : ""; };
   root.serenGelatoId = (kind, name) => `gelato-${kind}-${slug(name)}`;
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -2310,7 +2344,7 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     { group: "Gelato & sorbet", items: [
       { name: "Fior di Latte", days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
       { name: "Vanilla Bean", days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
-      { name: "Dark Chocolate (sugar-free)", days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
+      { name: "Dark Chocolate", days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate" },
       { name: "Filter Coffee", days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
       { name: "Sapota (Chikoo)", days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
       { name: "Salted Caramel & Charcoal", days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
@@ -2321,7 +2355,7 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     { group: "Savoury", items: [
       { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false, id: "sando-chicken" },
       { name: "Truffle-Mushroom Philly Focaccia Sando", price: 390, days: "Sun Mon Tue Wed", id: "sando-mushroom" },
-      { name: "Mushroom Arancini, Aioli", note: "3 pieces", price: 430, days: "Thu Fri Sat Sun", veg: true, pic: "arancini" },
+      { name: "Mushroom Arancini, Aioli", note: "3 pieces", price: 430, days: "Thu Fri Sat Sun", veg: false, pic: "arancini" },
       { name: "French Onion Mousse & Potato Chips", price: 240, days: "daily", pic: "onion-dip" },
     ] },
     { group: "Pizza", items: [
@@ -2389,7 +2423,7 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     "gelato-classic-pistachio": [270, 360, 470, 970],
     "gelato-classic-fior-di-latte": [150, 200, 260],
     "gelato-classic-hazelnut": [260, 340, 440],
-    "gelato-classic-dark-chocolate-sugar-free": [190, 250, 330],
+    "gelato-classic-dark-chocolate": [190, 250, 330],
     "gelato-classic-vanilla-bean": [230, 310, 400],
     "gelato-classic-sapota-chikoo": [220, 290, 380],
     "gelato-classic-strawberry": [260, 350, 460],
@@ -2926,7 +2960,7 @@ window.SerenPay = (function () {
     const pic = it.pic || (card && card.img);
     const src = pic && `t-${pic}`; // the small copy
     return `<li class="${soldOut ? "out" : ""}">${src ? window.SEREN_INSIDE.thumb(pic, it.name, it.note, `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">`) : ""}
-      <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
+      <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${window.serenContains(it.oid) ? `<small class="has">${esc(window.serenContains(it.oid))}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
       <span class="td-p">${it.id && D.sizeGroup(it.id) ? "" : esc(rupees(price))}${shown === today && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.oid) : ""}</span></li>`;
   }
 
@@ -3034,7 +3068,7 @@ window.SerenPay = (function () {
   // once the order system is on, the dashboard's price is the real one
   const priceNow = (it) => { const p = window.SEREN_SHOP && window.SEREN_SHOP.prices[it.id || it.oid]; return p ? p.price / 100 : it.price; };
   const row = (it) => `<li class="w${it.when.rank}">${window.SEREN_INSIDE.thumb(it.pic, it.name, it.desc, `<img class="td-pic" src="img/t-${esc(it.pic)}.webp" alt="" width="84" height="84" loading="lazy">`)}
-    <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.desc ? `<small class="mp-d">${esc(it.desc)}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}<em class="mp-w">${esc(it.when.label)}</em></span></span>
+    <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.desc ? `<small class="mp-d">${esc(it.desc)}</small>` : ""}${window.serenContains(it.id || it.oid) ? `<small class="has">${esc(window.serenContains(it.id || it.oid))}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}<em class="mp-w">${esc(it.when.label)}</em></span></span>
     <span class="td-p">${priceNow(it) === null || (it.id && D.sizeGroup(it.id)) ? "" : `₹${priceNow(it).toLocaleString("en-IN")}`}${it.when.rank === 0 && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.id || it.oid) : ""}</span></li>`;
 
   function showEverything() {
@@ -3231,7 +3265,7 @@ window.SerenPay = (function () {
     const groups = groupsOf(id);
     const isSize = (g) => g.id === "size" && g.required; // sizes show their full price, and the first one is ticked
     step = "choose";
-    sheet.innerHTML = `<form class="mo-in" novalidate>${head(NAMES.get(id).name)}
+    sheet.innerHTML = `<form class="mo-in" novalidate>${head(NAMES.get(id).name)}${window.serenContains(id) ? `<small class="has">${esc(window.serenContains(id))}</small>` : ""}
       ${groups.map((g) => `<fieldset class="mo-opts"><legend>${esc(g.name)}</legend>${g.choices.map((c, n) => `<label><input type="${g.pick === "many" ? "checkbox" : "radio"}" name="${esc(g.id)}" value="${esc(`${g.id}-${c.id}`)}" ${isSize(g) && !n ? "checked" : ""}><span>${esc(c.name)}</span>${isSize(g) ? `<b>${esc(money(priceNow(id).price + c.price))}</b>` : c.price ? `<b>+${esc(money(c.price))}</b>` : ""}</label>`).join("")}${isSize(g) && D.sizeGroup(id) ? `<p class="os-note">${esc(D.LARGE_NOTE)} Tell us at the counter.</p>` : ""}</fieldset>`).join("")}
       <p class="mo-err" role="alert"></p><button type="submit" class="mo-main">Add to order</button></form>`;
     if (!sheet.open) sheet.showModal();

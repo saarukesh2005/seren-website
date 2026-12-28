@@ -58,7 +58,7 @@
   // once the order system is on, the dashboard's price is the real one
   const priceNow = (it) => { const p = window.SEREN_SHOP && window.SEREN_SHOP.prices[it.id || it.oid]; return p ? p.price / 100 : it.price; };
   const row = (it) => `<li class="w${it.when.rank}">${window.SEREN_INSIDE.thumb(it.pic, it.name, it.desc, `<img class="td-pic" src="img/t-${esc(it.pic)}.webp" alt="" width="84" height="84" loading="lazy">`)}
-    <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.desc ? `<small class="mp-d">${esc(it.desc)}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}<em class="mp-w">${esc(it.when.label)}</em></span></span>
+    <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.desc ? `<small class="mp-d">${esc(it.desc)}</small>` : ""}${window.serenContains(it.id || it.oid) ? `<small class="has">${esc(window.serenContains(it.id || it.oid))}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}<em class="mp-w">${esc(it.when.label)}</em></span></span>
     <span class="td-p">${priceNow(it) === null || (it.id && D.sizeGroup(it.id)) ? "" : `₹${priceNow(it).toLocaleString("en-IN")}`}${it.when.rank === 0 && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.id || it.oid) : ""}</span></li>`;
 
   function showEverything() {

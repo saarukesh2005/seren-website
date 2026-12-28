@@ -11,3 +11,9 @@
 .scoop .sizes{justify-content:center;text-align:center;margin:0}
 .cup-note span{display:block;font-weight:400}
 .os-note{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--muted-dark)}
+
+/* ---------- what is in it ---------- */
+.has,.td-n .has{display:block;margin:2px 0;font-size:13px;line-height:1.4;font-weight:700;color:inherit}
+.kmenu .has{font-weight:600}
+.allergy{font-size:13px;line-height:1.5}
+footer .allergy.wrap{margin-top:0;margin-bottom:18px}

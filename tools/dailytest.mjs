@@ -33,6 +33,11 @@ for (const id of Object.keys(D.PRICES)) {
   assert(ids.has(id), `price for unknown product "${id}"`);
   assert(!D.items.some((it) => it.id === id), `${id} has two prices`);
 }
+// "Contains …" belongs to a real dish, and nothing claims to be sugar-free (the gelato has milk sugar and sugar in it)
+const every = new Set([...ids, ...D.items.map((it) => it.oid)]);
+for (const id of Object.keys(box.window.SEREN_CONTAINS)) assert(every.has(id), `SEREN_CONTAINS names an unknown dish: ${id}`);
+assert(![...catalog, ...D.items].some((it) => /sugar[- ]?free/i.test(it.name)), "no sugar-free claims");
+assert.equal(D.items.find((it) => /Arancini/.test(it.name)).veg, false, "arancini has egg: not the green mark");
 // sizes: every gelato and sorbet flavour (not the bars) in Small, Medium and Large, dearer as they grow; three also as a Family tub
 const flavours = catalog.filter((c) => c.category === "gelato" && !c.id.startsWith("gelato-bar-")).map((c) => c.id);
 assert.deepEqual(Object.keys(D.SIZES).sort(), [...flavours].sort(), "sizes for exactly the gelato and sorbet flavours");

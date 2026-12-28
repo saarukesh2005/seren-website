@@ -132,7 +132,7 @@
     const groups = groupsOf(id);
     const isSize = (g) => g.id === "size" && g.required; // sizes show their full price, and the first one is ticked
     step = "choose";
-    sheet.innerHTML = `<form class="mo-in" novalidate>${head(NAMES.get(id).name)}
+    sheet.innerHTML = `<form class="mo-in" novalidate>${head(NAMES.get(id).name)}${window.serenContains(id) ? `<small class="has">${esc(window.serenContains(id))}</small>` : ""}
       ${groups.map((g) => `<fieldset class="mo-opts"><legend>${esc(g.name)}</legend>${g.choices.map((c, n) => `<label><input type="${g.pick === "many" ? "checkbox" : "radio"}" name="${esc(g.id)}" value="${esc(`${g.id}-${c.id}`)}" ${isSize(g) && !n ? "checked" : ""}><span>${esc(c.name)}</span>${isSize(g) ? `<b>${esc(money(priceNow(id).price + c.price))}</b>` : c.price ? `<b>+${esc(money(c.price))}</b>` : ""}</label>`).join("")}${isSize(g) && D.sizeGroup(id) ? `<p class="os-note">${esc(D.LARGE_NOTE)} Tell us at the counter.</p>` : ""}</fieldset>`).join("")}
       <p class="mo-err" role="alert"></p><button type="submit" class="mo-main">Add to order</button></form>`;
     if (!sheet.open) sheet.showModal();

@@ -29,7 +29,7 @@
     const pic = it.pic || (card && card.img);
     const src = pic && `t-${pic}`; // the small copy
     return `<li class="${soldOut ? "out" : ""}">${src ? window.SEREN_INSIDE.thumb(pic, it.name, it.note, `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">`) : ""}
-      <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
+      <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${window.serenContains(it.oid) ? `<small class="has">${esc(window.serenContains(it.oid))}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
       <span class="td-p">${it.id && D.sizeGroup(it.id) ? "" : esc(rupees(price))}${shown === today && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.oid) : ""}</span></li>`;
   }
 

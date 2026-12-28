@@ -46,7 +46,7 @@
     { group: "Gelato & sorbet", items: [
       { name: "Fior di Latte", days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
       { name: "Vanilla Bean", days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
-      { name: "Dark Chocolate (sugar-free)", days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
+      { name: "Dark Chocolate", days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate" },
       { name: "Filter Coffee", days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
       { name: "Sapota (Chikoo)", days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
       { name: "Salted Caramel & Charcoal", days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
@@ -57,7 +57,7 @@
     { group: "Savoury", items: [
       { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false, id: "sando-chicken" },
       { name: "Truffle-Mushroom Philly Focaccia Sando", price: 390, days: "Sun Mon Tue Wed", id: "sando-mushroom" },
-      { name: "Mushroom Arancini, Aioli", note: "3 pieces", price: 430, days: "Thu Fri Sat Sun", veg: true, pic: "arancini" },
+      { name: "Mushroom Arancini, Aioli", note: "3 pieces", price: 430, days: "Thu Fri Sat Sun", veg: false, pic: "arancini" },
       { name: "French Onion Mousse & Potato Chips", price: 240, days: "daily", pic: "onion-dip" },
     ] },
     { group: "Pizza", items: [
@@ -125,7 +125,7 @@
     "gelato-classic-pistachio": [270, 360, 470, 970],
     "gelato-classic-fior-di-latte": [150, 200, 260],
     "gelato-classic-hazelnut": [260, 340, 440],
-    "gelato-classic-dark-chocolate-sugar-free": [190, 250, 330],
+    "gelato-classic-dark-chocolate": [190, 250, 330],
     "gelato-classic-vanilla-bean": [230, 310, 400],
     "gelato-classic-sapota-chikoo": [220, 290, 380],
     "gelato-classic-strawberry": [260, 350, 460],

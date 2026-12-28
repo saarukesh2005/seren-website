@@ -101,7 +101,7 @@ window.SEREN_MENU = {
       ["Coconut", "#f6f1e7", "#d9cbb3", "gelato-coconut"], ["Pistachio", "#a9c46c", "#e9efd0", "gelato-pistachio"], ["Fior di Latte", "#fbf7ee", "#eae0cc", "gelato-fior-di-latte"],
       ["Hazelnut", "#b88a5e", "#e9d3b7", "gelato-hazelnut"], ["Vanilla Bean", "#f5e7c4", "#3b2a1e", "gelato-vanilla-bean"],
       ["Sapota (Chikoo)", "#a8774f", "#e2c4a1", "gelato-chikoo"], ["Strawberry", "#f08aa0", "#c4264a", "gelato-strawberry"],
-      ["Dark Chocolate (sugar-free)", "#33201b", "#5d3a2c", "gelato-dark-chocolate"],
+      ["Dark Chocolate", "#33201b", "#5d3a2c", "gelato-dark-chocolate"],
     ],
     sorbet: [
       ["Mango", "#f7a928", "#ffd36b", "gelato-sorbet-mango"], ["Peach", "#f7b089", "#f4885c", "gelato-sorbet-peach"], ["Strawberry Mint", "#e8475f", "#7cc48a", "gelato-sorbet-strawberry-mint"],
@@ -117,7 +117,7 @@ window.SEREN_MENU = {
   chocolates: {
     truffles: [
       { id: "truffle-classic", name: "Traditional Chocolate Truffle", desc: "Silky ganache, cocoa-dusted, flaky salt.", img: "truffle-classic" },
-      { id: "truffle-praline", name: "Praline Feuilletine Truffle", desc: "Hazelnut praline with crisp feuilletine.", img: "truffle-praline" },
+      { id: "truffle-praline", name: "Praline Feuilletine Truffle", desc: "Nut praline with crisp feuilletine.", img: "truffle-praline" },
     ],
     bonbons: [
       { id: "bonbon-caramel", name: "Sea Salt Caramel", desc: "Fleur de sel caramel in a dark shell.", img: "bonbon-caramel" },
@@ -140,7 +140,7 @@ window.SEREN_MENU = {
   // Everything without a product card, listed by name. Names, prices and days come from src/daily.js, so they must match it.
   kitchen: [
     { group: "Starters", items: [
-      { name: "Mushroom Arancini, Aioli", veg: true, img: "arancini" },
+      { name: "Mushroom Arancini, Aioli", veg: false, img: "arancini" },
       { name: "French Onion Mousse & Potato Chips", img: "onion-mousse", thumb: "onion-dip" },
     ]},
     { group: "Whole focaccia slabs", items: [
@@ -168,6 +168,19 @@ window.SEREN_MENU = {
       { name: "Hazelnut Praline Hot Chocolate", thumb: "hazelnut-choc" },
     ]},
   ],
+};
+
+/* Nuts, egg and fish that a dish's name and description don't mention, from SEREN's own recipe cards (28 Dec 2026).
+   Shown as "Contains …" on the cards, in the menu lists and when choosing a size. If a recipe changes, change it here too.
+   "nuts" = which nut is still to be settled (the truffle and the chocolate madeleine: almond or hazelnut), or several kinds. */
+window.SEREN_CONTAINS = {
+  "gelato-signature-lychee-raspberry": "pistachio", "gelato-classic-sapota-chikoo": "cashew", "gelato-signature-jackfruit": "cashew",
+  "gelato-signature-salted-caramel-charcoal": "peanut",
+  "fruit-mango": "cashew", "fruit-pear": "almond", "fruit-blueberry": "almond", "fruit-banana": "hazelnut", "fruit-coffee": "hazelnut", "fruit-raspberry": "hazelnut",
+  "ent-tiramisu": "almond", "madeleine-doree": "almond", "madeleine-chocolate": "nuts",
+  "fleurs-vanilla": "almond", "fleurs-pistachio": "pistachio and almond", "fleurs-chocolate": "hazelnut and almond",
+  "trifle-white": "almond", "truffle-praline": "nuts", "day-bonbon-box": "nuts",
+  "sando-chicken": "cashew", "day-arancini": "egg, milk and wheat", "day-pizza-lamb": "egg and fish",
 };
 
 /* The desserts that can be looked into: picture -> its cut-open picture (img/<name>.webp), used by inside.js.
