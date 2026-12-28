@@ -756,7 +756,11 @@
     "Visit the SEREN website": "SEREN இணையதளத்தைப் பாருங்கள்",
     "SEREN menu": "SEREN மெனு",
     "cup": "கப்",
-    "Served in a cup.": "கப்பில் வழங்கப்படும்.",
+    "Served in a cup: Small, Medium or Large.": "கப்பில் வழங்கப்படும்: சிறியது, நடுத்தரம் அல்லது பெரியது.",
+    "Large: one or two flavours. With two, the dearer flavour's price applies.": "பெரியது: ஒன்று அல்லது இரண்டு சுவைகள். இரண்டு என்றால், விலை அதிகமான சுவையின் விலை பொருந்தும்.",
+    "Large: one or two flavours. With two, the dearer flavour's price applies. Tell us at the counter.": "பெரியது: ஒன்று அல்லது இரண்டு சுவைகள். இரண்டு என்றால், விலை அதிகமான சுவையின் விலை பொருந்தும். கவுண்டரில் சொல்லுங்கள்.",
+    "Pistachio, Mango & Cream Cheese and Filter Coffee also come in a Family tub to take home.": "பிஸ்தா, மாம்பழம் & க்ரீம் சீஸ், ஃபில்டர் காபி ஆகியவை வீட்டுக்கு எடுத்துச் செல்ல குடும்ப டப்பாவிலும் கிடைக்கும்.",
+    "Family tub": "குடும்ப டப்பா",
     "3 pieces": "3 துண்டுகள்",
     "6 pieces": "6 துண்டுகள்",
     "10-inch": "10 அங்குலம்",
@@ -846,6 +850,7 @@
   const rupees = (s) => s; // amounts like ₹180 read the same in Tamil
   const patterns = [
     [/^Add to box · (₹[\d,.]+)$/, (m) => `பெட்டியில் சேர் · ${m[1]}`],
+    [/^from (₹[\d,.]+)$/, (m) => `${m[1]} முதல்`],
     [/^\+ Add · from (₹[\d,.]+)$/, (m) => `+ சேர் · ${m[1]} முதல்`],
     [/^\+ Add · from (₹[\d,.]+) · (\d+) left$/, (m) => `+ சேர் · ${m[1]} முதல் · ${m[2]} மீதம்`],
     [/^Please choose: (.+)$/, (m, name) => `தேர்ந்தெடுங்கள்: ${name(m[1])}`],

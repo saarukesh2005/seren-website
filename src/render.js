@@ -64,7 +64,9 @@
       if (!entry || typeof entry !== "object") continue;
       const id = typeof entry.id === "string" ? entry.id : storedKey;
       const qty = entry.qty;
-      const opts = entry.opts === undefined ? [] : cleanOpts(entry.opts);
+      let opts = entry.opts === undefined ? [] : cleanOpts(entry.opts);
+      let labels = entry.labels;
+      if (opts && !opts.length && DAILY.sizeGroup(id)) { opts = ["size-medium"]; labels = ["Medium"]; } // kept from before there were sizes: that cup is now the Medium
       if (!opts || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) continue;
       const item = CAT.get(id);
       const base = item
@@ -74,7 +76,7 @@
           : null;
       if (!base) continue;
       const key = lineKey(id, opts);
-      clean[key] = { ...base, key, qty, opts, labels: opts.length ? cleanLabels(entry.labels) : [] };
+      clean[key] = { ...base, key, qty, opts, labels: opts.length ? cleanLabels(labels) : [] };
     }
     return clean;
   }
@@ -113,7 +115,7 @@
   let optionIndex = { shop: null, map: new Map() };
   function groupsOf(id) {
     const shop = window.SEREN_SHOP;
-    if (!shop || !Array.isArray(shop.products)) return [];
+    if (!shop || !Array.isArray(shop.products)) { const size = DAILY.sizeGroup(id); return size ? [size] : []; } // the printed menu's sizes
     if (optionIndex.shop !== shop) optionIndex = { shop, map: new Map(shop.products.map((p) => [p.id, Array.isArray(p.options) ? p.options : []])) };
     return optionIndex.map.get(id) || [];
   }
@@ -140,8 +142,8 @@
   // The names of a line's choices: from the shop's data when it is loaded, otherwise what was saved with the line
   const lineChoices = (line) => {
     if (!(line.opts || []).length) return [];
-    const r = window.SEREN_SHOP ? resolveOpts(line.id, line.opts) : null;
-    return r && r.ok ? r.names : line.labels || [];
+    const r = resolveOpts(line.id, line.opts);
+    return r.ok ? r.names : line.labels || [];
   };
   const lineText = (line) => { const c = lineChoices(line); return c.length ? `${line.name} (${c.join(", ")})` : line.name; };
 
@@ -262,7 +264,7 @@
       return `<article class="scoop" data-pid="${esc(id)}">
         ${cup && kind !== "bar" ? `<div class="cup">${pic(cup, "200px", `${name} in a SEREN cup`)}</div>` : kind === "bar" ? `<div class="drop bar">${pic(cup, "200px", `${name} gelato bar, whole and bitten`)}</div>`
           : `<div class="drop"><div class="ball" style="background:${esc(base)};--fleck:${esc(fleck)}"><i></i><b></b></div></div><div class="cone"></div>`}
-        <h3>${esc(name)}</h3>${addBtn(id)}
+        <h3>${esc(name)}</h3>${window.SEREN_SIZES.strip(id)}${addBtn(id)}
       </article>`;
     }).join("");
     $("#cupNote").hidden = kind === "bar";
@@ -371,7 +373,7 @@
         const label = esc(b.closest("[data-pid]")?.querySelector("h3")?.textContent || "");
         st.innerHTML = `<button type="button" data-q="${esc(key)}" data-d="-1" aria-label="One fewer ${label}">−</button><b aria-live="polite">${esc(Number(step.qty) | 0)}</b><button type="button" data-q="${esc(key)}" data-d="1" aria-label="One more ${label}" ${step.qty >= MAX_QTY ? "disabled" : ""}>+</button>`;
       } else if (st) st.remove();
-      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p && p.notToday ? "Not on today's menu" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : listPrice(id) !== null ? `+ Add · ${money(listPrice(id))}` : "+ Add to box";
+      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p && p.notToday ? "Not on today's menu" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : listPrice(id) !== null ? `+ Add · ${from}${money(listPrice(id))}` : "+ Add to box";
     });
     document.dispatchEvent(new CustomEvent("seren:box"));
   }
@@ -420,7 +422,7 @@
   }
   function linePrice(i) {
     const p = window.SEREN_SHOP && window.SEREN_SHOP.prices[i.id];
-    if (!p) return listPrice(i.id) === null ? "" : `<small>${esc(money(listPrice(i.id) * i.qty))}</small>`;
+    if (!p) return listPrice(i.id) === null ? "" : `<small>${esc(money((listPrice(i.id) + resolveOpts(i.id, i.opts).extra) * i.qty))}</small>`;
     const unit = unitPrice(i);
     return `<small>${p.available && unit !== null ? `${esc(money(unit * i.qty))}${p.unit ? ` · ${esc(p.unit)}` : ""}` : "Not available right now"}</small>`;
   }
@@ -510,7 +512,7 @@
     const groups = groupsOf(item.id);
     const p = window.SEREN_SHOP && window.SEREN_SHOP.prices[item.id];
     const dlg = choiceSheet();
-    choosing = { item, trigger, groups, base: p ? Number(p.price) || 0 : 0 };
+    choosing = { item, trigger, groups, base: p ? Number(p.price) || 0 : listPrice(item.id) || 0 };
     dlg.setAttribute("aria-label", item.name);
     const group = (g) => {
       const many = g.pick === "many";
@@ -518,7 +520,8 @@
       return `<fieldset class="os-group" data-g="${esc(g.id)}">
         <legend>${esc(g.name)} <span class="opt">${g.required ? "Required" : many ? "Pick any" : "Optional"}</span></legend>
         ${!many && !g.required ? `<label class="os-c"><input type="radio" name="g-${esc(g.id)}" checked><span class="os-n">None</span></label>` : ""}
-        ${g.choices.map((ch) => input(ch.id, `value="${esc(ch.id)}" data-opt="${esc(`${g.id}-${ch.id}`)}"`, ch.name, Number(ch.price) > 0 ? `<span class="os-p">+${esc(money(Number(ch.price)))}</span>` : "")).join("")}
+        ${g.choices.map((ch, n) => input(ch.id, `value="${esc(ch.id)}" data-opt="${esc(`${g.id}-${ch.id}`)}" ${g.id === "size" && g.required && !n ? "checked" : ""}`, ch.name, g.id === "size" && g.required ? `<span class="os-p">${esc(money(choosing.base + (Number(ch.price) || 0)))}</span>` : Number(ch.price) > 0 ? `<span class="os-p">+${esc(money(Number(ch.price)))}</span>` : "")).join("")}
+        ${g.id === "size" && DAILY.sizeGroup(item.id) ? `<p class="os-note">${esc(DAILY.LARGE_NOTE)} Tell us at the counter.</p>` : ""}
       </fieldset>`;
     };
     dlg.innerHTML = `<form class="ts-in os-form" novalidate>

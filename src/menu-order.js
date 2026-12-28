@@ -130,9 +130,10 @@
   /* ---------- choices (which soft drink, a size, add-ons) ---------- */
   function askChoices(id) {
     const groups = groupsOf(id);
+    const isSize = (g) => g.id === "size" && g.required; // sizes show their full price, and the first one is ticked
     step = "choose";
     sheet.innerHTML = `<form class="mo-in" novalidate>${head(NAMES.get(id).name)}
-      ${groups.map((g) => `<fieldset class="mo-opts"><legend>${esc(g.name)}</legend>${g.choices.map((c) => `<label><input type="${g.pick === "many" ? "checkbox" : "radio"}" name="${esc(g.id)}" value="${esc(`${g.id}-${c.id}`)}"><span>${esc(c.name)}</span>${c.price ? `<b>+${esc(money(c.price))}</b>` : ""}</label>`).join("")}</fieldset>`).join("")}
+      ${groups.map((g) => `<fieldset class="mo-opts"><legend>${esc(g.name)}</legend>${g.choices.map((c, n) => `<label><input type="${g.pick === "many" ? "checkbox" : "radio"}" name="${esc(g.id)}" value="${esc(`${g.id}-${c.id}`)}" ${isSize(g) && !n ? "checked" : ""}><span>${esc(c.name)}</span>${isSize(g) ? `<b>${esc(money(priceNow(id).price + c.price))}</b>` : c.price ? `<b>+${esc(money(c.price))}</b>` : ""}</label>`).join("")}${isSize(g) && D.sizeGroup(id) ? `<p class="os-note">${esc(D.LARGE_NOTE)} Tell us at the counter.</p>` : ""}</fieldset>`).join("")}
       <p class="mo-err" role="alert"></p><button type="submit" class="mo-main">Add to order</button></form>`;
     if (!sheet.open) sheet.showModal();
     $("form", sheet).addEventListener("submit", (e) => {
@@ -306,8 +307,8 @@
       const data = await P.api("/api/menu");
       const open = Boolean(data.settings.phoneOrders && (data.settings.dineIn || data.settings.pickup));
       setShop(open ? data : null);
-      window.SEREN_SHOP = { prices: data.prices };
-      const now = JSON.stringify([open, data.prices]);
+      window.SEREN_SHOP = { prices: data.prices, products: data.products };
+      const now = JSON.stringify([open, data.prices, data.products]);
       if (now !== last) { last = now; document.dispatchEvent(new CustomEvent("seren:shop")); } // the lists redraw with live prices and Add buttons
       refresh();
     } catch (e) { if (!shop) refresh(); /* the menu itself still works */ }

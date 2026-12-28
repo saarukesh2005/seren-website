@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BTPdCFpDuA8dNbEums/t6/g4As/7+T84hlEOFShjS4g=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gPxGG3MDO97x9Ansi3XCHxJ0QqoDoHyxhraH4g+exqo=' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SEREN · Elevated Desserts">
@@ -1173,6 +1173,20 @@ html[lang="ta"] .menu-page .td-pic{flex-basis:64px;width:64px;height:64px}
 .look-close{position:absolute;z-index:3;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;font:400 28px/1 var(--body);color:var(--ink);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.opens img{transition:none}}
 
+/* ---------- gelato sizes ---------- */
+.td-p:empty{display:none}
+.td-n>span:not(.mark){flex:1;min-width:0}
+.sizes{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px;font-variant-numeric:lining-nums tabular-nums}
+.sizes span{display:grid;line-height:1.3}
+.sizes small,.td-n .sizes small{margin:0;font-size:12px;color:var(--muted-dark)}
+.sizes b,.td-n .sizes b,.menu-page .td-n .sizes b{display:block;margin:0;font-weight:700;font-size:15px;color:var(--plum)}
+.td-g li.out .sizes b{text-decoration:line-through;opacity:.55}
+.td-n .sizes+em{margin-top:5px}
+.size-note{margin:10px 0 2px;font-size:13px;line-height:1.45;color:var(--muted-dark)}
+.scoop .sizes{justify-content:center;text-align:center;margin:0}
+.cup-note span{display:block;font-weight:400}
+.os-note{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--muted-dark)}
+
 </style>
 
 </head>
@@ -1336,7 +1350,7 @@ html[lang="ta"] .menu-page .td-pic{flex-basis:64px;width:64px;height:64px}
         <button type="button" role="tab" id="g-sorbet" data-k="sorbet" aria-selected="false">Sorbet</button>
         <button type="button" role="tab" id="g-bar" data-k="bar" aria-selected="false">Gelato bars</button>
       </div>
-      <p class="cup-note" id="cupNote">Served in a cup.</p>
+      <p class="cup-note" id="cupNote">Served in a cup: Small, Medium or Large. <span>Large: one or two flavours. With two, the dearer flavour's price applies.</span> <span>Pistachio, Mango &amp; Cream Cheese and Filter Coffee also come in a Family tub to take home.</span></p>
       <div class="scoops" id="scoops"></div>
       <div class="g-facts">
         <div><strong>6–10%</strong>fat, so the flavour comes first</div>
@@ -2367,7 +2381,11 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     "Visit the SEREN website": "SEREN இணையதளத்தைப் பாருங்கள்",
     "SEREN menu": "SEREN மெனு",
     "cup": "கப்",
-    "Served in a cup.": "கப்பில் வழங்கப்படும்.",
+    "Served in a cup: Small, Medium or Large.": "கப்பில் வழங்கப்படும்: சிறியது, நடுத்தரம் அல்லது பெரியது.",
+    "Large: one or two flavours. With two, the dearer flavour's price applies.": "பெரியது: ஒன்று அல்லது இரண்டு சுவைகள். இரண்டு என்றால், விலை அதிகமான சுவையின் விலை பொருந்தும்.",
+    "Large: one or two flavours. With two, the dearer flavour's price applies. Tell us at the counter.": "பெரியது: ஒன்று அல்லது இரண்டு சுவைகள். இரண்டு என்றால், விலை அதிகமான சுவையின் விலை பொருந்தும். கவுண்டரில் சொல்லுங்கள்.",
+    "Pistachio, Mango & Cream Cheese and Filter Coffee also come in a Family tub to take home.": "பிஸ்தா, மாம்பழம் & க்ரீம் சீஸ், ஃபில்டர் காபி ஆகியவை வீட்டுக்கு எடுத்துச் செல்ல குடும்ப டப்பாவிலும் கிடைக்கும்.",
+    "Family tub": "குடும்ப டப்பா",
     "3 pieces": "3 துண்டுகள்",
     "6 pieces": "6 துண்டுகள்",
     "10-inch": "10 அங்குலம்",
@@ -2457,6 +2475,7 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
   const rupees = (s) => s; // amounts like ₹180 read the same in Tamil
   const patterns = [
     [/^Add to box · (₹[\d,.]+)$/, (m) => `பெட்டியில் சேர் · ${m[1]}`],
+    [/^from (₹[\d,.]+)$/, (m) => `${m[1]} முதல்`],
     [/^\+ Add · from (₹[\d,.]+)$/, (m) => `+ சேர் · ${m[1]} முதல்`],
     [/^\+ Add · from (₹[\d,.]+) · (\d+) left$/, (m) => `+ சேர் · ${m[1]} முதல் · ${m[2]} மீதம்`],
     [/^Please choose: (.+)$/, (m, name) => `தேர்ந்தெடுங்கள்: ${name(m[1])}`],
@@ -2742,7 +2761,7 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
   const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-  // name, price in rupees (GST included), days; then, when they apply:
+  // name, price in rupees (GST included; gelato and sorbet have theirs in SIZES below), days; then, when they apply:
   // choose = a choice the guest must make when ordering (its name, then the choices),
   // id = the same product's card further down the page, note = size, pic = its picture (src/img/t-<pic>.webp) when it has no card, veg = true / false (only where it is confirmed)
   const GROUPS = [
@@ -2776,15 +2795,15 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
       { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon", id: "trifle-cookies" },
     ] },
     { group: "Gelato & sorbet", items: [
-      { name: "Fior di Latte", note: "cup", price: 200, days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
-      { name: "Vanilla Bean", note: "cup", price: 310, days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
-      { name: "Dark Chocolate (sugar-free)", note: "cup", price: 250, days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
-      { name: "Filter Coffee", note: "cup", price: 230, days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
-      { name: "Sapota (Chikoo)", note: "cup", price: 290, days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
-      { name: "Salted Caramel & Charcoal", note: "cup", price: 230, days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
-      { name: "Pistachio", note: "cup", price: 360, days: "Fri Sat Sun", id: "gelato-classic-pistachio" },
-      { name: "Hazelnut", note: "cup", price: 340, days: "Tue Wed Thu", id: "gelato-classic-hazelnut" },
-      { name: "Mango Sorbet", note: "cup", price: 190, days: "Sat Sun Mon", id: "gelato-sorbet-mango" },
+      { name: "Fior di Latte", days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
+      { name: "Vanilla Bean", days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
+      { name: "Dark Chocolate (sugar-free)", days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
+      { name: "Filter Coffee", days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
+      { name: "Sapota (Chikoo)", days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
+      { name: "Salted Caramel & Charcoal", days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
+      { name: "Pistachio", days: "Fri Sat Sun", id: "gelato-classic-pistachio" },
+      { name: "Hazelnut", days: "Tue Wed Thu", id: "gelato-classic-hazelnut" },
+      { name: "Mango Sorbet", days: "Sat Sun Mon", id: "gelato-sorbet-mango" },
     ] },
     { group: "Savoury", items: [
       { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false, id: "sando-chicken" },
@@ -2839,23 +2858,51 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     "croissant-suisse": 260, "madeleine-chocolate": 130,
     "fleurs-vanilla": 590, "fleurs-pistachio": 730, "fleurs-chocolate": 660,
     "toast-hazelnut": 490, "toast-strawberry": 450,
-    "gelato-signature-banoffee-pecan": 330, "gelato-signature-toasted-white-chocolate": 320, "gelato-signature-strawberry-cheesecake": 270,
-    "gelato-signature-malai-saffron-pista": 380, "gelato-signature-amarena": 310, "gelato-signature-almond-praline": 320,
-    "gelato-signature-lychee-raspberry": 300, "gelato-signature-fig-candied-almond": 270, "gelato-sorbet-sorbetto-al-cioccolato": 190,
     "gelato-bar-hazelnut-pralin": 330, "gelato-bar-malai-saffron-pista": 280, "gelato-bar-vanilla": 230,
     "gelato-bar-dark-chocolate-caramel": 270, "gelato-bar-toasted-white-chocolate-raspberry": 250,
     "bomb-tiramisu": 180, "bomb-cheesecake": 190, "bomb-strawberry": 170,
     "cookie-hazelnut": 300, "cookie-matcha": 170, "cookie-triple": 150,
     "fruit-cocoa": 450, "fruit-pear": 400, "fruit-banana": 420, "fruit-blueberry": 480, "fruit-almond": 420,
     "ent-whitebiscoff": 350,
-    "gelato-signature-mango-cream-cheese": 340, "gelato-signature-caramelised-pineapple": 270,
-    "gelato-signature-lotus-biscoff": 340, "gelato-signature-honey-caramelised-peach": 290,
-    "gelato-classic-coconut": 290, "gelato-classic-strawberry": 350, "gelato-signature-jackfruit": 310,
-    "gelato-sorbet-peach": 220, "gelato-sorbet-strawberry-mint": 230, "gelato-sorbet-pineapple": 230,
     "truffle-classic": 90, "truffle-praline": 110,
     "bonbon-caramel": 90, "bonbon-almond": 100, "bonbon-coconut": 90, "bonbon-hazelnut": 100, "bonbon-coffee": 100,
     "slab-garlic": 170, "slab-pepper": 170, "slab-paneer": 160, "slab-veg": 140,
   };
+  // Gelato and sorbet come in sizes: Small, Medium, Large, and a Family tub where there is a fourth price.
+  // From the "Gelato price list" sheet of SEREN_Final_Menu_Cost_per_Unit.xlsx, 28 Dec 2026. Gelato bars have one size (PRICES).
+  const SIZE_NAMES = ["Small", "Medium", "Large", "Family tub"];
+  const SIZES = {
+    "gelato-classic-coconut": [220, 290, 380],
+    "gelato-classic-pistachio": [270, 360, 470, 970],
+    "gelato-classic-fior-di-latte": [150, 200, 260],
+    "gelato-classic-hazelnut": [260, 340, 440],
+    "gelato-classic-dark-chocolate-sugar-free": [190, 250, 330],
+    "gelato-classic-vanilla-bean": [230, 310, 400],
+    "gelato-classic-sapota-chikoo": [220, 290, 380],
+    "gelato-classic-strawberry": [260, 350, 460],
+    "gelato-signature-jackfruit": [230, 310, 400],
+    "gelato-signature-lotus-biscoff": [260, 340, 440],
+    "gelato-signature-banoffee-pecan": [250, 330, 430],
+    "gelato-signature-honey-caramelised-peach": [220, 290, 380],
+    "gelato-signature-salted-caramel-charcoal": [170, 230, 300],
+    "gelato-signature-mango-cream-cheese": [260, 340, 440, 920],
+    "gelato-signature-filter-coffee": [170, 230, 300, 620],
+    "gelato-signature-caramelised-pineapple": [200, 270, 350],
+    "gelato-signature-toasted-white-chocolate": [240, 320, 420],
+    "gelato-signature-strawberry-cheesecake": [200, 270, 350],
+    "gelato-signature-malai-saffron-pista": [290, 380, 490],
+    "gelato-signature-amarena": [230, 310, 400],
+    "gelato-signature-almond-praline": [240, 320, 420],
+    "gelato-signature-lychee-raspberry": [230, 300, 390],
+    "gelato-signature-fig-candied-almond": [200, 270, 350],
+    "gelato-sorbet-mango": [140, 190, 250],
+    "gelato-sorbet-peach": [170, 220, 290],
+    "gelato-sorbet-strawberry-mint": [170, 230, 300],
+    "gelato-sorbet-pineapple": [170, 230, 300],
+    "gelato-sorbet-sorbetto-al-cioccolato": [140, 190, 250],
+  };
+  const LARGE_NOTE = "Large: one or two flavours. With two, the dearer flavour's price applies.";
+
   // On the menu, but SEREN hasn't set a price yet: shown with "Ask us for the price". Give each one a line in PRICES when it has one.
   const ASK = new Set(["ent-honore", "log-kaapi", "log-chocolat", "cake-marble", "cake-hazelnut", "cake-butter"]);
 
@@ -2866,7 +2913,7 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     if (bad !== undefined) throw new Error(`${item.name}: "${bad}" is not a day (use ${DAYS.join(" ")})`);
     return DAYS.map((d) => list.includes(d));
   };
-  const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, oid: it.id || `day-${it.pic}`, on: daysOf(it) })) }));
+  const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, price: SIZES[it.id] ? SIZES[it.id][0] : it.price, oid: it.id || `day-${it.pic}`, on: daysOf(it) })) }));
   const all = plan.flatMap((g) => g.items.map((it) => ({ ...it, group: g.group })));
   const byId = new Map(all.filter((it) => it.id).map((it) => [it.id, it]));
 
@@ -2891,11 +2938,28 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     for (let n = 1; n < 7; n++) if (it.on[(day + n) % 7]) return { today: false, next: (day + n) % 7 };
     return null;
   }
-  const priceOf = (id) => (byId.has(id) ? byId.get(id).price : Object.hasOwn(PRICES, id) ? PRICES[id] : null);
+  const priceOf = (id) => (byId.has(id) ? byId.get(id).price : Object.hasOwn(SIZES, id) ? SIZES[id][0] : Object.hasOwn(PRICES, id) ? PRICES[id] : null);
   const onMenu = (id) => priceOf(id) !== null || ASK.has(id);
   const askPrice = (id) => ASK.has(id) && priceOf(id) === null;
   // the lists without cards (menu.js "kitchen") go by name
   const kitchenPrice = (name) => (all.find((it) => it.name === name) || { price: null }).price;
+
+  /** The choice of size as the order system keeps it: the smallest size is the product's price, the others add to it (in paise). */
+  function sizeGroup(id) {
+    if (!Object.hasOwn(SIZES, id)) return null;
+    const list = SIZES[id];
+    return { id: "size", name: "Size", pick: "one", required: true, choices: list.map((r, n) => ({ id: slug(SIZE_NAMES[n]), name: SIZE_NAMES[n], price: (r - list[0]) * 100 })) };
+  }
+  /** Each size with its price in rupees, or null for things with one size. The dashboard's prices win once the order system is on. */
+  function sizesOf(id, shop) {
+    const own = sizeGroup(id);
+    if (!own) return null;
+    const sold = shop && shop.prices && shop.prices[id];
+    const product = shop && (shop.products || []).find((p) => p.id === id);
+    const group = (product && (product.options || []).find((g) => g.id === "size")) || own;
+    const first = sold ? sold.price : SIZES[id][0] * 100;
+    return group.choices.map((c) => ({ name: c.name, price: (first + c.price) / 100 }));
+  }
 
   /* What the order system must know besides the product cards (src/catalog.js): the items that have no card, every
      price and the days. backend/tools/export-catalog.mjs reads it, so the phone menu, the counter and the server agree. */
@@ -2905,13 +2969,14 @@ window.SEREN_CUTS = { "ent-honore": "ent-honore-cut", "choux-almond": "choux-alm
     const extra = all.filter((it) => !it.id).map((it) => ({ id: it.oid, name: it.name, category: SECTIONS[it.group], img: it.pic || null, veg: it.veg === undefined ? null : it.veg,
       ...(it.choose ? { options: [{ id: slug(it.choose[0]), name: it.choose[0], pick: "one", required: true, choices: it.choose.slice(1).map((n) => ({ id: slug(n), name: n, price: 0 })) }] } : {}) }));
     const prices = { ...PRICES };
+    Object.keys(SIZES).forEach((id) => { prices[id] = SIZES[id][0]; });
     all.forEach((it) => { prices[it.oid] = it.price; });
     const units = Object.fromEntries(all.filter((it) => it.note && !it.choose).map((it) => [it.oid, it.note]));
-    return { items: extra, prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
+    return { items: extra, options: Object.fromEntries(Object.keys(SIZES).map((id) => [id, [sizeGroup(id)]])), prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
       categories: { savoury: "Savoury", pizza: "Pizza", hot: "Hot chocolate", cold: "Cold drinks" } };
   }
 
-  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, onMenu, askPrice, kitchenPrice };
+  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, SIZES, LARGE_NOTE, sizeGroup, sizesOf, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, onMenu, askPrice, kitchenPrice };
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* Written by tools/small_pictures.py: name: [width, height, width of the s- copy (0: none), has a t- thumbnail]. */
@@ -3089,6 +3154,19 @@ window.SEREN_INSIDE = (function () {
   return { layer, reveal, thumb, has: (name) => Boolean(CUTS[name]) };
 })();
 
+/* Gelato and sorbet sizes: the little row of sizes with their prices, on the website's cards and in the menu lists.
+   The sizes and prices themselves are in daily.js (SIZES); once the order system is on, the dashboard's prices win. */
+window.SEREN_SIZES = (function () {
+  "use strict";
+  const D = window.SEREN_DAILY;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const inner = (list) => list.map((s) => `<span><small>${esc(s.name)}</small><b>₹${s.price.toLocaleString("en-IN")}</b></span>`).join("");
+  const strip = (id) => { const list = id && D.sizesOf(id, window.SEREN_SHOP); return list ? `<span class="sizes" data-sizes="${esc(id)}">${inner(list)}</span>` : ""; };
+  const note = () => `<p class="size-note">${esc(D.LARGE_NOTE)}</p>`;
+  document.addEventListener("seren:shop", () => document.querySelectorAll("[data-sizes]").forEach((el) => { el.innerHTML = inner(D.sizesOf(el.dataset.sizes, window.SEREN_SHOP)); }));
+  return { strip, note };
+})();
+
 /* Builds every product section from SEREN_MENU and runs the order box. */
 (function () {
   "use strict";
@@ -3155,7 +3233,9 @@ window.SEREN_INSIDE = (function () {
       if (!entry || typeof entry !== "object") continue;
       const id = typeof entry.id === "string" ? entry.id : storedKey;
       const qty = entry.qty;
-      const opts = entry.opts === undefined ? [] : cleanOpts(entry.opts);
+      let opts = entry.opts === undefined ? [] : cleanOpts(entry.opts);
+      let labels = entry.labels;
+      if (opts && !opts.length && DAILY.sizeGroup(id)) { opts = ["size-medium"]; labels = ["Medium"]; } // kept from before there were sizes: that cup is now the Medium
       if (!opts || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) continue;
       const item = CAT.get(id);
       const base = item
@@ -3165,7 +3245,7 @@ window.SEREN_INSIDE = (function () {
           : null;
       if (!base) continue;
       const key = lineKey(id, opts);
-      clean[key] = { ...base, key, qty, opts, labels: opts.length ? cleanLabels(entry.labels) : [] };
+      clean[key] = { ...base, key, qty, opts, labels: opts.length ? cleanLabels(labels) : [] };
     }
     return clean;
   }
@@ -3204,7 +3284,7 @@ window.SEREN_INSIDE = (function () {
   let optionIndex = { shop: null, map: new Map() };
   function groupsOf(id) {
     const shop = window.SEREN_SHOP;
-    if (!shop || !Array.isArray(shop.products)) return [];
+    if (!shop || !Array.isArray(shop.products)) { const size = DAILY.sizeGroup(id); return size ? [size] : []; } // the printed menu's sizes
     if (optionIndex.shop !== shop) optionIndex = { shop, map: new Map(shop.products.map((p) => [p.id, Array.isArray(p.options) ? p.options : []])) };
     return optionIndex.map.get(id) || [];
   }
@@ -3231,8 +3311,8 @@ window.SEREN_INSIDE = (function () {
   // The names of a line's choices: from the shop's data when it is loaded, otherwise what was saved with the line
   const lineChoices = (line) => {
     if (!(line.opts || []).length) return [];
-    const r = window.SEREN_SHOP ? resolveOpts(line.id, line.opts) : null;
-    return r && r.ok ? r.names : line.labels || [];
+    const r = resolveOpts(line.id, line.opts);
+    return r.ok ? r.names : line.labels || [];
   };
   const lineText = (line) => { const c = lineChoices(line); return c.length ? `${line.name} (${c.join(", ")})` : line.name; };
 
@@ -3353,7 +3433,7 @@ window.SEREN_INSIDE = (function () {
       return `<article class="scoop" data-pid="${esc(id)}">
         ${cup && kind !== "bar" ? `<div class="cup">${pic(cup, "200px", `${name} in a SEREN cup`)}</div>` : kind === "bar" ? `<div class="drop bar">${pic(cup, "200px", `${name} gelato bar, whole and bitten`)}</div>`
           : `<div class="drop"><div class="ball" style="background:${esc(base)};--fleck:${esc(fleck)}"><i></i><b></b></div></div><div class="cone"></div>`}
-        <h3>${esc(name)}</h3>${addBtn(id)}
+        <h3>${esc(name)}</h3>${window.SEREN_SIZES.strip(id)}${addBtn(id)}
       </article>`;
     }).join("");
     $("#cupNote").hidden = kind === "bar";
@@ -3462,7 +3542,7 @@ window.SEREN_INSIDE = (function () {
         const label = esc(b.closest("[data-pid]")?.querySelector("h3")?.textContent || "");
         st.innerHTML = `<button type="button" data-q="${esc(key)}" data-d="-1" aria-label="One fewer ${label}">−</button><b aria-live="polite">${esc(Number(step.qty) | 0)}</b><button type="button" data-q="${esc(key)}" data-d="1" aria-label="One more ${label}" ${step.qty >= MAX_QTY ? "disabled" : ""}>+</button>`;
       } else if (st) st.remove();
-      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p && p.notToday ? "Not on today's menu" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : listPrice(id) !== null ? `+ Add · ${money(listPrice(id))}` : "+ Add to box";
+      b.textContent = inBox ? `✓ ${qtyOf(id)} in box · add another` : blocked ? (soldOut ? "Sold out today" : p && p.notToday ? "Not on today's menu" : p ? "Sold out" : "Coming soon") : p ? `+ Add · ${from}${money(p.price)}${few}` : listPrice(id) !== null ? `+ Add · ${from}${money(listPrice(id))}` : "+ Add to box";
     });
     document.dispatchEvent(new CustomEvent("seren:box"));
   }
@@ -3511,7 +3591,7 @@ window.SEREN_INSIDE = (function () {
   }
   function linePrice(i) {
     const p = window.SEREN_SHOP && window.SEREN_SHOP.prices[i.id];
-    if (!p) return listPrice(i.id) === null ? "" : `<small>${esc(money(listPrice(i.id) * i.qty))}</small>`;
+    if (!p) return listPrice(i.id) === null ? "" : `<small>${esc(money((listPrice(i.id) + resolveOpts(i.id, i.opts).extra) * i.qty))}</small>`;
     const unit = unitPrice(i);
     return `<small>${p.available && unit !== null ? `${esc(money(unit * i.qty))}${p.unit ? ` · ${esc(p.unit)}` : ""}` : "Not available right now"}</small>`;
   }
@@ -3601,7 +3681,7 @@ window.SEREN_INSIDE = (function () {
     const groups = groupsOf(item.id);
     const p = window.SEREN_SHOP && window.SEREN_SHOP.prices[item.id];
     const dlg = choiceSheet();
-    choosing = { item, trigger, groups, base: p ? Number(p.price) || 0 : 0 };
+    choosing = { item, trigger, groups, base: p ? Number(p.price) || 0 : listPrice(item.id) || 0 };
     dlg.setAttribute("aria-label", item.name);
     const group = (g) => {
       const many = g.pick === "many";
@@ -3609,7 +3689,8 @@ window.SEREN_INSIDE = (function () {
       return `<fieldset class="os-group" data-g="${esc(g.id)}">
         <legend>${esc(g.name)} <span class="opt">${g.required ? "Required" : many ? "Pick any" : "Optional"}</span></legend>
         ${!many && !g.required ? `<label class="os-c"><input type="radio" name="g-${esc(g.id)}" checked><span class="os-n">None</span></label>` : ""}
-        ${g.choices.map((ch) => input(ch.id, `value="${esc(ch.id)}" data-opt="${esc(`${g.id}-${ch.id}`)}"`, ch.name, Number(ch.price) > 0 ? `<span class="os-p">+${esc(money(Number(ch.price)))}</span>` : "")).join("")}
+        ${g.choices.map((ch, n) => input(ch.id, `value="${esc(ch.id)}" data-opt="${esc(`${g.id}-${ch.id}`)}" ${g.id === "size" && g.required && !n ? "checked" : ""}`, ch.name, g.id === "size" && g.required ? `<span class="os-p">${esc(money(choosing.base + (Number(ch.price) || 0)))}</span>` : Number(ch.price) > 0 ? `<span class="os-p">+${esc(money(Number(ch.price)))}</span>` : "")).join("")}
+        ${g.id === "size" && DAILY.sizeGroup(item.id) ? `<p class="os-note">${esc(DAILY.LARGE_NOTE)} Tell us at the counter.</p>` : ""}
       </fieldset>`;
     };
     dlg.innerHTML = `<form class="ts-in os-form" novalidate>
@@ -3733,8 +3814,8 @@ window.SEREN_INSIDE = (function () {
     const pic = it.pic || (card && card.img);
     const src = pic && `t-${pic}`; // the small copy
     return `<li class="${soldOut ? "out" : ""}">${src ? window.SEREN_INSIDE.thumb(pic, it.name, it.note, `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">`) : ""}
-      <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
-      <span class="td-p">${esc(rupees(price))}${shown === today && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.oid) : ""}</span></li>`;
+      <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
+      <span class="td-p">${it.id && D.sizeGroup(it.id) ? "" : esc(rupees(price))}${shown === today && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.oid) : ""}</span></li>`;
   }
 
   function render() {
@@ -3747,7 +3828,7 @@ window.SEREN_INSIDE = (function () {
       b.setAttribute("aria-pressed", String(d === shown));
       b.classList.toggle("is-today", d === today);
     });
-    $("#todayList").innerHTML = D.menuFor(shown).map((g) => `<div class="td-g"><h3>${esc(g.group)}</h3><ul>${g.items.map(row).join("")}</ul></div>`).join("");
+    $("#todayList").innerHTML = D.menuFor(shown).map((g) => `<div class="td-g"><h3>${esc(g.group)}</h3>${g.items.some((it) => it.id && D.sizeGroup(it.id)) ? window.SEREN_SIZES.note() : ""}<ul>${g.items.map(row).join("")}</ul></div>`).join("");
     $("#todayPick").dataset.pick = theme.pick;
     document.dispatchEvent(new CustomEvent("seren:today"));
     // the list's height changes, so the scroll animations below it must be measured again
@@ -3848,7 +3929,7 @@ window.SEREN_INSIDE = (function () {
       g.fromTo(im, { y: -window.innerHeight * 0.4, rotate: dir * 8, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 0.6, ease: "power2.in", delay: old.length ? 0.25 : 0 });
       g.fromTo(im, { scaleY: 1, scaleX: 1 }, { keyframes: { scaleY: [1, 0.88, 1.05, 1], scaleX: [1, 1.07, 0.98, 1] }, transformOrigin: "50% 100%", duration: 0.5, ease: "sine.out", delay: old.length ? 0.85 : 0.6 });
     } else old.forEach((o) => o.remove());
-    now.innerHTML = `<small>On today's menu</small><b>${esc(it.name)}</b><span><strong>₹${it.price.toLocaleString("en-IN")}</strong> · <i>${esc(it.line)}</i></span>`;
+    now.innerHTML = `<small>On today's menu</small><b>${esc(it.name)}</b><span><strong>${D.sizeGroup(it.id) ? "from " : ""}₹${it.price.toLocaleString("en-IN")}</strong> · <i>${esc(it.line)}</i></span>`;
     if (g) g.from(now.children, { y: 14, opacity: 0, duration: 0.6, stagger: 0.06, ease: "expo.out", delay: 0.25 });
     pick.querySelectorAll("[data-i]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === at)));
     load(new Image(), list[(at + 1) % list.length].img); // ready for the next change
@@ -4356,7 +4437,7 @@ window.SEREN_PHONE = (function () {
   /* ---------- gelato cups are set down on the counter ---------- */
   function scoopsIn() {
     gsap.from("#scoops .cup, #scoops .drop", { y: -70, rotate: (i) => (i % 2 ? 9 : -9), opacity: 0, transformOrigin: "50% 100%", duration: 1.1, ease: "elastic.out(1,0.6)", stagger: 0.05, clearProps: "transform,opacity" });
-    gsap.from("#scoops .cone, #scoops h3, #scoops .addw", { opacity: 0, y: 16, duration: 0.5, stagger: 0.02, clearProps: "transform,opacity" });
+    gsap.from("#scoops .cone, #scoops h3, #scoops .sizes, #scoops .addw", { opacity: 0, y: 16, duration: 0.5, stagger: 0.02, clearProps: "transform,opacity" });
   }
   function gelato() {
     ScrollTrigger.create({ trigger: "#scoops", start: "top 80%", once: true, onEnter: scoopsIn });
@@ -4836,9 +4917,10 @@ window.SerenPay = (function () {
   /* ---------- choices (which soft drink, a size, add-ons) ---------- */
   function askChoices(id) {
     const groups = groupsOf(id);
+    const isSize = (g) => g.id === "size" && g.required; // sizes show their full price, and the first one is ticked
     step = "choose";
     sheet.innerHTML = `<form class="mo-in" novalidate>${head(NAMES.get(id).name)}
-      ${groups.map((g) => `<fieldset class="mo-opts"><legend>${esc(g.name)}</legend>${g.choices.map((c) => `<label><input type="${g.pick === "many" ? "checkbox" : "radio"}" name="${esc(g.id)}" value="${esc(`${g.id}-${c.id}`)}"><span>${esc(c.name)}</span>${c.price ? `<b>+${esc(money(c.price))}</b>` : ""}</label>`).join("")}</fieldset>`).join("")}
+      ${groups.map((g) => `<fieldset class="mo-opts"><legend>${esc(g.name)}</legend>${g.choices.map((c, n) => `<label><input type="${g.pick === "many" ? "checkbox" : "radio"}" name="${esc(g.id)}" value="${esc(`${g.id}-${c.id}`)}" ${isSize(g) && !n ? "checked" : ""}><span>${esc(c.name)}</span>${isSize(g) ? `<b>${esc(money(priceNow(id).price + c.price))}</b>` : c.price ? `<b>+${esc(money(c.price))}</b>` : ""}</label>`).join("")}${isSize(g) && D.sizeGroup(id) ? `<p class="os-note">${esc(D.LARGE_NOTE)} Tell us at the counter.</p>` : ""}</fieldset>`).join("")}
       <p class="mo-err" role="alert"></p><button type="submit" class="mo-main">Add to order</button></form>`;
     if (!sheet.open) sheet.showModal();
     $("form", sheet).addEventListener("submit", (e) => {
@@ -5012,8 +5094,8 @@ window.SerenPay = (function () {
       const data = await P.api("/api/menu");
       const open = Boolean(data.settings.phoneOrders && (data.settings.dineIn || data.settings.pickup));
       setShop(open ? data : null);
-      window.SEREN_SHOP = { prices: data.prices };
-      const now = JSON.stringify([open, data.prices]);
+      window.SEREN_SHOP = { prices: data.prices, products: data.products };
+      const now = JSON.stringify([open, data.prices, data.products]);
       if (now !== last) { last = now; document.dispatchEvent(new CustomEvent("seren:shop")); } // the lists redraw with live prices and Add buttons
       refresh();
     } catch (e) { if (!shop) refresh(); /* the menu itself still works */ }

@@ -232,7 +232,7 @@ window.SEREN_GAMES.add({
     S.state = "over"; S.hang = null; idle = 0;
     // the flavour of the tower that can be ordered today
     const f = S.tower.slice().reverse().map((s) => s.f).find((x) => x.on && x.price);
-    ui.over({ score: n, rank: RANKS.filter(([need]) => n >= need).pop()[1], dish: f && { name: f.name, price: f.price, pic: f.cup } });
+    ui.over({ score: n, rank: RANKS.filter(([need]) => n >= need).pop()[1], dish: f && { id: f.id, name: f.name, price: f.price, pic: f.cup } });
     wake();
   }
 

@@ -65,7 +65,7 @@
       g.fromTo(im, { y: -window.innerHeight * 0.4, rotate: dir * 8, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 0.6, ease: "power2.in", delay: old.length ? 0.25 : 0 });
       g.fromTo(im, { scaleY: 1, scaleX: 1 }, { keyframes: { scaleY: [1, 0.88, 1.05, 1], scaleX: [1, 1.07, 0.98, 1] }, transformOrigin: "50% 100%", duration: 0.5, ease: "sine.out", delay: old.length ? 0.85 : 0.6 });
     } else old.forEach((o) => o.remove());
-    now.innerHTML = `<small>On today's menu</small><b>${esc(it.name)}</b><span><strong>₹${it.price.toLocaleString("en-IN")}</strong> · <i>${esc(it.line)}</i></span>`;
+    now.innerHTML = `<small>On today's menu</small><b>${esc(it.name)}</b><span><strong>${D.sizeGroup(it.id) ? "from " : ""}₹${it.price.toLocaleString("en-IN")}</strong> · <i>${esc(it.line)}</i></span>`;
     if (g) g.from(now.children, { y: 14, opacity: 0, duration: 0.6, stagger: 0.06, ease: "expo.out", delay: 0.25 });
     pick.querySelectorAll("[data-i]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === at)));
     load(new Image(), list[(at + 1) % list.length].img); // ready for the next change

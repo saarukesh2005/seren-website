@@ -10,7 +10,7 @@
   const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-  // name, price in rupees (GST included), days; then, when they apply:
+  // name, price in rupees (GST included; gelato and sorbet have theirs in SIZES below), days; then, when they apply:
   // choose = a choice the guest must make when ordering (its name, then the choices),
   // id = the same product's card further down the page, note = size, pic = its picture (src/img/t-<pic>.webp) when it has no card, veg = true / false (only where it is confirmed)
   const GROUPS = [
@@ -44,15 +44,15 @@
       { name: "Cookies & Cream Trifle", price: 380, days: "Sat Sun Mon", id: "trifle-cookies" },
     ] },
     { group: "Gelato & sorbet", items: [
-      { name: "Fior di Latte", note: "cup", price: 200, days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
-      { name: "Vanilla Bean", note: "cup", price: 310, days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
-      { name: "Dark Chocolate (sugar-free)", note: "cup", price: 250, days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
-      { name: "Filter Coffee", note: "cup", price: 230, days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
-      { name: "Sapota (Chikoo)", note: "cup", price: 290, days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
-      { name: "Salted Caramel & Charcoal", note: "cup", price: 230, days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
-      { name: "Pistachio", note: "cup", price: 360, days: "Fri Sat Sun", id: "gelato-classic-pistachio" },
-      { name: "Hazelnut", note: "cup", price: 340, days: "Tue Wed Thu", id: "gelato-classic-hazelnut" },
-      { name: "Mango Sorbet", note: "cup", price: 190, days: "Sat Sun Mon", id: "gelato-sorbet-mango" },
+      { name: "Fior di Latte", days: "Mon Tue Wed Thu", id: "gelato-classic-fior-di-latte" },
+      { name: "Vanilla Bean", days: "Fri Sat Sun Mon", id: "gelato-classic-vanilla-bean" },
+      { name: "Dark Chocolate (sugar-free)", days: "Thu Fri Sat Sun", id: "gelato-classic-dark-chocolate-sugar-free" },
+      { name: "Filter Coffee", days: "Sun Mon Tue Wed", id: "gelato-signature-filter-coffee" },
+      { name: "Sapota (Chikoo)", days: "Wed Thu Fri", id: "gelato-classic-sapota-chikoo" },
+      { name: "Salted Caramel & Charcoal", days: "Tue Wed Thu Fri", id: "gelato-signature-salted-caramel-charcoal" },
+      { name: "Pistachio", days: "Fri Sat Sun", id: "gelato-classic-pistachio" },
+      { name: "Hazelnut", days: "Tue Wed Thu", id: "gelato-classic-hazelnut" },
+      { name: "Mango Sorbet", days: "Sat Sun Mon", id: "gelato-sorbet-mango" },
     ] },
     { group: "Savoury", items: [
       { name: "Mangalorean Chicken Focaccia Sando", price: 550, days: "Wed Thu Fri Sat", veg: false, id: "sando-chicken" },
@@ -107,23 +107,51 @@
     "croissant-suisse": 260, "madeleine-chocolate": 130,
     "fleurs-vanilla": 590, "fleurs-pistachio": 730, "fleurs-chocolate": 660,
     "toast-hazelnut": 490, "toast-strawberry": 450,
-    "gelato-signature-banoffee-pecan": 330, "gelato-signature-toasted-white-chocolate": 320, "gelato-signature-strawberry-cheesecake": 270,
-    "gelato-signature-malai-saffron-pista": 380, "gelato-signature-amarena": 310, "gelato-signature-almond-praline": 320,
-    "gelato-signature-lychee-raspberry": 300, "gelato-signature-fig-candied-almond": 270, "gelato-sorbet-sorbetto-al-cioccolato": 190,
     "gelato-bar-hazelnut-pralin": 330, "gelato-bar-malai-saffron-pista": 280, "gelato-bar-vanilla": 230,
     "gelato-bar-dark-chocolate-caramel": 270, "gelato-bar-toasted-white-chocolate-raspberry": 250,
     "bomb-tiramisu": 180, "bomb-cheesecake": 190, "bomb-strawberry": 170,
     "cookie-hazelnut": 300, "cookie-matcha": 170, "cookie-triple": 150,
     "fruit-cocoa": 450, "fruit-pear": 400, "fruit-banana": 420, "fruit-blueberry": 480, "fruit-almond": 420,
     "ent-whitebiscoff": 350,
-    "gelato-signature-mango-cream-cheese": 340, "gelato-signature-caramelised-pineapple": 270,
-    "gelato-signature-lotus-biscoff": 340, "gelato-signature-honey-caramelised-peach": 290,
-    "gelato-classic-coconut": 290, "gelato-classic-strawberry": 350, "gelato-signature-jackfruit": 310,
-    "gelato-sorbet-peach": 220, "gelato-sorbet-strawberry-mint": 230, "gelato-sorbet-pineapple": 230,
     "truffle-classic": 90, "truffle-praline": 110,
     "bonbon-caramel": 90, "bonbon-almond": 100, "bonbon-coconut": 90, "bonbon-hazelnut": 100, "bonbon-coffee": 100,
     "slab-garlic": 170, "slab-pepper": 170, "slab-paneer": 160, "slab-veg": 140,
   };
+  // Gelato and sorbet come in sizes: Small, Medium, Large, and a Family tub where there is a fourth price.
+  // From the "Gelato price list" sheet of SEREN_Final_Menu_Cost_per_Unit.xlsx, 28 Dec 2026. Gelato bars have one size (PRICES).
+  const SIZE_NAMES = ["Small", "Medium", "Large", "Family tub"];
+  const SIZES = {
+    "gelato-classic-coconut": [220, 290, 380],
+    "gelato-classic-pistachio": [270, 360, 470, 970],
+    "gelato-classic-fior-di-latte": [150, 200, 260],
+    "gelato-classic-hazelnut": [260, 340, 440],
+    "gelato-classic-dark-chocolate-sugar-free": [190, 250, 330],
+    "gelato-classic-vanilla-bean": [230, 310, 400],
+    "gelato-classic-sapota-chikoo": [220, 290, 380],
+    "gelato-classic-strawberry": [260, 350, 460],
+    "gelato-signature-jackfruit": [230, 310, 400],
+    "gelato-signature-lotus-biscoff": [260, 340, 440],
+    "gelato-signature-banoffee-pecan": [250, 330, 430],
+    "gelato-signature-honey-caramelised-peach": [220, 290, 380],
+    "gelato-signature-salted-caramel-charcoal": [170, 230, 300],
+    "gelato-signature-mango-cream-cheese": [260, 340, 440, 920],
+    "gelato-signature-filter-coffee": [170, 230, 300, 620],
+    "gelato-signature-caramelised-pineapple": [200, 270, 350],
+    "gelato-signature-toasted-white-chocolate": [240, 320, 420],
+    "gelato-signature-strawberry-cheesecake": [200, 270, 350],
+    "gelato-signature-malai-saffron-pista": [290, 380, 490],
+    "gelato-signature-amarena": [230, 310, 400],
+    "gelato-signature-almond-praline": [240, 320, 420],
+    "gelato-signature-lychee-raspberry": [230, 300, 390],
+    "gelato-signature-fig-candied-almond": [200, 270, 350],
+    "gelato-sorbet-mango": [140, 190, 250],
+    "gelato-sorbet-peach": [170, 220, 290],
+    "gelato-sorbet-strawberry-mint": [170, 230, 300],
+    "gelato-sorbet-pineapple": [170, 230, 300],
+    "gelato-sorbet-sorbetto-al-cioccolato": [140, 190, 250],
+  };
+  const LARGE_NOTE = "Large: one or two flavours. With two, the dearer flavour's price applies.";
+
   // On the menu, but SEREN hasn't set a price yet: shown with "Ask us for the price". Give each one a line in PRICES when it has one.
   const ASK = new Set(["ent-honore", "log-kaapi", "log-chocolat", "cake-marble", "cake-hazelnut", "cake-butter"]);
 
@@ -134,7 +162,7 @@
     if (bad !== undefined) throw new Error(`${item.name}: "${bad}" is not a day (use ${DAYS.join(" ")})`);
     return DAYS.map((d) => list.includes(d));
   };
-  const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, oid: it.id || `day-${it.pic}`, on: daysOf(it) })) }));
+  const plan = GROUPS.map((g) => ({ group: g.group, items: g.items.map((it) => ({ ...it, price: SIZES[it.id] ? SIZES[it.id][0] : it.price, oid: it.id || `day-${it.pic}`, on: daysOf(it) })) }));
   const all = plan.flatMap((g) => g.items.map((it) => ({ ...it, group: g.group })));
   const byId = new Map(all.filter((it) => it.id).map((it) => [it.id, it]));
 
@@ -159,11 +187,28 @@
     for (let n = 1; n < 7; n++) if (it.on[(day + n) % 7]) return { today: false, next: (day + n) % 7 };
     return null;
   }
-  const priceOf = (id) => (byId.has(id) ? byId.get(id).price : Object.hasOwn(PRICES, id) ? PRICES[id] : null);
+  const priceOf = (id) => (byId.has(id) ? byId.get(id).price : Object.hasOwn(SIZES, id) ? SIZES[id][0] : Object.hasOwn(PRICES, id) ? PRICES[id] : null);
   const onMenu = (id) => priceOf(id) !== null || ASK.has(id);
   const askPrice = (id) => ASK.has(id) && priceOf(id) === null;
   // the lists without cards (menu.js "kitchen") go by name
   const kitchenPrice = (name) => (all.find((it) => it.name === name) || { price: null }).price;
+
+  /** The choice of size as the order system keeps it: the smallest size is the product's price, the others add to it (in paise). */
+  function sizeGroup(id) {
+    if (!Object.hasOwn(SIZES, id)) return null;
+    const list = SIZES[id];
+    return { id: "size", name: "Size", pick: "one", required: true, choices: list.map((r, n) => ({ id: slug(SIZE_NAMES[n]), name: SIZE_NAMES[n], price: (r - list[0]) * 100 })) };
+  }
+  /** Each size with its price in rupees, or null for things with one size. The dashboard's prices win once the order system is on. */
+  function sizesOf(id, shop) {
+    const own = sizeGroup(id);
+    if (!own) return null;
+    const sold = shop && shop.prices && shop.prices[id];
+    const product = shop && (shop.products || []).find((p) => p.id === id);
+    const group = (product && (product.options || []).find((g) => g.id === "size")) || own;
+    const first = sold ? sold.price : SIZES[id][0] * 100;
+    return group.choices.map((c) => ({ name: c.name, price: (first + c.price) / 100 }));
+  }
 
   /* What the order system must know besides the product cards (src/catalog.js): the items that have no card, every
      price and the days. backend/tools/export-catalog.mjs reads it, so the phone menu, the counter and the server agree. */
@@ -173,11 +218,12 @@
     const extra = all.filter((it) => !it.id).map((it) => ({ id: it.oid, name: it.name, category: SECTIONS[it.group], img: it.pic || null, veg: it.veg === undefined ? null : it.veg,
       ...(it.choose ? { options: [{ id: slug(it.choose[0]), name: it.choose[0], pick: "one", required: true, choices: it.choose.slice(1).map((n) => ({ id: slug(n), name: n, price: 0 })) }] } : {}) }));
     const prices = { ...PRICES };
+    Object.keys(SIZES).forEach((id) => { prices[id] = SIZES[id][0]; });
     all.forEach((it) => { prices[it.oid] = it.price; });
     const units = Object.fromEntries(all.filter((it) => it.note && !it.choose).map((it) => [it.oid, it.note]));
-    return { items: extra, prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
+    return { items: extra, options: Object.fromEntries(Object.keys(SIZES).map((id) => [id, [sizeGroup(id)]])), prices, units, names: Object.fromEntries(all.map((it) => [it.oid, it.name])), days: Object.fromEntries(all.map((it) => [it.oid, it.on])),
       categories: { savoury: "Savoury", pizza: "Pizza", hot: "Hot chocolate", cold: "Cold drinks" } };
   }
 
-  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, onMenu, askPrice, kitchenPrice };
+  root.SEREN_DAILY = { orderData, DAYS, DAY_NAMES, THEMES, PRICES, SIZES, LARGE_NOTE, sizeGroup, sizesOf, items: all, dayIndex, msToMidnight, menuFor, when, priceOf, onMenu, askPrice, kitchenPrice };
 })(typeof window !== "undefined" ? window : globalThis);

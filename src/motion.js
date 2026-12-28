@@ -301,7 +301,7 @@
   /* ---------- gelato cups are set down on the counter ---------- */
   function scoopsIn() {
     gsap.from("#scoops .cup, #scoops .drop", { y: -70, rotate: (i) => (i % 2 ? 9 : -9), opacity: 0, transformOrigin: "50% 100%", duration: 1.1, ease: "elastic.out(1,0.6)", stagger: 0.05, clearProps: "transform,opacity" });
-    gsap.from("#scoops .cone, #scoops h3, #scoops .addw", { opacity: 0, y: 16, duration: 0.5, stagger: 0.02, clearProps: "transform,opacity" });
+    gsap.from("#scoops .cone, #scoops h3, #scoops .sizes, #scoops .addw", { opacity: 0, y: 16, duration: 0.5, stagger: 0.02, clearProps: "transform,opacity" });
   }
   function gelato() {
     ScrollTrigger.create({ trigger: "#scoops", start: "top 80%", once: true, onEnter: scoopsIn });

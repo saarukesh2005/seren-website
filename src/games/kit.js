@@ -139,7 +139,7 @@ window.SEREN_GAMES = (function () {
         $("gmNote").textContent = o.note || (o.keep === false ? "" : o.score > before && before ? "Your new best!" : `Your best is ${best}`);
         $("gmNote").hidden = !$("gmNote").textContent;
         const dish = o.dish || any(TODAY);
-        $("gmToday").innerHTML = dish ? `<a href="menu.html"><img src="${srcOf(dish.pic)}" alt=""><span><b>${esc(dish.name)}</b><span>On today's menu</span></span><em>₹${dish.price}</em></a>` : "";
+        $("gmToday").innerHTML = dish ? `<a href="menu.html"><img src="${srcOf(dish.pic)}" alt=""><span><b>${esc(dish.name)}</b><span>On today's menu</span></span><em>${dish.id && D.sizeGroup(dish.id) ? "from " : ""}₹${dish.price}</em></a>` : "";
         ui.after(o.wait === undefined ? 700 : o.wait, () => { $("gmEnd").hidden = false; $("gmScore").focus({ preventScroll: true }); if (game.ended) game.ended(); });
       },
       cardTop: () => frame.clientHeight - ($("gmEnd").hidden ? $("gmStart") : $("gmEnd")).offsetHeight - 16, // where the card begins, for games that show something above it

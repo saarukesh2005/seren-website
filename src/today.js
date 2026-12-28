@@ -29,8 +29,8 @@
     const pic = it.pic || (card && card.img);
     const src = pic && `t-${pic}`; // the small copy
     return `<li class="${soldOut ? "out" : ""}">${src ? window.SEREN_INSIDE.thumb(pic, it.name, it.note, `<img class="td-pic" src="${esc(img(src))}" alt="" width="60" height="60" loading="lazy">`) : ""}
-      <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
-      <span class="td-p">${esc(rupees(price))}${shown === today && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.oid) : ""}</span></li>`;
+      <span class="td-n">${mark(it.veg)}<span><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${window.SEREN_SIZES.strip(it.id)}${tag ? `<em class="${soldOut ? "sold" : it.stage}">${esc(tag)}</em>` : ""}</span></span>
+      <span class="td-p">${it.id && D.sizeGroup(it.id) ? "" : esc(rupees(price))}${shown === today && window.SEREN_ORDER ? window.SEREN_ORDER.slot(it.oid) : ""}</span></li>`;
   }
 
   function render() {
@@ -43,7 +43,7 @@
       b.setAttribute("aria-pressed", String(d === shown));
       b.classList.toggle("is-today", d === today);
     });
-    $("#todayList").innerHTML = D.menuFor(shown).map((g) => `<div class="td-g"><h3>${esc(g.group)}</h3><ul>${g.items.map(row).join("")}</ul></div>`).join("");
+    $("#todayList").innerHTML = D.menuFor(shown).map((g) => `<div class="td-g"><h3>${esc(g.group)}</h3>${g.items.some((it) => it.id && D.sizeGroup(it.id)) ? window.SEREN_SIZES.note() : ""}<ul>${g.items.map(row).join("")}</ul></div>`).join("");
     $("#todayPick").dataset.pick = theme.pick;
     document.dispatchEvent(new CustomEvent("seren:today"));
     // the list's height changes, so the scroll animations below it must be measured again

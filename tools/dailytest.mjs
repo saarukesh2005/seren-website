@@ -33,6 +33,17 @@ for (const id of Object.keys(D.PRICES)) {
   assert(ids.has(id), `price for unknown product "${id}"`);
   assert(!D.items.some((it) => it.id === id), `${id} has two prices`);
 }
+// sizes: every gelato and sorbet flavour (not the bars) in Small, Medium and Large, dearer as they grow; three also as a Family tub
+const flavours = catalog.filter((c) => c.category === "gelato" && !c.id.startsWith("gelato-bar-")).map((c) => c.id);
+assert.deepEqual(Object.keys(D.SIZES).sort(), [...flavours].sort(), "sizes for exactly the gelato and sorbet flavours");
+for (const [id, list] of Object.entries(D.SIZES)) {
+  assert(list.length === 3 || list.length === 4, `${id}: three sizes, or four with the tub`);
+  assert(list.every((r, n) => Number.isInteger(r) && r > (list[n - 1] || 0)), `${id}: prices should grow with the size`);
+  assert.equal(D.priceOf(id), list[0], `${id}: starts at the Small price`);
+  assert.equal(D.sizesOf(id).map((s) => s.price).join(), list.join(), `${id}: the sizes shown`);
+  assert(!Object.hasOwn(D.PRICES, id), `${id} has a price outside SIZES too`);
+}
+assert.equal(Object.values(D.SIZES).filter((l) => l.length === 4).length, 3, "Family tubs: Pistachio, Mango & Cream Cheese, Filter Coffee");
 // the lists without cards go by name, so each name must be a priced item of the plan
 for (const it of menu.kitchen.flatMap((g) => g.items)) assert(D.kitchenPrice(it.name) !== null, `"${it.name}" in the menu.js lists is not in the daily plan`);
 
